@@ -198,6 +198,24 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivx{width:48px;height:48px;border-radius:50%;border:0;background:#F1F3F6;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .ivx:hover{background:#E1E4E8}.ivx svg{width:20px;height:20px}
 .ivpp iframe{flex:1;width:100%;border:0;background:#F1F3F6}
+
+/* 현장 인터뷰 한 줄 인사이트(따옴표 카드): 흰 바탕, 카드 다섯이 한 번에 */
+.qs{background:#fff;overflow:hidden}
+.qb{position:absolute;left:var(--x);top:var(--y);width:500px;transform:rotate(var(--r));opacity:0;translate:0 32px;transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1)}
+.qb.up{opacity:1;translate:0 0}
+.qb.gone{opacity:0;transition:opacity .35s}
+.qi{position:relative;padding:38px 38px 30px;border-radius:30px;background:#F2F4F8}
+.qm{display:block;width:30px;height:23px;fill:#C3CBD8;margin-bottom:20px}
+.qi p{font-size:29px;line-height:1.5;font-weight:500;letter-spacing:-.02em;color:#3B4758;word-break:keep-all}
+.qi u{text-decoration:none;font-weight:700;color:#0E1A2B;background:linear-gradient(#0E1A2B,#0E1A2B) 0 94%/100% 2px no-repeat}
+.qg{display:flex;gap:10px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid #E1E5EB;font-size:18px;font-weight:500;color:#8C95A3}
+.qg i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0E1A2B;color:#fff;font-style:normal;font-size:14px;font-weight:700}
+.qt{position:absolute;bottom:-18px;left:48px;width:32px;height:23px;fill:#F2F4F8}
+.qb.ev .qt{left:auto;right:48px;transform:scaleX(-1)}
+.qh{position:absolute;left:60px;bottom:60px;opacity:0;translate:0 20px;transition:opacity .8s .15s,translate .9s .15s cubic-bezier(.16,1,.3,1)}
+.qh.up{opacity:1;translate:0 0}.qh.gone{opacity:0;transition:opacity .35s}
+.qh h2{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#0E1A2B}
+.qh p{font-size:18px;color:#8C95A3;margin-top:8px}
 </style></head>
 <body>
 <div class="stage"><div class="slide" id="slide">
@@ -358,6 +376,14 @@ html.dark,html.dark body,.dark .slide{background:#000}
 <p class="ivm fx" style="--d:.5s"><b>2026.09.12</b>필드 리서치 · 현장 인터뷰 · 사진 21장</p>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div>
+<div class="scene hide qs" id="sq">
+<div class="qb" style="--x:120px;--y:150px;--r:-0.8deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>볼 영화</u>는 정해놨고, 극장은 집에서 가까운 데로 가요.</p><div class="qg"><i>A</i>영화관 방문 목적</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
+<div class="qb ev" style="--x:700px;--y:92px;--r:0.8deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p>보고 싶은 영화는 <u>첫 화면</u>에 떠 있어서 검색은 안 해요.</p><div class="qg"><i>B</i>영화·콘텐츠 탐색</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
+<div class="qb" style="--x:1290px;--y:170px;--r:-0.8deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>지역이랑 좌석</u> 고를 때 제일 오래 걸려요. 특별관은 꼭 볼 영화만 가요.</p><div class="qg"><i>C</i>일반 예매와 특별관</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
+<div class="qb ev" style="--x:250px;--y:560px;--r:0.6deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>쿠폰</u>은 바로 보여서 쓰기 쉽고, 결제 오류는 없었어요.</p><div class="qg"><i>D</i>결제와 할인 혜택</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
+<div class="qb" style="--x:930px;--y:545px;--r:-0.6deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p>즐겨찾는 지역이랑 영화는 <u>맨 위</u>에 올라오면 좋겠어요.</p><div class="qg"><i>E</i>개선 희망</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
+<div class="qh"><h2>현장에서 들은 말</h2><p>롯데시네마 방문자 2명 · 현장 인터뷰</p></div>
+</div>
 </div></div>
 <script>
 (function(){
@@ -384,7 +410,7 @@ function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
 function later(fn,ms){T.push(setTimeout(fn,ms));}
 function stop(){while(T.length)clearTimeout(T.pop());}
-function els(s){return [].slice.call(s.el.querySelectorAll('.ttl,.card,.hvid,.hbgo,.hbg,.hglow,.hbeam,.hdim,.hk,.hkl'));}
+function els(s){return [].slice.call(s.el.querySelectorAll('.ttl,.card,.hvid,.hbgo,.hbg,.hglow,.hbeam,.hdim,.hk,.hkl,.qb,.qh'));}
 function count(card){
   card.querySelectorAll('[data-to]').forEach(function(el){
     var to=+el.dataset.to,dec=+el.dataset.dec,suf=el.dataset.suf,dur=900;

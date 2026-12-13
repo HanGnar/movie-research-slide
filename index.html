@@ -185,26 +185,25 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .smg.gr b{line-height:1.3}
 .smg.gr span{font-size:19px}
 
-/* 사용자 리서치 장(흰 바탕): 왼쪽 문구 · 오른쪽 현장 사진 21장이 네 줄로 엇갈려 흐름(에이전시 스타일) */
+/* 사용자 리서치 장(흰 바탕, 시안 E): 왼쪽 문구 · 오른쪽 기울어진 사진 벽(현장 사진 21장, 여섯 줄이 엇갈려 흐름) */
 .ivs{background:#fff;overflow:hidden}
-.ivl{position:absolute;left:60px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center}
-.ivk{font-size:20px;font-weight:700;color:#8C8C8C;margin-bottom:28px}
-.ivl .ttl{font-size:56px;line-height:1.32}
-.ivm{position:absolute;left:0;bottom:60px;font-size:18px;color:#8C8C8C;display:flex;gap:16px}
-.ivm b{font-weight:700;color:#0E1A2B}
-.ivr{position:absolute;left:800px;right:-40px;top:-60px;bottom:-60px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:0;border:0;background:none;border-radius:0;opacity:1;transform:none}
-.ivc{overflow:hidden;min-height:0;height:100%;opacity:0;transform:translateY(140px);transition:opacity .8s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.ivr{position:absolute;left:640px;top:-420px;width:1900px;height:1900px;transform:rotate(-14deg);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:minmax(0,1fr);gap:18px;padding:0;border:0;background:none;border-radius:0;opacity:1}
+.ivr.up{transform:rotate(-14deg)}
+.ivc{overflow:hidden;min-height:0;height:100%;opacity:0;transform:translateY(160px);transition:opacity .9s,transform 1.5s cubic-bezier(.16,1,.3,1)}
 .ivr.up .ivc{opacity:1;transform:none;transition-delay:var(--d)}
-.ivt{display:flex;flex-direction:column;gap:14px;animation:ivUp var(--t) linear infinite;animation-play-state:paused}
+.ivt{display:flex;flex-direction:column;gap:18px;animation:ivUp var(--t) linear infinite;animation-play-state:paused}
 .ivt.dn{animation-name:ivDn}
 .ivr.up .ivt{animation-play-state:running}
-.ivt img{display:block;width:100%;border-radius:16px;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
-.ivr:has(img:hover) img:not(:hover){filter:saturate(.6) brightness(.92)}
-.ivt img:hover{transform:scale(1.03)}
-.ivr:hover .ivt{animation-play-state:paused}
-@keyframes ivUp{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 7px))}}
-@keyframes ivDn{from{transform:translateY(calc(-50% - 7px))}to{transform:translateY(0)}}
-.ivs:has(.ivr.on) .ivl .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.ivt img{display:block;width:100%;border-radius:18px}
+@keyframes ivUp{to{transform:translateY(calc(-33.333% - 6px))}}
+@keyframes ivDn{from{transform:translateY(calc(-33.333% - 6px))}to{transform:none}}
+.ivfade{position:absolute;inset:0;background:linear-gradient(90deg,#fff 0,#fff 36%,rgba(255,255,255,.85) 46%,rgba(255,255,255,0) 62%);pointer-events:none}
+.ivl{position:absolute;left:60px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;z-index:3}
+.ivk{font-size:20px;font-weight:700;color:#8C8C8C;margin-bottom:28px}
+.ivl .ttl{font-size:56px;line-height:1.32}
+.ivm{position:absolute;left:60px;bottom:60px;z-index:3;font-size:18px;color:#8C8C8C;display:flex;gap:16px}
+.ivm b{font-weight:700;color:#0E1A2B}
+.ivs:has(.ivr.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
 .ivs.done .ivt{animation:ivUp var(--t) linear infinite!important}
 .ivs.done .ivt.dn{animation-name:ivDn!important}
 </style></head>
@@ -357,12 +356,13 @@ html.dark,html.dark body,.dark .slide{background:#000}
 </h2>
 </div>
 <div class="scene hide ivs" id="siv">
+<div class="card ivr"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--t:60s"><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""></div></div><div class="ivc" style="--d:0.20s"><div class="ivt dn" style="--t:70s"><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""></div></div><div class="ivc" style="--d:0.30s"><div class="ivt" style="--t:56s"><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""></div></div><div class="ivc" style="--d:0.40s"><div class="ivt dn" style="--t:66s"><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""></div></div><div class="ivc" style="--d:0.50s"><div class="ivt" style="--t:62s"><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""></div></div><div class="ivc" style="--d:0.60s"><div class="ivt dn" style="--t:74s"><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""></div></div></div>
+<div class="ivfade"></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">사용자 리서치</p>
 <h1 class="ttl">온라인 환경에서의<br>사용자 불편을 조사하기 위해<br>사용자 리서치를 진행하였습니다</h1>
-<p class="ivm fx" style="--d:.5s"><b>2026.09.12</b>필드 리서치 · 현장 인터뷰 · 사진 21장</p>
 </div>
-<div class="card ivr"><div class="ivc" style="--d:0.10s"><div class="ivt upw" style="--t:58s"><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p12.jpg" alt=""></div></div><div class="ivc" style="--d:0.22s"><div class="ivt dn" style="--t:66s"><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""></div></div><div class="ivc" style="--d:0.34s"><div class="ivt upw" style="--t:54s"><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p18.jpg" alt=""></div></div><div class="ivc" style="--d:0.46s"><div class="ivt dn" style="--t:62s"><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""></div></div></div>
+<p class="ivm fx" style="--d:.5s"><b>2026.09.12</b>필드 리서치 · 현장 인터뷰 · 사진 21장</p>
 </div>
 <div class="scene hide smx" id="s4">
 <canvas class="smc"></canvas>

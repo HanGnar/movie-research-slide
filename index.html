@@ -192,6 +192,9 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivpop.open .ivpp{transform:none}
 .ivph{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 22px 18px 36px;border-bottom:1px solid #E1E4E8}
 .ivph b{font-size:24px;font-weight:600;color:#000}.ivph span{margin-left:16px;font-size:16px;color:#8C8C8C}
+.ivha{display:flex;align-items:center;gap:12px}
+.ivdl{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #CDD2D9;border-radius:999px;color:#3B4758;font-size:18px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.ivdl:hover{border-color:#0E1A2B;color:#0E1A2B;background:#F9FAFB}.ivdl svg{width:20px;height:20px}
 .ivx{width:48px;height:48px;border-radius:50%;border:0;background:#F1F3F6;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .ivx:hover{background:#E1E4E8}.ivx svg{width:20px;height:20px}
 .ivpp iframe{flex:1;width:100%;border:0;background:#F1F3F6}
@@ -350,10 +353,10 @@ html.dark,html.dark body,.dark .slide{background:#000}
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">사용자 리서치</p>
 <h1 class="ttl">온라인 환경에서의 사용자 불편을<br>조사하기 위해 사용자 리서치와<br>소셜 매트릭스를 진행하였습니다</h1>
-<div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="interview.html?embed" data-t="현장 인터뷰 결과" data-m="2026.09.12 · 롯데시네마 방문자 2명">현장 인터뷰 결과 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="ivbtn" type="button" data-src="socialmatrix.html?embed" data-t="특별관 소셜 매트릭스" data-m="기사 · 커뮤니티 · 앱 리뷰 18,671건">소셜 매트릭스 결과 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+<div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="interview.html?embed" data-dl="interview.pdf" data-fn="현장_인터뷰_결과.pdf" data-t="현장 인터뷰 결과" data-m="2026.09.12 · 롯데시네마 방문자 2명">현장 인터뷰 결과 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="ivbtn" type="button" data-src="socialmatrix.html?embed" data-dl="socialmatrix.html" data-fn="특별관_소셜매트릭스.html" data-t="특별관 소셜 매트릭스" data-m="기사 · 커뮤니티 · 앱 리뷰 18,671건">소셜 매트릭스 결과 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 </div>
 <p class="ivm fx" style="--d:.5s"><b>2026.09.12</b>필드 리서치 · 현장 인터뷰 · 사진 21장</p>
-<div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe title="결과 보기"></iframe></div></div>
+<div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div>
 </div></div>
 <script>
@@ -442,7 +445,7 @@ var ty=null;
 addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
 addEventListener('touchend',function(e){if(ty===null)return;var d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(d>0?1:-1);ty=null;},{passive:true});
 var ivPop=document.querySelector('.ivpop'),ivFr=ivPop.querySelector('iframe');
-function ivOpen(b){var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u)ivFr.setAttribute('src',u);ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
+function ivOpen(b){var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u)ivFr.setAttribute('src',u);ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.setAttribute('href',b.getAttribute('data-dl'));dl.setAttribute('download',b.getAttribute('data-fn'));root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
 function ivClose(){root.classList.remove('ivopen');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
 [].forEach.call(document.querySelectorAll('.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});

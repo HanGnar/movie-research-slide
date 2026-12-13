@@ -191,21 +191,15 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivr.up{transform:rotate(-14deg)}
 .ivc{overflow:hidden;min-height:0;height:100%;opacity:0;transform:translateY(160px);transition:opacity .9s,transform 1.5s cubic-bezier(.16,1,.3,1)}
 .ivr.up .ivc{opacity:1;transform:none;transition-delay:var(--d)}
-.ivt{display:flex;flex-direction:column;gap:18px;animation:ivUp var(--t) linear infinite;animation-play-state:paused}
-.ivt.dn{animation-name:ivDn}
-.ivr.up .ivt{animation-play-state:running}
-.ivt img{display:block;width:100%;border-radius:18px}
-@keyframes ivUp{to{transform:translateY(calc(-33.333% - 6px))}}
-@keyframes ivDn{from{transform:translateY(calc(-33.333% - 6px))}to{transform:none}}
+.ivt{position:relative;height:100%}
+.ivt img{position:absolute;left:0;top:0;display:block;width:100%;border-radius:18px;will-change:transform;backface-visibility:hidden}
 .ivfade{position:absolute;inset:0;background:linear-gradient(90deg,#fff 0,#fff 36%,rgba(255,255,255,.85) 46%,rgba(255,255,255,0) 62%);pointer-events:none}
 .ivl{position:absolute;left:60px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;z-index:3}
 .ivk{font-size:20px;font-weight:700;color:#8C8C8C;margin-bottom:28px}
 .ivl .ttl{font-size:56px;line-height:1.32}
-.ivm{position:absolute;left:60px;bottom:60px;z-index:3;font-size:18px;color:#8C8C8C;display:flex;gap:16px}
-.ivm b{font-weight:700;color:#0E1A2B}
+.ivm{position:absolute;left:60px;bottom:60px;z-index:3;font-size:18px;color:#B8BDC4;display:flex;gap:16px}
+.ivm b{font-weight:600;color:#9AA0A8}
 .ivs:has(.ivr.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
-.ivs.done .ivt{animation:ivUp var(--t) linear infinite!important}
-.ivs.done .ivt.dn{animation-name:ivDn!important}
 </style></head>
 <body>
 <div class="stage"><div class="slide" id="slide">
@@ -356,7 +350,7 @@ html.dark,html.dark body,.dark .slide{background:#000}
 </h2>
 </div>
 <div class="scene hide ivs" id="siv">
-<div class="card ivr"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--t:60s"><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""></div></div><div class="ivc" style="--d:0.20s"><div class="ivt dn" style="--t:70s"><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""></div></div><div class="ivc" style="--d:0.30s"><div class="ivt" style="--t:56s"><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""></div></div><div class="ivc" style="--d:0.40s"><div class="ivt dn" style="--t:66s"><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""></div></div><div class="ivc" style="--d:0.50s"><div class="ivt" style="--t:62s"><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""></div></div><div class="ivc" style="--d:0.60s"><div class="ivt dn" style="--t:74s"><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""></div></div></div>
+<div class="card ivr"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--t:60s"><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p05.jpg" alt=""><img src="fr/p08.jpg" alt=""><img src="fr/p15.jpg" alt=""></div></div><div class="ivc" style="--d:0.20s"><div class="ivt dn" style="--t:70s"><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p13.jpg" alt=""><img src="fr/p07.jpg" alt=""><img src="fr/p17.jpg" alt=""><img src="fr/p04.jpg" alt=""></div></div><div class="ivc" style="--d:0.30s"><div class="ivt" style="--t:56s"><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p09.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p06.jpg" alt=""></div></div><div class="ivc" style="--d:0.40s"><div class="ivt dn" style="--t:66s"><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""><img src="fr/p03.jpg" alt=""><img src="fr/p16.jpg" alt=""><img src="fr/p11.jpg" alt=""><img src="fr/p20.jpg" alt=""><img src="fr/p10.jpg" alt=""></div></div><div class="ivc" style="--d:0.50s"><div class="ivt" style="--t:62s"><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""><img src="fr/p12.jpg" alt=""><img src="fr/p18.jpg" alt=""><img src="fr/p19.jpg" alt=""><img src="fr/p01.jpg" alt=""></div></div><div class="ivc" style="--d:0.60s"><div class="ivt dn" style="--t:74s"><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""><img src="fr/p06.jpg" alt=""><img src="fr/p02.jpg" alt=""><img src="fr/p14.jpg" alt=""><img src="fr/p21.jpg" alt=""></div></div></div>
 <div class="ivfade"></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">사용자 리서치</p>
@@ -481,6 +475,18 @@ var SM=(function(){
     stop:function(){clr();cancelAnimationFrame(raf);raf=0;sub=-1;pill.classList.remove('up','out','res');q.style.opacity=1;show(phs,false);show(cl,false);show(gl,false);cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);}
   };
 })();
+
+
+// 사용자 리서치 장 사진 벽: 사진마다 따로 움직이며 맨 끝에서 맨 앞으로 이어 붙음(긴 한 덩어리를 통째로 옮기면 그리기가 늦어 사진이 끊겨 보임)
+(function(){var sc=document.getElementById('siv');if(!sc)return;var G=18,cols=[].slice.call(sc.querySelectorAll('.ivt')).map(function(t){return {t:t,im:[].slice.call(t.querySelectorAll('img')),dir:t.classList.contains('dn')?-1:1,sec:parseFloat(t.style.getPropertyValue('--t'))||60,off:0};}),last=0;
+  function lay(c){var w=c.t.offsetWidth||300,y=0;c.b=[];c.h=[];c.im.forEach(function(i){var r=i.naturalWidth?i.naturalHeight/i.naturalWidth:1.333,h=w*r;c.b.push(y);c.h.push(h);y+=h+G;});c.L=y;c.v=(c.L/2)/c.sec;}
+  function frame(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(!sc.classList.contains('hide')){cols.forEach(function(c){if(!c.L)lay(c);c.off=((c.off+c.dir*c.v*dt)%c.L+c.L)%c.L;
+      for(var k=0;k<c.im.length;k++){var y=((c.b[k]-c.off)%c.L+c.L)%c.L;if(y>c.L-c.h[k]-G)y-=c.L;c.im[k].style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';}});}
+    requestAnimationFrame(frame);}
+  cols.forEach(function(c){c.im.forEach(function(i){if(!i.complete)i.addEventListener('load',function(){c.L=0;});});});
+  addEventListener('resize',function(){cols.forEach(function(c){c.L=0;});});
+  requestAnimationFrame(frame);})();
 
 function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}

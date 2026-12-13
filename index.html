@@ -184,6 +184,14 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .smg span{font-size:14px;line-height:1;color:#A1A1A6;font-variant-numeric:tabular-nums}
 .smg.gr b{line-height:1.3}
 .smg.gr span{font-size:19px}
+
+/* 인터뷰 장(흰 바탕): 메인 문구 + 현장 인터뷰 사진 */
+.ivs{background:#fff}
+.ivw{position:absolute;inset:80px 60px;display:grid;grid-template-columns:1fr 1000px;gap:80px;align-items:center}
+.ivw .ttl{font-size:56px;line-height:1.32}
+.ivp{position:relative;height:880px;padding:0;overflow:hidden;border:0}
+.ivp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.ivp.up img{transform:none}
 </style></head>
 <body>
 <div class="stage"><div class="slide" id="slide">
@@ -332,6 +340,12 @@ html.dark,html.dark body,.dark .slide{background:#000}
 <span class="hkl" style="--d:5.4s"><span>수요가 예매로 연결되지 않는 이유,</span></span>
 <span class="hkl" style="--d:5.6s"><span><b>특별관 시설과 마케팅만의 문제</b>일까요?</span></span>
 </h2>
+</div>
+<div class="scene hide ivs" id="siv">
+<div class="ivw">
+<h1 class="ttl">관람객은 브랜드보다<br>관람 조건으로 영화관을 고르지만,<br>앱에서는 이를 비교하고<br>확인하기 어려웠다</h1>
+<div class="card ivp"><img src="interview.jpg" alt="영화관 로비에서 관람객을 인터뷰하는 모습"></div>
+</div>
 </div>
 <div class="scene hide smx" id="s4">
 <canvas class="smc"></canvas>

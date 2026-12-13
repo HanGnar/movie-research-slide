@@ -20,7 +20,7 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 .card{background:#fff;border:1px solid #E1E4E8;border-radius:20px;padding:56px 40px 52px;display:flex;flex-direction:column;align-items:center;min-width:0;opacity:0;transform:translateY(90px);transition:opacity .7s,transform 1.1s cubic-bezier(.16,1,.3,1)}
 .card.up{opacity:1;transform:none}
 .card.gone{opacity:0;transition:opacity .35s}
-.reset,.reset *{transition:none!important}
+
 .card h3{font-size:30px;font-weight:700;line-height:1.3;text-align:center;color:#0E1A2B}
 .body{flex:1;width:100%;margin-top:44px;display:flex;align-items:center;justify-content:center}
 
@@ -79,12 +79,57 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 .on .glb{opacity:1;transition-delay:1.25s}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+.blk{display:flex;flex-direction:column;gap:28px;height:420px}
+/* 1 꺾은선 */
+.c4 svg{display:block;overflow:visible}
+.c4 text{font-family:inherit;letter-spacing:-0.02em}
+.c4 .lbase{stroke:#CBD0D8;stroke-width:1.5;transform-box:view-box;transform-origin:0 0;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.on .c4 .lbase{transform:none}
+.ln{fill:none;stroke:#0E1A2B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.45,0,.3,1)}
+.on .ln{stroke-dashoffset:0;transition-delay:.3s}
+.area{opacity:0;transition:opacity .8s}
+.on .area{opacity:1;transition-delay:1.3s}
+.pt{transition:opacity .25s;cursor:default}
+.dot{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.34,1.6,.64,1)}
+.on .dot{transform:none;transition-delay:var(--d)}
+.chip{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.on .chip{opacity:1;transform:none;transition-delay:calc(var(--d) + .12s)}
+.chip rect{fill:#F1F3F6}.chip text{fill:#0E1A2B;font-size:17px;font-weight:700}
+.chip.hi rect{fill:#0E1A2B}.chip.hi text{fill:#fff}
+.note{opacity:0;transition:opacity .5s;font-size:15px;fill:#3B4758}
+.on .note{opacity:1;transition-delay:calc(var(--d) + .25s)}
+.yr{opacity:0;transition:opacity .5s;font-size:16px;fill:#8C8C8C}
+.on .yr{opacity:1;transition-delay:var(--d)}
+.c4:hover .pt:not(:hover){opacity:.35}
+
+/* 2·3 가로 막대 */
+.hb{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:6px}
+.hr{display:flex;align-items:center;cursor:default;transition:opacity .25s}
+.hl{width:118px;flex:none;font-size:18px;font-weight:500;color:#3B4758}
+.hbar{height:36px;flex:none;border-radius:6px;background:#DDE1E7;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.hbar.hi{background:#0E1A2B}
+.on .hbar{transform:none;transition-delay:var(--d)}
+.hv{margin-left:14px;font-size:18px;font-weight:600;color:#3B4758;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hv.hi{color:#0E1A2B;font-weight:700}
+.hb:hover .hr:not(:hover){opacity:.4}
+.c3b .hb{justify-content:space-around}
+.c3b .hl{width:118px;font-size:20px}
+.c3b .hbar{height:64px;border-radius:8px}
+.c3b .hv{font-size:22px}
+
+
+.scene{position:absolute;inset:0;transition:opacity .4s}
+.scene.hide{opacity:0;pointer-events:none}
+.reset,.reset *{transition:none!important}
 </style></head>
 <body>
 <div class="stage"><div class="slide" id="slide">
+
+<!-- ── 1 영화 산업 리서치 ── -->
+<div class="scene hide" id="s1">
 <div class="wrap">
 
-<h1 class="ttl" id="ttl">영화관 소비는 단순 관람에서<br>특별한 경험 선택으로 변화</h1>
+<h1 class="ttl">영화관 소비는 단순 관람에서<br>특별한 경험 선택으로 변화</h1>
 
 <div class="cards">
 
@@ -149,17 +194,82 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 
 </div>
 </div>
+</div>
+
+<!-- ── 2 롯데시네마 선정 배경 ── -->
+<div class="scene hide" id="s2">
+<div class="wrap">
+
+<h1 class="ttl">특별관 수요가 중요한 시점,<br>관람객은 롯데시네마보다 CGV로</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3 class="fx" style="--d:0s">관람 콘텐츠 유형, 매년 확대</h3>
+<div class="body"><div class="blk c4">
+<div class="cap fx" style="--d:.12s">연도별 새로 추가된 관람 유형 · 2022–2026</div>
+<svg width="504" height="360" viewBox="0 -14 504 360">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A2B" stop-opacity=".08"/><stop offset="1" stop-color="#0E1A2B" stop-opacity="0"/></linearGradient></defs>
+<line class="lbase" x1="16" y1="318" x2="488" y2="318"/>
+<path class="ln" pathLength="1" d="M40,272 L146,184 L252,140 L358,96 L464,52"/>
+<g class="pt" style="--d:0.30s"><g class="chip"><rect x="14.0" y="226" width="52" height="30" rx="8"/><text x="40" y="247" text-anchor="middle">1개</text></g><circle class="dot" cx="40" cy="272" r="7" fill="#0E1A2B" stroke="#fff" stroke-width="3"/><text class="note" x="54" y="296" text-anchor="start">롯시플</text></g>
+<text class="yr" x="40" y="346" text-anchor="middle" style="--d:0.20s">2022</text>
+<g class="pt" style="--d:0.64s"><g class="chip"><rect x="120.0" y="138" width="52" height="30" rx="8"/><text x="146" y="159" text-anchor="middle">3개</text></g><circle class="dot" cx="146" cy="184" r="7" fill="#0E1A2B" stroke="#fff" stroke-width="3"/><text class="note" x="160" y="208" text-anchor="start">스포츠·버튜버</text></g>
+<text class="yr" x="146" y="346" text-anchor="middle" style="--d:0.26s">2023</text>
+<g class="pt" style="--d:0.93s"><g class="chip"><rect x="226.0" y="94" width="52" height="30" rx="8"/><text x="252" y="115" text-anchor="middle">4개</text></g><circle class="dot" cx="252" cy="140" r="7" fill="#0E1A2B" stroke="#fff" stroke-width="3"/><text class="note" x="266" y="164" text-anchor="start">체험형 공간</text></g>
+<text class="yr" x="252" y="346" text-anchor="middle" style="--d:0.32s">2024</text>
+<g class="pt" style="--d:1.21s"><g class="chip"><rect x="332.0" y="50" width="52" height="30" rx="8"/><text x="358" y="71" text-anchor="middle">5개</text></g><circle class="dot" cx="358" cy="96" r="7" fill="#0E1A2B" stroke="#fff" stroke-width="3"/><text class="note" x="372" y="120" text-anchor="start">이머시브 공연</text></g>
+<text class="yr" x="358" y="346" text-anchor="middle" style="--d:0.38s">2025</text>
+<g class="pt" style="--d:1.50s"><g class="chip hi"><rect x="438.0" y="6" width="52" height="30" rx="8"/><text x="464" y="27" text-anchor="middle">6개</text></g><circle class="dot" cx="464" cy="52" r="7" fill="#0E1A2B" stroke="#fff" stroke-width="3"/><text class="note" x="464" y="82" text-anchor="middle">VR 콘서트</text></g>
+<text class="yr" x="464" y="346" text-anchor="middle" style="--d:0.44s">2026</text>
+</svg>
+</div></div>
+</div>
+
+<div class="card">
+<h3 class="fx" style="--d:0s">롯데시네마의 특별관 운영 확대</h3>
+<div class="body"><div class="blk">
+<div class="cap fx" style="--d:.12s">롯데시네마 특별관 종류별 운영 지점 수 · 2026년 10월</div>
+<div class="hb">
+<div class="hr"><span class="hl fx" style="--d:0.12s">광음시네마</span><div class="hbar hi" style="width:320.0px;--d:0.20s"></div><span class="hv fx hi" style="--d:0.75s" data-to="25" data-dec="0" data-suf="곳" data-d="750">25곳</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.20s">수퍼플렉스</span><div class="hbar" style="width:140.8px;--d:0.28s"></div><span class="hv fx" style="--d:0.83s" data-to="11" data-dec="0" data-suf="곳" data-d="830">11곳</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.28s">샤롯데</span><div class="hbar" style="width:128.0px;--d:0.36s"></div><span class="hv fx" style="--d:0.91s" data-to="10" data-dec="0" data-suf="곳" data-d="910">10곳</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.36s">수퍼LED</span><div class="hbar" style="width:51.2px;--d:0.44s"></div><span class="hv fx" style="--d:0.99s" data-to="4" data-dec="0" data-suf="곳" data-d="990">4곳</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.44s">광음LED</span><div class="hbar" style="width:25.6px;--d:0.52s"></div><span class="hv fx" style="--d:1.07s" data-to="2" data-dec="0" data-suf="곳" data-d="1070">2곳</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.52s">수퍼MX4D</span><div class="hbar" style="width:25.6px;--d:0.60s"></div><span class="hv fx" style="--d:1.15s" data-to="2" data-dec="0" data-suf="곳" data-d="1150">2곳</span></div>
+</div>
+</div></div>
+</div>
+
+<div class="card">
+<h3 class="fx" style="--d:0s">특별관 흥행기에 늘어난 수요는 경쟁사로</h3>
+<div class="body"><div class="blk c3b">
+<div class="cap fx" style="--d:.12s">2026년 6월과 8월 영화관 3사의 카드결제를 비교</div>
+<div class="hb">
+<div class="hr"><span class="hl fx" style="--d:0.12s">CGV</span><div class="hbar hi" style="width:300.0px;--d:0.20s"></div><span class="hv fx hi" style="--d:0.75s" data-to="4.8" data-dec="1" data-suf="배" data-d="750">4.8배</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.20s">롯데시네마</span><div class="hbar" style="width:131.2px;--d:0.28s"></div><span class="hv fx" style="--d:0.83s" data-to="2.1" data-dec="1" data-suf="배" data-d="830">2.1배</span></div>
+<div class="hr"><span class="hl fx" style="--d:0.28s">메가박스</span><div class="hbar" style="width:156.2px;--d:0.36s"></div><span class="hv fx" style="--d:0.91s" data-to="2.5" data-dec="1" data-suf="배" data-d="910">2.5배</span></div>
+</div>
+</div></div>
+</div>
+
+</div>
+</div>
+</div>
+
 </div></div>
 <script>
 (function(){
-var root=document.documentElement,slide=document.getElementById('slide'),ttl=document.getElementById('ttl');
-var cards=[].slice.call(document.querySelectorAll('.card'));
-var shown=false,T=[];
+var root=document.documentElement,slide=document.getElementById('slide');
+var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(el){
+  return {el:el,ttl:el.querySelector('.ttl'),cards:[].slice.call(el.querySelectorAll('.card'))};});
+var N=scenes.length,step=0,T=[];
 function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
 function later(fn,ms){T.push(setTimeout(fn,ms));}
 function stop(){while(T.length)clearTimeout(T.pop());}
+function els(s){return [s.ttl].concat(s.cards);}
 function count(card){
   card.querySelectorAll('[data-to]').forEach(function(el){
     var to=+el.dataset.to,dec=+el.dataset.dec,suf=el.dataset.suf,dur=900;
@@ -169,25 +279,32 @@ function count(card){
     },+el.dataset.d);
   });
 }
-function finish(){document.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
-function hard(el,rm){el.classList.add('reset');rm.forEach(function(c){el.classList.remove(c);});void el.offsetWidth;el.classList.remove('reset');}
-var all=[ttl].concat(cards);
-// 한 번 넘기면 제목과 카드 세 개가 함께 나옴
-function show(){
-  stop();all.forEach(function(el){hard(el,['up','on','gone']);});
-  root.classList.add('lit');
-  later(function(){all.forEach(function(el){el.classList.add('up');});},60);
-  later(function(){cards.forEach(function(c){c.classList.add('on');count(c);});},380);
-  shown=true;
+function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
+function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
+function clear(s){finish(s);setAll(s,['up','on','gone'],false);}
+function sceneOff(s){s.el.classList.add('hide');}
+// 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
+function play(s,wait){
+  clear(s);s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
+  later(function(){els(s).forEach(function(e){e.classList.add('up');});},wait+60);
+  later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
 }
-// 뒤로 가면 옅어지며 흰 바탕으로
-function hide(){
-  stop();finish();all.forEach(function(el){el.classList.add('gone');});
-  root.classList.remove('lit');
-  later(function(){all.forEach(function(el){hard(el,['up','on','gone']);});},380);
-  shown=false;
+// 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
+function restore(s,wait){
+  s.el.classList.add('reset');s.el.classList.add('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
+  setAll(s,['up','on'],true);finish(s);
+  later(function(){s.el.classList.remove('hide');},wait);
 }
-function go(d){if(d>0&&!shown)show();else if(d<0&&shown)hide();}
+function go(d){
+  var n=clamp(step+d,0,N);if(n===step)return;stop();
+  var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null;
+  scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
+  if(cur){sceneOff(cur);later(function(){clear(cur);},420);}
+  if(n===0){root.classList.remove('lit');}
+  else{root.classList.add('lit');
+    if(d>0)play(nxt,cur?380:0);else restore(nxt,360);}
+  step=n;
+}
 addEventListener('keydown',function(e){
   var nx=['Enter','ArrowDown','ArrowRight','PageDown',' '],pv=['ArrowUp','ArrowLeft','PageUp','Backspace'];
   if(nx.indexOf(e.key)>-1){e.preventDefault();go(1);}else if(pv.indexOf(e.key)>-1){e.preventDefault();go(-1);}

@@ -152,6 +152,38 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .scene{position:absolute;inset:0;transition:opacity .4s}
 .scene.hide{opacity:0;pointer-events:none}
 .reset,.reset *{transition:none!important}
+/* 소셜 매트릭스(포폴 발표 웹 3부와 같은 양식): 검색창 질문 → 글 수 → 점 · 짧은 글 → 카테고리 원 → 묶음 원 */
+.smx{background:#0E0F11;overflow:hidden}
+.smx .smc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.smp{position:absolute;left:960px;top:540px;height:116px;border-radius:58px;background:#2C2D32;box-shadow:0 10px 32px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.10);display:flex;align-items:center;overflow:hidden;transform:translate(-50%,-50%) scale(.96);opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),width .7s cubic-bezier(.65,0,.35,1)}
+.smp.up{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.smp.out{opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .4s,transform .5s cubic-bezier(.65,0,.35,1)}
+.smq{position:relative;flex:none;padding:0 24px 0 48px;white-space:pre;font-size:36px;line-height:44px;font-weight:300;letter-spacing:-.03em;color:#F5F5F7;transition:opacity .25s}
+.smq b{font-weight:600}
+.smq i{display:inline-block;vertical-align:-8px;width:3px;height:42px;margin-left:2px;border-radius:2px;background:#5B9BFF;animation:smBlink 1s steps(1) infinite}
+@keyframes smBlink{50%{opacity:0}}
+.smb{flex:none;width:84px;height:84px;margin:0 16px 0 auto;border-radius:50%;background:#F5F5F7;display:flex;align-items:center;justify-content:center;transition:transform .18s,opacity .3s}
+.smb svg{width:30px;height:30px;fill:#1D1D1F}
+.smb.press{transform:scale(.86)}
+.smb.hid{opacity:0}.smp.res .smb{display:none}
+.smp.res .smq{padding:0 56px}
+.smld{position:absolute;left:50%;top:50%;display:flex;gap:12px;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+.smld.on{opacity:1}
+.smld s{display:block;width:11px;height:11px;border-radius:50%;background:#9AA0A6}
+.smld.on s{animation:smDot .9s cubic-bezier(.45,0,.55,1) 2}
+.smld s:nth-child(2){animation-delay:.12s!important}.smld s:nth-child(3){animation-delay:.24s!important}
+@keyframes smDot{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}}
+.sma{position:absolute;white-space:nowrap;line-height:1;letter-spacing:-.01em;opacity:0;transform:translate(-50%,-50%);transition:opacity .6s}
+.sma.t1{font-size:24px;font-weight:500;color:#F5F5F7}
+.sma.t2{font-size:19px;font-weight:400;color:#A1A1A6}
+.sma.t3{font-size:15px;font-weight:400;color:#6E6E73}
+.sma.on{opacity:1}.sma.t1.on{opacity:.92}
+.smg{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;transform:translate(-50%,-50%);opacity:0;transition:opacity .55s;pointer-events:none}
+.smg.on{opacity:1}
+.smg b{font-weight:500;line-height:1.25;letter-spacing:-.02em;color:#F5F5F7;word-break:keep-all}
+.smg span{font-size:14px;line-height:1;color:#A1A1A6;font-variant-numeric:tabular-nums}
+.smg.gr b{line-height:1.3}
+.smg.gr span{font-size:19px}
 </style></head>
 <body>
 <div class="stage"><div class="slide" id="slide">
@@ -301,14 +333,124 @@ html.dark,html.dark body,.dark .slide{background:#000}
 <span class="hkl" style="--d:5.6s"><span><b>특별관 시설과 마케팅만의 문제</b>일까요?</span></span>
 </h2>
 </div>
+<div class="scene hide smx" id="s4">
+<canvas class="smc"></canvas>
+<div class="smp"><div class="smq"></div><div class="smld"><s></s><s></s><s></s></div><div class="smb"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+<div class="sml"></div>
+</div>
 
 </div></div>
 <script>
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
 var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(el){
-  return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('hook')};});
+  return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('hook')||el.classList.contains('smx'),sm:el.id==='s4'};});
 var N=scenes.length,step=0,T=[];
+var SMD={"L":{"groups":[{"id":"g1","t":["특별관 관객과","매출은 늘고 있다"],"n":2430,"x":536.0,"y":299.2,"r":115.3},{"id":"g2","t":["늘어난 관객은","CGV로 더 많이 간다"],"n":1305,"x":906.4,"y":823.7,"r":84.5},{"id":"g3","t":["관람 만족 · 불만은","3사가 비슷하다"],"n":2756,"x":1297.3,"y":756.7,"r":122.8},{"id":"g4","t":["예매 과정에서","롯데 특별관이","덜 보인다"],"n":9506,"x":822.4,"y":508.2,"r":228.0},{"id":"g5","t":["로그인 · 오류 불만은","3사가 같다"],"n":9197,"x":1275.0,"y":396.1,"r":224.3}],"cats":[{"t":["특별관 관객이","늘었다"],"n":391,"g":0,"x":552.3,"y":379.6,"r":50.4},{"t":["영화에 맞는","관을 고른다"],"n":2039,"g":0,"x":445.4,"y":528.8,"r":115.2},{"t":["3사 실적을","비교한다"],"n":518,"g":1,"x":961.3,"y":898.1,"r":58.1},{"t":["특별관을","늘리고 있다"],"n":787,"g":1,"x":839.8,"y":815.2,"r":71.6},{"t":["보고 나서","만족했다"],"n":1688,"g":2,"x":1430.0,"y":851.6,"r":104.8},{"t":["보고 나서","아쉬웠다"],"n":446,"g":2,"x":1321.8,"y":712.8,"r":53.9},{"t":["가까운 특별관을","찾는다"],"n":622,"g":2,"x":1245.2,"y":822.2,"r":63.6},{"t":["예매가 언제","열리나"],"n":954,"g":3,"x":691.6,"y":738.5,"r":78.8},{"t":["관 차이를","모르겠다"],"n":1682,"g":3,"x":942.4,"y":436.7,"r":104.6},{"t":["특별관 회차를","찾기 어렵다"],"n":1633,"g":3,"x":718.2,"y":411.9,"r":103.1},{"t":["할인되는지","묻는다"],"n":3350,"g":3,"x":1041.8,"y":691.2,"r":147.7},{"t":["매진되면","다른 관을 찾는다"],"n":704,"g":3,"x":635.7,"y":583.3,"r":67.7},{"t":["어느 자리가","좋은지 묻는다"],"n":1183,"g":3,"x":808.4,"y":598.8,"r":87.7},{"t":["로그인이","자꾸 풀린다"],"n":1798,"g":4,"x":1481.6,"y":628.2,"r":108.2},{"t":["느리고","오류가 난다"],"n":3836,"g":4,"x":1176.1,"y":281.6,"r":158.0},{"t":["결제 · 취소가","안 된다"],"n":1881,"g":4,"x":1442.8,"y":394.0,"r":110.6},{"t":["개편 뒤","불편해졌다"],"n":1682,"g":4,"x":1267.2,"y":547.5,"r":104.6}]},"PH":[["광음이랑 수퍼플렉스 차이가 뭐야?",1],["어느 관에서 봐야 하죠?",1],["예매 언제 열려요?",1],["아이맥스 매진이면 어디서 보지?",1],["통신사 할인 되나요?",1],["로그인이 자꾸 풀린다",1],["시간표만 보면 무슨 관인지 모른다",1],["5만원이어도 특별하면 간다",1],["명당 자리 어디예요?",1],["로딩이 너무 길다",1],["롯시는 아직 예매 안 열었네",2],["전 지점 스페셜관을 한 번에 보고 싶다",2],["선호 영화관 3곳은 너무 적다",2],["광주엔 아이맥스가 없다",2],["자리 없어서 광음으로",2],["리클라이너 맨 앞 괜찮을까?",2],["결제가 안 된다",2],["시간표가 너무 커졌다",2],["음향이 진짜 좋았다",2],["수플 평이 생각보다 별로네",2],["용아맥 아니면 손해",2],["관람권 쓰면 천 원",2],["특전 포스터 받으러 감",2],["검색 기능이 없다",2],["4DX 감상 후기",3],["N차 관람 중",3],["돌비관 상영표만 본다",3],["취소표 언제 나와요?",3],["사이드 자리도 비추?",3],["지점마다 사양이 다르다",3],["강제 업데이트 싫다",3],["주차 넓고 쾌적함",3],["광음 +4K는 뭐임?",3],["3시간이면 리클라이너지",3],["재개봉은 특별관으로",3],["아이 데리고 갈 만한 관?",3],["일반관이랑 차이 커?",3],["가까운 특별관이 없다",3]],"TOTAL":18671};
+// 소셜 매트릭스: sub 0 질문 타이핑 → 1 글 수 → 2 점 · 짧은 글 → 3 카테고리 원 → 4 묶음 원
+var SM=(function(){
+  var el=document.getElementById('s4');if(!el)return null;
+  var L=SMD.L,cats=L.cats,grs=L.groups;
+  var cv=el.querySelector('.smc'),cx=cv.getContext('2d'),K=Math.min(2,window.devicePixelRatio||1);
+  cv.width=1920*K;cv.height=1080*K;
+  var pill=el.querySelector('.smp'),q=el.querySelector('.smq'),btn=el.querySelector('.smb'),ld=el.querySelector('.smld'),lay=el.querySelector('.sml');
+  var QS=[['특별관을 찾는 관객은 ',0],['어떤 이야기',1],['를 하고 있을까요?',0]],QN=QS.reduce(function(a,s){return a+s[0].length;},0);
+  var RES='기사 · 커뮤니티 · 앱 리뷰에서 분석한 글 18,671건';
+  function seg(n,caret){var h='',k=n;QS.forEach(function(s){var t=s[0].slice(0,Math.max(0,k));k-=s[0].length;if(t)h+=s[1]?'<b>'+t+'</b>':t;});return h+(caret?'<i></i>':'');}
+  // 결정적 난수
+  var sd=7;function rnd(){sd=(sd*16807)%2147483647;return (sd-1)/2147483646;}
+  function gauss(){return Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.2832*rnd());}
+  var N=SMD.TOTAL,hx=new Float32Array(N),hy=new Float32Array(N),tx=new Float32Array(N),ty=new Float32Array(N),rr=new Float32Array(N),aa=new Float32Array(N),dl=new Float32Array(N),ph=new Float32Array(N);
+  var tot=cats.reduce(function(a,c){return a+c.n;},0),acc=0,ci=0,lim=cats[0].n/tot*N;
+  for(var i=0;i<N;i++){
+    while(i>lim&&ci<cats.length-1){ci++;acc+=cats[ci-1].n;lim=(acc+cats[ci].n)/tot*N;}
+    var x,y;
+    if(rnd()<.3){do{x=rnd()*2-1;y=rnd()*2-1;}while(x*x+y*y>1);x*=920;y*=510;}
+    else{do{x=rnd()*2-1;y=rnd()*2-1;}while(x*x+y*y>rnd()*.35+.65);x*=780;y*=440;}
+    hx[i]=960+x;hy[i]=540+y;
+    var c=cats[ci],an=rnd()*6.2832,rd=Math.sqrt(rnd())*c.r*.86;tx[i]=c.x+Math.cos(an)*rd;ty[i]=c.y+Math.sin(an)*rd;
+    rr[i]=.55+rnd()*rnd()*1.1;aa[i]=.2+rnd()*.24;dl[i]=rnd();ph[i]=rnd()*6.28;
+  }
+  // 짧은 글 자리: 타원 안, 서로 겹치지 않게
+  var boxes=[],phs=[];
+  SMD.PH.forEach(function(p){
+    var fs=p[1]===1?24:p[1]===2?19:15,w=p[0].length*fs*.92,h=fs*1.6,ok=false,x,y,t=0;
+    while(!ok&&t<900){t++;var a=rnd()*6.2832,r=Math.sqrt(rnd());x=960+Math.cos(a)*r*(p[1]===3?860:760);y=540+Math.sin(a)*r*(p[1]===3?470:420);
+      ok=x-w/2>40&&x+w/2<1880&&y>60&&y<1020&&boxes.every(function(b){return Math.abs(b[0]-x)>(b[2]+w)/2+24||Math.abs(b[1]-y)>(b[3]+h)/2+14;});}
+    boxes.push([x,y,w,h]);var d=document.createElement('div');d.className='sma t'+p[1];d.textContent=p[0];d.style.left=x+'px';d.style.top=y+'px';lay.appendChild(d);phs.push(d);
+  });
+  function lab(o,gr){var d=document.createElement('div');d.className='smg'+(gr?' gr':'');var fs=gr?Math.max(17,Math.min(32,o.r*.135)):Math.max(15,Math.min(26,o.r*.17));
+    d.innerHTML='<b style="font-size:'+fs.toFixed(1)+'px">'+o.t.join('<br>')+'</b><span>'+(gr?'언급 ':'')+o.n.toLocaleString('en-US')+'건</span>';
+    d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.width=(o.r*2*.8)+'px';lay.appendChild(d);return d;}
+  var cl=cats.map(function(c){return lab(c,0);}),gl=grs.map(function(g){return lab(g,1);});
+  var sub=-1,t0=0,raf=0,T=[];
+  function later(f,ms){T.push(setTimeout(f,ms));}
+  function clr(){while(T.length)clearTimeout(T.pop());}
+  function ez(t){t=t<0?0:t>1?1:t;return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function eo(t){t=t<0?0:t>1?1:t;return 1-Math.pow(1-t,3);}
+  function each(a,f){a.forEach(f);}
+  function draw(){
+    var t=(performance.now()-t0)/1000;cx.setTransform(K,0,0,K,0,0);cx.clearRect(0,0,1920,1080);
+    var i,x,y,p,a,r;
+    if(sub===2||sub===3){
+      cx.fillStyle='#fff';
+      for(i=0;i<N;i++){
+        if(sub===2){p=eo((t-dl[i]*.55)/1.25);if(p<=0)continue;x=960+(hx[i]-960)*p;y=540+(hy[i]-540)*p;a=aa[i]*Math.min(1,p*1.6);r=rr[i];
+          x+=Math.sin(t*.35+ph[i])*2.2;y+=Math.cos(t*.3+ph[i])*1.6;}
+        else{p=ez((t-dl[i]*.35)/1.25);x=hx[i]+(tx[i]-hx[i])*p;y=hy[i]+(ty[i]-hy[i])*p;var f=1-eo((t-.75-dl[i]*.3)/.7);if(f<=0)continue;a=aa[i]*f;r=rr[i]*(.5+.5*f);}
+        cx.globalAlpha=a;cx.fillRect(x-r,y-r,r*2,r*2);
+      }
+      cx.globalAlpha=1;
+    }
+    cx.fillStyle='#393A40';
+    if(sub===3){for(i=0;i<cats.length;i++){var c=cats[i],g=eo((t-.8-i*.02)/1.05);if(g<=0)continue;cx.beginPath();cx.arc(c.x,c.y,c.r*(.18+.82*g),0,6.2832);cx.fill();}}
+    if(sub===4){
+      var m=ez((t-.05)/1.25);
+      for(i=0;i<cats.length;i++){var c=cats[i],G=grs[c.g];x=c.x+(G.x-c.x)*m;y=c.y+(G.y-c.y)*m;r=c.r*(1-.55*m);if(m>.98)continue;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill();}
+      for(i=0;i<grs.length;i++){var G=grs[i],g=eo((t-.35)/1.2);if(g<=0)continue;cx.beginPath();cx.arc(G.x,G.y,G.r*(.25+.75*g),0,6.2832);cx.fill();}
+    }
+    var busy=(sub===2)||(sub===3&&t<2.9)||(sub===4&&t<2.2);
+    raf=busy?requestAnimationFrame(draw):0;
+  }
+  function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
+  function show(list,on,step,base){list.forEach(function(d,k){if(!on){d.classList.remove('on');return;}later(function(){d.classList.add('on');},base+k*step);});}
+  function fitPill(){pill.style.width='auto';var w=pill.offsetWidth;pill.style.width=w+'px';return w;}
+  function pillState(n,anim){ // 0 질문 다 침, 1 결과
+    pill.classList.remove('out');pill.classList.toggle('res',n===1);
+    q.innerHTML=n===1?RES:seg(QN,true);if(!anim){pill.style.transition='none';fitPill();void pill.offsetWidth;pill.style.transition='';}
+  }
+  function enter(n,anim){ // n 단계의 처음(anim) 또는 다 나온 모습
+    clr();sub=n;t0=performance.now()-(anim?0:60000);ld.classList.remove('on');btn.classList.remove('press','hid');
+    show(phs,false);show(cl,false);show(gl,false);
+    if(n===0){pill.classList.remove('res','out');
+      if(anim){q.innerHTML=seg(0,true);pill.style.transition='none';pill.style.width='auto';var w0=pill.offsetWidth;q.innerHTML=seg(QN,true);var w1=pill.offsetWidth;q.innerHTML=seg(0,true);pill.style.width=w1+'px';void pill.offsetWidth;pill.style.transition='';
+        later(function(){pill.classList.add('up');},120);
+        for(var k=1;k<=QN;k++)(function(k){later(function(){q.innerHTML=seg(k,true);},900+k*62);})(k);
+      }else{pillState(0,false);pill.classList.add('up');}
+    }
+    else if(n===1){pill.classList.add('up');
+      if(anim){btn.classList.add('press');later(function(){btn.classList.remove('press');},180);
+        later(function(){q.style.opacity=0;btn.classList.add('hid');ld.classList.add('on');},260);
+        later(function(){ld.classList.remove('on');pill.classList.add('res');var a=pill.offsetWidth;q.innerHTML=RES;pill.style.width='auto';var b=pill.offsetWidth;pill.style.width=a+'px';void pill.offsetWidth;pill.style.width=b+'px';q.style.opacity=1;},2200);
+      }else{q.style.opacity=1;pillState(1,false);}
+    }
+    else{pill.classList.add('up','out');}
+    if(n===2)show(phs,true,anim?28:0,anim?700:0);
+    if(n===3)show(cl,true,anim?25:0,anim?1750:0);
+    if(n===4)show(gl,true,anim?60:0,anim?1300:0);
+    kick();
+  }
+  return {
+    get sub(){return sub;},
+    start:function(){enter(0,true);},
+    next:function(){if(sub<4)enter(sub+1,true);},
+    prev:function(){if(sub<=0)return;var n=sub-1;el.style.transition='opacity .18s';el.style.opacity=0;clr();
+      setTimeout(function(){enter(n,false);el.style.transition='opacity .32s';el.style.opacity=1;setTimeout(function(){el.style.transition='';},340);},190);},
+    jump:function(n){enter(n,false);},
+    stop:function(){clr();cancelAnimationFrame(raf);raf=0;sub=-1;pill.classList.remove('up','out','res');q.style.opacity=1;show(phs,false);show(cl,false);show(gl,false);cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);}
+  };
+})();
+
 function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
@@ -326,7 +468,7 @@ function count(card){
 }
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
-function clear(s){var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
+function clear(s){if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
 function sceneOff(s){s.el.classList.add('hide');}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
@@ -334,14 +476,18 @@ function play(s,wait){
   var v=s.el.querySelector('.hvid');if(v){v.pause();try{v.currentTime=0;}catch(e){}}
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
   later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
+  if(s.sm&&SM)later(function(){SM.start();},wait+200);
 }
 // 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
 function restore(s,wait){
   s.el.classList.add('reset');s.el.classList.add('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   s.el.classList.add('done');setAll(s,['up','on'],true);finish(s);
+  if(s.sm&&SM)SM.jump(4);
   later(function(){s.el.classList.remove('hide');},wait);
 }
 function go(d){
+  var cs=step?scenes[step-1]:null;
+  if(cs&&cs.sm&&SM){if(d>0&&SM.sub>=0&&SM.sub<4){SM.next();return;}if(d<0&&SM.sub>0){SM.prev();return;}}
   var n=clamp(step+d,0,N);if(n===step)return;stop();
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null;
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});

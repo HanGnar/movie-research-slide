@@ -120,6 +120,19 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 .c3b .hv{font-size:22px}
 
 
+
+/* 훅 장: 영화관 사진 + 가운데 문장 */
+html.dark,html.dark body,.dark .slide{background:#000}
+.hook{overflow:hidden}
+.hbg{position:absolute;inset:0;background:#000 url(hook_cinema.jpg) center 45%/cover no-repeat;opacity:0;transition:opacity 1.4s ease}
+.hbg.up{opacity:1}
+.hdim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.38) 70%,rgba(0,0,0,.55));opacity:0;transition:opacity 1.4s ease}
+.hdim.up{opacity:1}
+.hk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:56px;font-weight:400;line-height:1.42;letter-spacing:-0.03em;color:rgba(255,255,255,.74)}
+.hk b{font-weight:600;color:#fff}
+.hkl{display:block;overflow:hidden;padding:0 .1em .06em}
+.hkl>span{display:block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.hkl.up>span{transform:none;transition-delay:var(--d)}
 .scene{position:absolute;inset:0;transition:opacity .4s}
 .scene.hide{opacity:0;pointer-events:none}
 .reset,.reset *{transition:none!important}
@@ -259,19 +272,29 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 </div>
 </div>
 
+<!-- ── 3 훅: 문제를 보는 관점 ── -->
+<div class="scene hide hook" id="s3">
+<div class="hbg"></div>
+<div class="hdim"></div>
+<h2 class="hk">
+<span class="hkl" style="--d:.55s"><span>이 문제는 단순히 <b>오프라인 특별관</b>이나</span></span>
+<span class="hkl" style="--d:.72s"><span><b>마케팅만의 문제</b>가 아니라고 생각했습니다</span></span>
+</h2>
+</div>
+
 </div></div>
 <script>
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
 var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(el){
-  return {el:el,ttl:el.querySelector('.ttl'),cards:[].slice.call(el.querySelectorAll('.card'))};});
+  return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('hook')};});
 var N=scenes.length,step=0,T=[];
 function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
 function later(fn,ms){T.push(setTimeout(fn,ms));}
 function stop(){while(T.length)clearTimeout(T.pop());}
-function els(s){return [s.ttl].concat(s.cards);}
+function els(s){return [].slice.call(s.el.querySelectorAll('.ttl,.card,.hbg,.hdim,.hkl'));}
 function count(card){
   card.querySelectorAll('[data-to]').forEach(function(el){
     var to=+el.dataset.to,dec=+el.dataset.dec,suf=el.dataset.suf,dur=900;
@@ -302,6 +325,9 @@ function go(d){
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null;
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
   if(cur){sceneOff(cur);later(function(){clear(cur);},420);}
+  var toDark=!!(nxt&&nxt.dark),fromDark=!!(cur&&cur.dark);
+  if(toDark||!fromDark)root.classList.toggle('dark',toDark);
+  else later(function(){root.classList.remove('dark');},380);
   if(n===0){root.classList.remove('lit');}
   else{root.classList.add('lit');
     if(d>0)play(nxt,cur?380:0);else restore(nxt,360);}

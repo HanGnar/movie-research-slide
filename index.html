@@ -135,7 +135,8 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .hglow{position:absolute;left:956px;top:232px;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:radial-gradient(circle,rgba(190,215,255,.5),rgba(90,140,255,.16) 28%,rgba(60,100,255,0) 60%);mix-blend-mode:screen;opacity:0;pointer-events:none}
 .hglow.up{opacity:.5;animation:hkIn 2.2s 5.4s cubic-bezier(.45,0,.55,1) both}
 .hbeam{position:absolute;inset:0;filter:blur(22px);mix-blend-mode:screen;opacity:0;pointer-events:none}
-.hbeam i{position:absolute;inset:0;clip-path:polygon(49.2% 21%,50.4% 21%,76% 68%,24% 68%);background:linear-gradient(to bottom,rgba(185,210,255,.42),rgba(170,200,255,.16) 55%,rgba(170,200,255,0))}
+.hbeam i{position:absolute;inset:0;clip-path:polygon(49.2% 21%,50.4% 21%,92% 100%,8% 100%);background:linear-gradient(to bottom,rgba(185,210,255,.42) 21%,rgba(175,205,255,.22) 42%,rgba(170,200,255,.1) 58%,rgba(170,200,255,.035) 72%,rgba(170,200,255,0) 86%)}
+.hbeam::after{content:'';position:absolute;left:50%;top:70%;width:1500px;height:560px;margin:-280px 0 0 -750px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(170,200,255,.09),rgba(170,200,255,.04) 45%,rgba(170,200,255,0) 72%)}
 .hbeam.up{opacity:1;animation:hkIn 2.4s 5.45s cubic-bezier(.45,0,.55,1) both}
 @keyframes hkIn{from{opacity:0}to{opacity:1}}
 .hk.up{opacity:1}

@@ -6,87 +6,115 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#F9FAFB;overflow:hidden}
-body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased;color:#0E1A2B;letter-spacing:-0.02em}
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 .slide{position:relative;width:1920px;height:1080px;flex:none;background:#F9FAFB;transform:scale(var(--s,1));transform-origin:center}
-.tx{position:absolute;white-space:nowrap;line-height:1}
-.card{position:absolute;top:320px;height:700px;background:#fff;border:1px solid #E1E4E8;border-radius:11px}
-.sh{position:absolute}
-.bar{background:#DDE1E7;border-radius:4px 4px 0 0}.bar.hi{background:#0E1A2B}
-.rw{background:#DDE1E7;border-radius:6px;height:52px}.rw.hi{background:#0E1A2B}
-svg{position:absolute;left:0;top:0;overflow:visible}
-.rev .sh,.rev svg,.rev .card{opacity:0}
-.rev,.rev .slide{background:#fff!important}
 
-.grow{transform-origin:bottom;}
+.ttl{position:absolute;left:60px;top:96px;font-size:60px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+
+.cards{position:absolute;left:60px;right:60px;top:330px;bottom:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid #E1E4E8;border-radius:12px;padding:64px 40px 56px;display:flex;flex-direction:column;align-items:center;min-width:0}
+.card h3{font-size:30px;font-weight:700;line-height:1.3;text-align:center;color:#0E1A2B}
+.body{flex:1;width:100%;display:flex;align-items:center;justify-content:center}
+
+/* 1 세로 막대 */
+.c1{display:flex;flex-direction:column;align-items:center}
+.cap{font-size:20px;font-weight:700;color:#3B4758}
+.c1 .cap{margin-bottom:28px}
+.plot{display:flex;align-items:flex-end;gap:56px;padding:0 28px;border-bottom:1.5px solid #CBD0D8}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px;width:112px}
+.val{font-size:20px;font-weight:600;color:#3B4758}
+.bar{width:112px;background:#DDE1E7;border-radius:6px 6px 0 0;transform-origin:bottom}
+.bar.hi{background:#0E1A2B}
+.yrs{display:flex;gap:56px;padding:0 28px;margin-top:14px}
+.yrs span{width:112px;text-align:center;font-size:18px;color:#8C8C8C}
+
+/* 2 가로 막대 */
+.c2{display:flex;flex-direction:column;gap:56px}
+.grp{display:flex;flex-direction:column;gap:12px}
+.grp .cap{margin-bottom:4px}
+.row{display:flex;align-items:center;gap:20px}
+.rw{height:64px;border-radius:8px;background:#DDE1E7;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:20px;font-weight:600;color:#3B4758;flex:none}
+.rw.hi{background:#0E1A2B;color:#fff}
+.pct{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.pct strong{font-size:34px;font-weight:800;color:#0E1A2B}
+.pct em{font-style:normal;font-size:18px;font-weight:700;color:#3B4758}
+
+/* 3 방사형 */
+.c3 svg{display:block;overflow:visible}
+.c3 text{font-family:inherit;letter-spacing:-0.02em}
+
+/* 등장 */
 .in .bar{animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:scaleY(0)}to{transform:none}}
-.bar{transform-origin:bottom}
 .in .rw{animation:rt 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rt{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.rw{clip-path:inset(0 0 0 0)}
-.in .tx.fd,.in .nd{animation:fd .8s .6s both}
+.in .fd{animation:fd .8s .6s both}
 @keyframes fd{from{opacity:0}to{opacity:1}}
 </style></head>
 <body class="">
 <div class="stage"><div class="slide" id="slide">
-<div class="card" style="left:60px;width:590px"></div>
-<div class="card" style="left:665px;width:590px"></div>
-<div class="card" style="left:1270.5px;width:603.5px"></div>
-<div class="sh" style="left:104.5px;top:805px;width:499.5px;height:1px;background:#CBD0D8"></div>
-<div class="sh bar" style="left:166.5px;top:574px;width:84px;height:231px"></div>
-<div class="sh bar" style="left:312.5px;top:676.5px;width:84px;height:128.5px"></div>
-<div class="sh bar hi" style="left:458.5px;top:695.5px;width:84px;height:109.5px"></div>
-<div class="sh rw" style="left:695px;top:554.5px;width:380px"></div>
-<div class="sh rw hi" style="left:695px;top:616.5px;width:336px"></div>
-<div class="sh rw" style="left:695px;top:724.5px;width:261.5px"></div>
-<div class="sh rw hi" style="left:695px;top:786.5px;width:380px"></div>
-<svg width="1920" height="1080" viewBox="0 0 1920 1080">
-<circle cx="1571.5" cy="664" r="126" fill="none" stroke="#CBD2DB" stroke-width="1.2" stroke-dasharray="7 6"/>
-<g stroke="#CBD2DB" stroke-width="1.2">
-<line x1="1571.5" y1="664" x2="1571.5" y2="538"/><line x1="1571.5" y1="664" x2="1680.5" y2="601"/><line x1="1571.5" y1="664" x2="1680.5" y2="727"/><line x1="1571.5" y1="664" x2="1462.5" y2="727"/><line x1="1571.5" y1="664" x2="1462.5" y2="601"/></g>
-<g fill="#F1F3F6"><circle cx="1571.5" cy="538" r="44.75"/><circle cx="1680.5" cy="601" r="44.75"/><circle cx="1680.5" cy="727" r="44.75"/><circle cx="1462.5" cy="727" r="44.75"/><circle cx="1462.5" cy="601" r="44.75"/></g>
-<circle cx="1571.5" cy="664" r="56.5" fill="#0E1A2B"/>
-</svg>
-<span class="tx" id="t1" style="left:60.50px;top:144.40px;font-size:34.480px;font-weight:500;color:#000;letter-spacing:-0.02em">영화관 소비는 단순 관람에서</span>
-<span class="tx" id="t2" style="left:60.50px;top:188.90px;font-size:34.465px;font-weight:500;color:#000;letter-spacing:-0.02em">특별한 경험 선택으로 변화</span>
-<span class="tx" id="a1" style="left:163.50px;top:384.00px;font-size:25.779px;font-weight:700;color:#0E1A2B;letter-spacing:-0.02em">극장 방문은 줄고, 관람은 더 선택적으로</span>
-<span class="tx" id="a4" style="left:285.00px;top:523.20px;font-size:15.942px;font-weight:700;color:#3B4758;letter-spacing:-0.02em">1인당 연평균 관람 횟수</span>
-<span class="tx fd" id="v1" style="left:190.50px;top:554.30px;font-size:12.849px;font-weight:400;color:#3B4758;letter-spacing:-0.02em">4.37회</span>
-<span class="tx fd" id="v2" style="left:336.00px;top:656.80px;font-size:12.897px;font-weight:400;color:#3B4758;letter-spacing:-0.02em">2.44회</span>
-<span class="tx fd" id="v3" style="left:482.50px;top:675.30px;font-size:12.868px;font-weight:400;color:#3B4758;letter-spacing:-0.02em">2.08회</span>
-<span class="tx" id="y1" style="left:189.00px;top:821.60px;font-size:12.827px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">2019년</span>
-<span class="tx" id="y2" style="left:334.50px;top:821.10px;font-size:12.671px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">2023년</span>
-<span class="tx" id="y3" style="left:480.50px;top:821.10px;font-size:12.667px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">2025년</span>
-<span class="tx" id="b1" style="left:807.00px;top:384.50px;font-size:25.678px;font-weight:700;color:#0E1A2B;letter-spacing:-0.02em">OTT와 차별화되는 특별관 수요</span>
-<span class="tx" id="b4" style="left:695.50px;top:528.20px;font-size:15.773px;font-weight:700;color:#3B4758;letter-spacing:-0.02em">전체 관객수</span>
-<span class="tx" id="r1a" style="left:709.00px;top:571.00px;font-size:15.429px;font-weight:600;color:#3B4758;letter-spacing:-0.02em">2024</span>
-<span class="tx" id="r1b" style="left:987.00px;top:572.50px;font-size:15.778px;font-weight:600;color:#3B4758;letter-spacing:-0.02em">1억 2천만명</span>
-<span class="tx" id="r2a" style="left:709.00px;top:633.00px;font-size:15.435px;font-weight:600;color:#fff;letter-spacing:-0.02em">2025</span>
-<span class="tx" id="r2b" style="left:943.00px;top:634.50px;font-size:15.772px;font-weight:600;color:#fff;letter-spacing:-0.02em">1억 6백만명</span>
-<span class="tx" id="b5" style="left:695.50px;top:698.20px;font-size:15.918px;font-weight:700;color:#3B4758;letter-spacing:-0.02em">특수상영 매출액</span>
-<span class="tx" id="r3a" style="left:709.00px;top:741.00px;font-size:15.429px;font-weight:600;color:#3B4758;letter-spacing:-0.02em">2024</span>
-<span class="tx" id="r3b" style="left:888.00px;top:742.00px;font-size:15.600px;font-weight:600;color:#3B4758;letter-spacing:-0.02em">759억원</span>
-<span class="tx" id="r4a" style="left:709.00px;top:803.00px;font-size:15.435px;font-weight:600;color:#fff;letter-spacing:-0.02em">2025</span>
-<span class="tx" id="r4b" style="left:998.00px;top:804.50px;font-size:15.783px;font-weight:600;color:#fff;letter-spacing:-0.02em">1,100억원</span>
-<span class="tx fd" id="p1" style="left:1047.00px;top:622.00px;font-size:25.357px;font-weight:800;color:#0E1A2B;letter-spacing:-0.02em">13.8%</span>
-<span class="tx fd" id="p2" style="left:1071.00px;top:649.00px;font-size:15.600px;font-weight:700;color:#3B4758;letter-spacing:-0.02em">감소</span>
-<span class="tx fd" id="p3" style="left:1091.00px;top:792.00px;font-size:25.333px;font-weight:800;color:#0E1A2B;letter-spacing:-0.02em">46.3%</span>
-<span class="tx fd" id="p4" style="left:1117.50px;top:819.00px;font-size:15.600px;font-weight:700;color:#3B4758;letter-spacing:-0.02em">증가</span>
-<span class="tx" id="c1" style="left:1405.50px;top:384.00px;font-size:24.231px;font-weight:700;color:#0E1A2B;letter-spacing:-0.02em">방문 한 번의 가치를 높이는 방향으로</span>
-<span class="tx" id="n1" style="left:1548.50px;top:523.10px;font-size:13.000px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">공연·팬덤</span>
-<span class="tx" id="n2" style="left:1555.50px;top:544.10px;font-size:12.800px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">콘텐츠</span>
-<span class="tx" id="n3" style="left:1669.50px;top:597.60px;font-size:13.015px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">F&amp;B</span>
-<span class="tx" id="n4" style="left:1659.00px;top:723.60px;font-size:12.852px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">굿즈·MD</span>
-<span class="tx" id="n5" style="left:1441.00px;top:713.10px;font-size:12.847px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">프리미엄</span>
-<span class="tx" id="n6" style="left:1452.00px;top:732.60px;font-size:12.683px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">상영</span>
-<span class="tx" id="n7" style="left:1446.50px;top:597.10px;font-size:12.800px;font-weight:400;color:#0E1A2B;letter-spacing:-0.02em">특별관</span>
-<span class="tx" id="k1" style="left:1548.00px;top:651.80px;font-size:13.020px;font-weight:400;color:#fff;letter-spacing:-0.02em">영화 관람</span>
-<span class="tx" id="k2" style="left:1551.00px;top:673.10px;font-size:13.000px;font-weight:400;color:#B9C2CD;letter-spacing:-0.02em">방문 1회</span>
-<span class="tx" id="g1" style="left:1630.00px;top:506.10px;font-size:12.800px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">콘텐츠</span>
-<span class="tx" id="g2" style="left:1749.00px;top:658.10px;font-size:13.000px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">부가 소비</span>
-<span class="tx" id="g3" style="left:1347.50px;top:658.60px;font-size:12.000px;font-weight:400;color:#8C8C8C;letter-spacing:-0.02em">관람 경험</span>
 
+<h1 class="ttl">영화관 소비는 단순 관람에서<br>특별한 경험 선택으로 변화</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>극장 방문은 줄고, 관람은 더 선택적으로</h3>
+<div class="body"><div class="c1">
+<div class="cap">1인당 연평균 관람 횟수</div>
+<div class="plot">
+<div class="col"><span class="val fd">4.37회</span><div class="bar" style="height:300px"></div></div>
+<div class="col"><span class="val fd">2.44회</span><div class="bar" style="height:168px"></div></div>
+<div class="col"><span class="val fd">2.08회</span><div class="bar hi" style="height:143px"></div></div>
+</div>
+<div class="yrs"><span>2019년</span><span>2023년</span><span>2025년</span></div>
+</div></div>
+</div>
+
+<div class="card">
+<h3>OTT와 차별화되는 특별관 수요</h3>
+<div class="body"><div class="c2">
+<div class="grp">
+<div class="cap">전체 관객수</div>
+<div class="row"><div class="rw" style="width:380px"><span>2024</span><span>1억 2천만명</span></div></div>
+<div class="row"><div class="rw hi" style="width:336px"><span>2025</span><span>1억 6백만명</span></div><div class="pct fd"><strong>13.8%</strong><em>감소</em></div></div>
+</div>
+<div class="grp">
+<div class="cap">특수상영 매출액</div>
+<div class="row"><div class="rw" style="width:262px"><span>2024</span><span>759억원</span></div></div>
+<div class="row"><div class="rw hi" style="width:380px"><span>2025</span><span>1,100억원</span></div><div class="pct fd"><strong>46.3%</strong><em>증가</em></div></div>
+</div>
+</div></div>
+</div>
+
+<div class="card">
+<h3>방문 한 번의 가치를 높이는 방향으로</h3>
+<div class="body"><div class="c3">
+<svg width="540" height="420" viewBox="-252 -205 504 392">
+<circle r="145" fill="none" stroke="#CBD2DB" stroke-width="1.5" stroke-dasharray="8 7"/>
+<g stroke="#CBD2DB" stroke-width="1.5"><line x2="0" y2="-145"/><line x2="125" y2="-72"/><line x2="125" y2="72"/><line x2="-125" y2="72"/><line x2="-125" y2="-72"/></g>
+<g fill="#F1F3F6"><circle cy="-145" r="52"/><circle cx="125" cy="-72" r="52"/><circle cx="125" cy="72" r="52"/><circle cx="-125" cy="72" r="52"/><circle cx="-125" cy="-72" r="52"/></g>
+<circle r="66" fill="#0E1A2B"/>
+<g font-size="17" fill="#0E1A2B" text-anchor="middle">
+<text y="-151">공연·팬덤</text><text y="-130">콘텐츠</text>
+<text x="125" y="-66">F&amp;B</text>
+<text x="125" y="78">굿즈·MD</text>
+<text x="-125" y="68">프리미엄</text><text x="-125" y="90">상영</text>
+<text x="-125" y="-66">특별관</text>
+</g>
+<text y="-4" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">영화 관람</text>
+<text y="20" font-size="17" fill="#B9C2CD" text-anchor="middle">방문 1회</text>
+<g font-size="16" fill="#8C8C8C" text-anchor="middle">
+<text x="96" y="-176">콘텐츠</text>
+<text x="222" y="6">부가 소비</text>
+<text x="-222" y="6">관람 경험</text>
+</g>
+</svg>
+</div></div>
+</div>
+
+</div>
 </div></div>
 <script>
 (function(){var s=document.getElementById('slide');setTimeout(function(){document.body.classList.add('in');},150);function fit(){s.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}fit();addEventListener('resize',fit);})();

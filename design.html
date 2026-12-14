@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테스트 설계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E6E9EE}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;letter-spacing:-0.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#F9FAFB;transform-origin:0 0;transform:scale(var(--s,1))}
+.hd{position:absolute;top:40px;left:0;right:40px;height:18px;font-size:18px;line-height:1;color:#8C8C8C}
+.hd span{position:absolute;top:0}
+h2{position:absolute;left:40px;top:138px;width:1040px;font-size:34px;font-weight:500;line-height:1.32;color:#000}
+.desc{position:absolute;left:1123px;top:138px;width:757px;font-size:20px;line-height:1.5;color:#3B4758}
+.card{position:absolute;left:40px;top:290px;width:1840px;height:750px;background:#fff;border:1px solid #E1E4E8;border-radius:12px;overflow:hidden}
+table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+th,td{font-size:18px;line-height:1.5;letter-spacing:-0.02em;text-align:left;padding:0 24px;vertical-align:middle}
+th{height:52px;background:#F1F3F6;font-size:16px;font-weight:500;color:#3B4758;border-bottom:1px solid #DCE1E7}
+td{font-weight:400;color:#3B4758;border-bottom:1px solid #DCE1E7}
+th:first-child,td:first-child{padding-left:32px} th:last-child,td:last-child{padding-right:32px}
+tr:last-child td{border-bottom:0}
+td+td,th+th{border-left:1px solid #EEF0F3}
+/* 글 역할 다섯 가지: 이름 18/600 진하게 · 핵심 값 18/600 진하게 · 알 수 있었던 것 18/500 진하게 · 자료 18/400 본문색 · 단위 · 라벨 18/400 흐리게(번호만 16/600) */
+.c1,.k{font-weight:600;color:#0E1A2B}
+.nb{font-size:16px;font-weight:600;color:#8C8C8C;margin-right:12px}
+.c4,.ins{font-weight:500;color:#0E1A2B}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+.m th.num,.m td.num{padding:0 10px}
+.m th.num{white-space:nowrap}
+small{font-weight:400}
+tbody tr{height:139px}
+.m tbody tr{height:77px}
+td.num b,.br b,td.w{font-weight:600;color:#0E1A2B}
+small,.kv em{font-size:18px;font-style:normal;color:#8C8C8C}
+.br{display:flex;align-items:center;gap:20px}
+.tr{flex:1;height:16px;border-radius:4px;background:#EEF0F3;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:4px;background:#9AA5B4}
+.br b{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:inline-block;margin-right:20px;white-space:nowrap}
+.kv em{margin-right:6px}
+.res{position:absolute;left:40px;top:936px;width:1840px;height:104px;background:#F2F3F5;border-radius:12px;padding:0 40px;display:flex;flex-direction:column;justify-content:center;gap:6px;letter-spacing:-0.02em}
+.res b{font-size:22px;font-weight:500;line-height:1.4;color:#0E1A2B}
+.res span{font-size:16px;font-weight:400;line-height:1.5;color:#3B4758}
+.frame+.frame{margin-top:24px}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{background:#F9FAFB}.frame{width:1920px;height:1080px;aspect-ratio:auto}.slide{transform:none}}
+
+/* 기준 장표 추가: 칸 안 보조 줄 · 라벨 줄(라벨 18/400 흐리게 · 값 18/400 본문색 · 첫 줄 18/500 진하게) */
+.cr tbody tr{height:232px}
+.cr td{vertical-align:top;padding-top:24px;padding-bottom:20px}
+.sub{margin-top:6px;font-weight:400;color:#3B4758}
+.lead{font-weight:500;color:#0E1A2B;margin-bottom:8px}
+.dl{display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:4px}
+.dl em{font-style:normal;color:#8C8C8C;font-weight:400}
+.ms tbody tr{height:69.8px}
+.ms td.grp{vertical-align:top;padding-top:21px}
+.ms td.grp.one{vertical-align:middle;padding-top:0}
+.ms tr>td:first-child:not(.grp){border-left:1px solid #EEF0F3;padding-left:24px}
+.sub2{margin-top:2px;font-weight:400;color:#8C8C8C}
+
+html,body{background:#F1F3F6}
+.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:20px 0;background:#F1F3F6}
+.ivbtn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border:1px solid #CDD2D9;border-radius:999px;background:#fff;color:#3B4758;font:inherit;font-size:20px;font-weight:500;letter-spacing:-.02em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.ivbtn:hover{color:#0E1A2B;border-color:#0E1A2B;background:#F9FAFB}
+.ivbtn.on{color:#0E1A2B;border-color:#0E1A2B}
+.pane{display:none;padding:0 0 28px}.pane.on{display:block}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));aspect-ratio:auto;margin:0 auto;border-radius:12px;box-shadow:0 10px 30px rgba(14,26,43,.08)}
+.frame+.frame{margin-top:24px}
+.wt td{vertical-align:top;padding-top:36px;text-align:center}
+.wt th{text-align:left}
+.wph{position:relative;width:274px;height:560px;margin:0 auto 28px;filter:drop-shadow(0 14px 24px rgba(14,26,43,.14))}
+.wvs{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#fff;border-radius:14.5% / 6.67%}
+.wvs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wt .lead{margin-bottom:4px}
+</style></head>
+<body><div class="tabs"><button class="ivbtn on" type="button" data-i="0">웹 테스트 제작</button><button class="ivbtn" type="button" data-i="1">성공 기준</button><button class="ivbtn" type="button" data-i="2">측정 항목</button></div><div class="pane on"><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">웹 테스트 제작</span></div>
+<h2>웹 사용성 테스트 제작<br>링크 하나로 사전 질문 · 과업 수행 · 사후 설문을 진행</h2>
+<p class="desc">과업 중 시간 · 누름 · 경로 · 화면 상태를 자동 기록<br>녹화는 화면 상태를 기록한 뒤 재생 · 안내문 동의 후 기록</p>
+<div class="card wt"><table><colgroup><col><col><col></colgroup><thead><tr><th><span class="nb">01</span>시작 · 사전 질문</th><th><span class="nb">02</span>과업 수행 · 자동 기록</th><th><span class="nb">03</span>사후 설문</th></tr></thead><tbody><tr><td><div class="wph"><div class="wvs"><video src="ut_link.mp4" muted loop playsinline preload="auto"></video></div><img class="wvf" src="ut1/frame.webp" alt=""></div><p class="lead">참가자 이름 입력 · 녹화 동의 후 시작</p><p class="sub">사전 질문 4개 → 미션 안내</p></td><td><div class="wph"><div class="wvs"><video src="app_rec.mp4" muted loop playsinline preload="auto"></video></div><img class="wvf" src="ut1/frame.webp" alt=""></div><p class="lead">기록 중 · 시간 · 터치 수를 화면 위에 표시</p><p class="sub">종료 기준을 채우면 과업 자동 종료 · 제한 100초</p></td><td><div class="wph"><div class="wvs"><video src="survey_rec.mp4" muted loop playsinline preload="auto"></video></div><img class="wvf" src="ut1/frame.webp" alt=""></div><p class="lead">과업마다 쉬움 정도 · 의견 입력</p><p class="sub">마무리에 앱 비교 · 기능 인지도 질문</p></td></tr></tbody></table></div>
+</section></div></div><div class="pane"><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>과업별 성공 기준 T1–T3<br>종료 기준과 성공 · 헤맴 · 실패 판정</h2>
+<p class="desc">기준을 채우면 평가 링크가 과업을 자동으로 끝냄<br>자동 제안 판정을 연구자가 확인해 최종 판정함</p>
+<div class="card cr"><table><colgroup><col style="width:280px"><col style="width:380px"><col style="width:680px"><col></colgroup><thead><tr><th>과업</th><th>참가자 과업</th><th>자동 종료 기준</th><th>판정</th></tr></thead><tbody><tr><td class="c1"><span class="nb">T1</span>영화 탐색<p class="sub">숀 더 쉽 영화를 찾아 예매 화면까지 가는지 확인</p></td><td><p class="lead">‘숀 더 쉽’을 찾아 선택</p><div class="dl"><em>시작</em><span>처음 화면</span><em>제한</em><span>100초</span></div></td><td><p class="lead">숀 더 쉽 예매 화면에 들어가는가</p><div class="dl"><em>공통</em><span>예매하기 버튼 · 예매 시트 · 영화별 예매 중 하나로 숀 더 쉽 예매 화면에 들어감</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>다른 영화를 고름 · 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T2</span>관람 장소 비교<p class="sub">평촌 대신 잠실 근처 영화관을 찾아 상영 여부를 보는지 확인</p></td><td><p class="lead">잠실 근처 영화관 두 곳에서 숀 더 쉽 상영 확인</p><div class="dl"><em>시작</em><span>예매 화면 · 평촌</span><em>제한</em><span>100초</span></div></td><td><p class="lead">잠실 근처 영화관을 두 곳 이상 고르는가</p><div class="dl"><em>공통</em><span>평촌을 빼고 고른 영화관이 모두 잠실 근처(월드타워 · 강동 · 건대입구 · 위례 · 도곡)이며 두 곳 이상</span><em>집계</em><span>1초 이상 본 영화관만 셈</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>잠실 근처가 아닌 영화관만 고름 · 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T3</span>스페셜관 비교<p class="sub">스페셜관 정보를 찾아 차이를 비교하고 고르는지 확인</p></td><td><p class="lead">고른 영화관들의 스페셜관 정보 비교</p><div class="dl"><em>시작</em><span>As-Is 월드타워 영화관 화면 · To-Be 예매 화면 · 월드타워</span><em>제한</em><span>100초</span></div></td><td><p class="lead">스페셜관 상세 설명을 확인하는가</p><div class="dl"><em>As-Is</em><span>메뉴 &gt; 스페셜관 상세 화면으로 이동, 또는 영화 상세의 스페셜관 뱃지 설명을 엶</span><em>To-Be</em><span>As-Is 경로 또는 스페셜 뱃지 · 스페셜관 종류 · 정보로 상세를 확인한 뒤 스페셜관 회차를 고름</span><em>진행자</em><span>고른 이유를 말로 확인</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>설명을 보지 않고 고름 · 이유를 말하지 못함 · 포기 · 100초 초과</span></div></td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>과업별 성공 기준 T4–T6<br>종료 기준과 성공 · 헤맴 · 실패 판정</h2>
+<p class="desc">기준을 채우면 평가 링크가 과업을 자동으로 끝냄<br>자동 제안 판정을 연구자가 확인해 최종 판정함</p>
+<div class="card cr"><table><colgroup><col style="width:280px"><col style="width:380px"><col style="width:680px"><col></colgroup><thead><tr><th>과업</th><th>참가자 과업</th><th>자동 종료 기준</th><th>판정</th></tr></thead><tbody><tr><td class="c1"><span class="nb">T4</span>상영 시간 선택<p class="sub">두 영화관의 시간표를 비교해 회차를 고르는지 확인</p></td><td><p class="lead">토요일 20–24시 회차가 더 많은 영화관에서 회차 선택</p><div class="dl"><em>시작</em><span>예매 화면 · 평촌</span><em>제한</em><span>100초</span></div></td><td><p class="lead">두 영화관 시간표를 비교한 뒤 회차를 고르는가</p><div class="dl"><em>As-Is</em><span>두 영화관 시간표를 번갈아 본 뒤 한 영화관의 회차를 고름</span><em>To-Be</em><span>나란히 보기 또는 번갈아 보기로 비교한 뒤 회차를 고름</span><em>집계</em><span>1초 이상 본 영화관만 셈 · 20–24시 조건은 판정하지 않음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>한 영화관만 보고 고름 · 비교 없이 고름 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T5</span>좌석 선택<p class="sub">나란히 앉을 자리가 없을 때 조건을 유지한 채 대안 회차를 찾는지 확인</p></td><td><p class="lead">나란히 앉을 자리, 없으면 같은 조건의 다른 영화관 · 회차 찾기</p><div class="dl"><em>시작</em><span>좌석 선택 · 나란히 앉을 자리 없음</span><em>제한</em><span>100초</span></div></td><td><p class="lead">조건을 유지한 채 다른 회차의 좌석 화면에 들어가는가</p><div class="dl"><em>공통</em><span>인원 2명 · 같은 영화 · 같은 날짜 · 처음 회차 앞뒤 1시간으로 다른 영화관이나 회차의 좌석 화면에 들어감</span><em>참고</em><span>좌석 선택 · 결제하기는 필요 없음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>인원 · 영화 · 시간을 바꿈 · 대안을 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T6</span>좌석 시야 비교<p class="sub">좌석을 고르기 전에 좌석 시야를 확인하는지 확인</p></td><td><p class="lead">좌석 시야를 확인하고 자리 하나 선택</p><div class="dl"><em>시작</em><span>인원 선택 화면 · 수퍼플렉스</span><em>제한</em><span>100초 · To-Be만</span></div></td><td><p class="lead">좌석을 고르고 좌석 시야를 확인하는가</p><div class="dl"><em>As-Is</em><span>수행하지 않음</span><em>To-Be</em><span>좌석을 고르고 [좌석 시야 보기] 화면을 한 번 이상 엶</span><em>참고</em><span>결제하기는 필요 없음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>좌석 시야를 열지 않고 좌석만 고름 · 포기 · 100초 초과</span></div></td></tr></tbody></table></div>
+</section></div></div><div class="pane"><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>사용성 평가 측정 항목 10개<br>과업 성과 · 막힌 지점 · 개선안 효과 · 주관 평가로 나눠 수집</h2>
+<p class="desc">녹화는 화면 상태를 기록한 뒤 재생 · 안내문 동의 후 기록, 참가자 코드로만 저장<br>제외 최종 선택값(로그에 포함) · 도움 요청 · think-aloud(진행자 메모) ·<br>히트맵(재생 화면의 클릭 점으로 대체)</p>
+<div class="card ms"><table>
+<colgroup><col style="width:280px"><col style="width:400px"><col style="width:420px"><col></colgroup>
+<thead><tr><th>구분</th><th>항목</th><th>얻는 것</th><th>수집 방식</th></tr></thead>
+<tbody><tr><td class="c1 grp" rowspan="4">A. 과업 성과<p class="sub2">과업 × 버전별</p></td><td class="c1"><span class="nb">01</span>성공 여부 · 등급(S/P1/P2/F)</td><td class="c4">두 버전의 성공률 차이</td><td>자동 종료 기준으로 판정</td></tr><tr><td class="c1"><span class="nb">02</span>수행시간</td><td class="c4">어느 버전이 더 빠른지</td><td>자동 측정</td></tr><tr><td class="c1"><span class="nb">03</span>탭 횟수 · 최단 경로 대비</td><td class="c4">불필요한 동작의 양</td><td>자동(과업별 최소 누름 수 기준)</td></tr><tr><td class="c1"><span class="nb">04</span>사용경로</td><td class="c4">실제로 지나간 화면의 순서</td><td>자동 기록</td></tr><tr><td class="c1 grp" rowspan="4">B. 막힌 지점 찾기<p class="sub2">개선 근거</p></td><td class="c1"><span class="nb">05</span>클릭 로그와 재생</td><td class="c4">멈춘 곳, 누른 대상</td><td>시각 · 대상 · 화면 자동 기록</td></tr><tr><td class="c1"><span class="nb">06</span>정지 구간</td><td class="c4">이해하지 못한 화면</td><td>5초 이상 멈춤 계산</td></tr><tr><td class="c1"><span class="nb">07</span>되돌림 위치</td><td class="c4">잘못 들어간 화면</td><td>뒤로가기 한 화면 기록</td></tr><tr><td class="c1"><span class="nb">08</span>헛누름</td><td class="c4">눌러도 되는지 모르는 요소</td><td>반응 없는 누름 집계</td></tr><tr><td class="c1 grp one" rowspan="1">C. 개선안 효과 증명<p class="sub2">To-Be</p></td><td class="c1"><span class="nb">09</span>신규 기능 사용 여부</td><td class="c4">개선 기능을 찾아 썼는지</td><td>나란히 보기 · 다른 영화관 보기 · 시야 보기 · 비교표 사용 기록</td></tr><tr><td class="c1 grp one" rowspan="1">D. 주관 평가<p class="sub2">체감과 이유</p></td><td class="c1"><span class="nb">10</span>쉬움 정도 · 피드백 · SUS · 선호</td><td class="c4">체감 난이도와 선호 이유</td><td>과업마다 입력, 마무리에 SUS와 선호 질문</td></tr></tbody>
+</table></div>
+</section></div></div><script>
+(function(){
+var bs=[].slice.call(document.querySelectorAll('.tabs .ivbtn')),ps=[].slice.call(document.querySelectorAll('.pane'));
+function fit(){var w=document.documentElement.clientWidth-80,h=document.documentElement.clientHeight-112;var s=Math.min(w/1920,h/1080);document.documentElement.style.setProperty('--s',s);
+  [].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform='scale('+s+')';});}
+function vid(){ps.forEach(function(p){[].forEach.call(p.querySelectorAll('video'),function(v){if(p.classList.contains('on')){var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});});}
+function show(i){bs.forEach(function(b,j){b.classList.toggle('on',i===j);});ps.forEach(function(p,j){p.classList.toggle('on',i===j);});scrollTo(0,0);vid();}
+bs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');if(e.key==='ArrowRight')show(Math.min(bs.length-1,bs.findIndex(function(b){return b.classList.contains('on')})+1));if(e.key==='ArrowLeft')show(Math.max(0,bs.findIndex(function(b){return b.classList.contains('on')})-1));});
+fit();addEventListener('resize',fit);vid();
+})();
+</script></body></html>

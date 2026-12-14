@@ -152,6 +152,8 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .hkl.up>span{transform:none;transition-delay:var(--d)}
 .scene{position:absolute;inset:0;transition:opacity .4s}
 .scene.hide{opacity:0;pointer-events:none}
+/* 0 오프닝 영상(30초, 소리 있음): Enter로 들어오면 처음부터 재생, 끝나면 마지막 장면에 멈춤 · 다음 Enter로 다음 장 */
+.opv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
 .reset,.reset *{transition:none!important}
 /* 소셜 매트릭스(포폴 발표 웹 3부와 같은 양식): 검색창 질문 → 글 수 → 점 · 짧은 글 → 카테고리 원 → 묶음 원 */
 .sma{position:absolute;white-space:nowrap;line-height:1;letter-spacing:-.01em;opacity:0;transform:translate(-50%,-50%);transition:opacity .6s}
@@ -264,6 +266,9 @@ html.ivopen .pgn{opacity:0;pointer-events:none}
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
 <div class="stage"><div class="slide" id="slide">
+
+<!-- ── 0 오프닝 영상 ── -->
+<div class="scene hide op" id="sop"><video class="opv" src="opening.mp4" poster="opening_poster.jpg" playsinline preload="auto"></video></div>
 
 <!-- ── 1 영화 산업 리서치 ── -->
 <div class="scene hide" id="s1">
@@ -448,7 +453,7 @@ html.ivopen .pgn{opacity:0;pointer-events:none}
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
 var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(el){
-  return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('hook')||el.classList.contains('smx'),sm:el.id==='s4'};});
+  return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('op')||el.classList.contains('hook')||el.classList.contains('smx'),sm:el.id==='s4',op:el.querySelector('.opv')};});
 var N=scenes.length,step=0,T=[];
 // 소셜 매트릭스: sub 0 질문 타이핑 → 1 글 수 → 2 점 · 짧은 글 → 3 카테고리 원 → 4 묶음 원
 var SM=null;
@@ -493,10 +498,11 @@ function count(card){
 }
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
-function clear(s){if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
+function clear(s){if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
 function sceneOff(s){s.el.classList.add('hide');}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
+  if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
   clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){QS.set(0);},wait+120);}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   var v=s.el.querySelector('.hvid');if(v){v.pause();try{v.currentTime=0;}catch(e){}}
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
@@ -505,6 +511,7 @@ function play(s,wait){
 }
 // 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
 function restore(s,wait){
+  if(s.op){s.op.pause();try{if(s.op.duration)s.op.currentTime=s.op.duration-.05;}catch(e){}}
   s.el.classList.add('reset');s.el.classList.add('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   s.el.classList.add('done');setAll(s,['up','on'],true);finish(s);if(QS&&s.el===QS.el){QS.fit();QS.set(QS.last,true);}
   if(s.sm&&SM)SM.jump(4);
@@ -531,12 +538,12 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트'];
+var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));
   b.addEventListener('click',function(e){e.stopPropagation();pgOpen(false);pgb.blur();var n=i+1;if(n===step)return;
-    if(root.classList.contains('ivopen'))ivClose();sw(n,n>step?1:-1);});li.appendChild(b);pgl.appendChild(li);});
+    if(root.classList.contains('ivopen'))ivClose();sw(n,n>step||scenes[n-1].op?1:-1);});li.appendChild(b);pgl.appendChild(li);});
 function pgOpen(o){pgn.classList.toggle('open',o);pgb.setAttribute('aria-expanded',o?'true':'false');}
 function pgSync(){pgn.querySelector('.pgnum').textContent=pad(step);pgn.querySelector('.pgname').textContent=step?(PG[step-1]||('페이지 '+step)):'페이지 선택';
   [].forEach.call(pgl.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i+1===step);});}

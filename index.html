@@ -198,23 +198,47 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivdl{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #CDD2D9;border-radius:999px;color:#3B4758;font-size:18px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
 .ivbk{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #CDD2D9;border-radius:999px;background:#fff;color:#3B4758;font:inherit;font-size:18px;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .ivbk:hover{border-color:#0E1A2B;color:#0E1A2B;background:#F9FAFB}.ivbk svg{width:20px;height:20px}
-.pvbk{position:absolute;left:calc(100% + 32px);top:88px;width:48px;height:48px;padding:0;justify-content:center;background:rgba(255,255,255,.92)}
 .ivdl:hover{border-color:#0E1A2B;color:#0E1A2B;background:#F9FAFB}.ivdl svg{width:20px;height:20px}
 .ivx{width:48px;height:48px;border-radius:50%;border:0;background:#F1F3F6;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .ivx:hover{background:#E1E4E8}.ivx svg{width:20px;height:20px}
 .ivpp iframe{flex:1;width:100%;border:0;background:#F1F3F6}
 
 /* As-Is 프로토타입 폰 보기: 덱의 폰 목업과 같은 틀, 화면 430×932에 프로토타입을 원래 크기로(확대 · 필터 없음 → 번지지 않음) */
-.pvpop{position:absolute;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;background:rgba(14,26,43,.62);opacity:0;pointer-events:none;transition:opacity .45s ease}
-.pvpop.open{opacity:1;pointer-events:auto}
-.pvw{position:relative;width:481.33px;height:981.05px;opacity:0;transform:translateY(40px) scale(.97);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .45s ease}
-.pvpop.open .pvw{opacity:1;transform:none;transition-delay:.06s}
+.pvpop{position:absolute;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;background:rgba(10,16,26,.8);opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
+.pvpop.open{opacity:1;pointer-events:auto;transition:opacity .45s ease}
+/* 열기: 아래에서 천천히 떠오름 · 닫기: 조금 내려가며 먼저 흐려짐 */
+.pvw{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(28px) scale(.985);transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .32s ease}
+.pvpop.open .pvw{opacity:1;transform:none;transition:transform .85s cubic-bezier(.16,1,.3,1) .05s,opacity .5s ease .05s}
+/* 폰 크기: 창 높이에 맞춰 --pf배(최대 1), 화면 안 프로토타입은 430×932 그대로 */
+.pvbox{position:relative;width:calc(481.33px*var(--pf,1));height:calc(981.05px*var(--pf,1))}
+.pvph{position:absolute;left:0;top:0;width:481.33px;height:981.05px;transform:scale(var(--pf,1));transform-origin:0 0}
 .pvsh{position:absolute;left:2%;right:2%;top:1%;bottom:1%;border-radius:15% / 7%;box-shadow:0 36px 80px rgba(0,0,0,.38)}
-.pvsc{position:absolute;left:5.333%;top:2.5%;width:430px;height:932px;overflow:hidden;border-radius:14.5% / 6.67%;background:#000;isolation:isolate}
-.pvsc iframe{display:block;width:430px;height:932px;border:0;background:#fff;opacity:0;transition:opacity .5s ease}
-.pvsc iframe.ld{opacity:1}
+.pvsc{position:absolute;left:5.333%;top:2.5%;width:430px;height:932px;overflow:hidden;border-radius:14.5% / 6.67%;background:#F4F5F7;isolation:isolate}
+.pvsc iframe{display:block;width:430px;height:932px;border:0;background:#fff;opacity:0;transition:opacity .4s ease}
+.pvsc iframe.ld{opacity:1;transition:opacity .55s ease}
 .pvfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pvx{position:absolute;left:calc(100% + 32px);top:24px;background:rgba(255,255,255,.92)}
+
+/* 폰 위 막대: 뒤로 · 과업 고르기 · 닫기(어두운 바탕 위 반투명 버튼), 폭은 폰과 같게 */
+.pvtop{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(481.33px*var(--pf,1))}
+.pvic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .25s,border-color .25s}
+.pvic:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.34)}.pvic svg{width:21px;height:21px}
+.pvbar{position:relative;flex:1;min-width:0;display:flex;justify-content:center}
+.pvdd{display:inline-flex;align-items:center;gap:10px;max-width:100%;height:48px;padding:0 16px 0 22px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
+.pvdd:hover,.pvbar.open .pvdd{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.34)}
+.pvdd i{font-style:normal;color:rgba(255,255,255,.6);font-weight:600}
+.pvdd svg{width:18px;height:18px;opacity:.8;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pvbar.open .pvdd svg{transform:rotate(180deg)}
+.pvmenu{position:absolute;left:50%;top:calc(100% + 12px);width:540px;margin-left:-270px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.32);opacity:0;transform:translateY(-6px) scale(.985);transform-origin:50% 0;pointer-events:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pvbar.open .pvmenu{opacity:1;transform:none;pointer-events:auto}
+.pvsn{background:#F4F6F9;border-radius:14px;padding:16px 18px;margin-bottom:6px}
+.pvsn b{display:block;font-size:14px;font-weight:600;color:#8C95A3;margin-bottom:6px}
+.pvsn p{font-size:16px;line-height:1.6;color:#3B4758;word-break:keep-all}
+.pvtk{display:block;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:13px 16px;font:inherit;cursor:pointer;transition:background-color .2s}
+.pvtk+.pvtk{margin-top:2px}
+.pvtk:hover{background:#F4F6F9}.pvtk.on{background:#EEF3FB}
+.pvtk b{display:block;font-size:18px;font-weight:600;color:#0E1A2B;letter-spacing:-.02em}.pvtk b i{font-style:normal;color:#8C95A3;margin-right:8px}.pvtk.on b,.pvtk.on b i{color:#1F5BD8}
+.pvtk span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:#3B4758;word-break:keep-all}
+.pvtk small{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:#8C95A3;word-break:keep-all}
 /* 현장 인터뷰 한 줄 인사이트(따옴표 카드): 흰 바탕, 카드 다섯이 한 번에 */
 .qs{background:#fff;overflow:hidden;transition:background-color .35s}
 .qs.mg{background:#000;transition:background-color .01s 3.45s}
@@ -587,7 +611,7 @@ html.tall .ivs{overflow:hidden}
 <!-- ── 8 1차 사용성 테스트 과업별 화면 문제(PM3 12-14): PsTcMrd 페이지 그대로(제목 · 폰 다섯 대 · 문제 지점 늘 표시, 1920×1080 화면에서의 크기 · 간격) ── -->
 <div class="scene hide" id="sps">
 <h1 class="pst">웹 사용성 테스트를 제작하여 사용자가 탐색한 화면을 기록하고 문제를 도출했습니다</h1>
-<div class="ivbs psb"><button class="ivbtn" type="button" data-src="design.html?embed" data-t="테스트 설계" data-m="웹 테스트 제작 · 성공 기준 · 측정 항목">테스트 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="ivbtn" type="button" data-pv="/lotte-asis-prototype/">As-Is 프로토타입 체험<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+<div class="ivbs psb"><button class="ivbtn" type="button" data-src="design.html?embed" data-t="테스트 설계" data-m="웹 테스트 제작 · 성공 기준 · 측정 항목">테스트 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="ivbtn" type="button" data-pv="/lotte-usability-test/asis.html">As-Is 프로토타입 체험<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 <div class="pr"><div class="pc" style="--i:0"><div class="ph"><div class="scr"><img src="tp/s1.jpg" alt="영화 탐색 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm0"><rect width="390" height="845" fill="#fff"/><rect x="276" y="58" width="100" height="36" rx="6" fill="#000"/><rect x="8" y="498" width="378" height="190" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm0)"/><rect x="276" y="58" width="100" height="36" rx="6" class="box"/><rect x="8" y="498" width="378" height="190" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T1</i>영화 탐색</h3><ul><li>검색 아이콘이 없음</li><li>포스터를 눌러도 반응 없음</li></ul></div></div><div class="pc" style="--i:1"><div class="ph"><div class="scr"><img src="tp/s2.jpg" alt="관람 장소 비교 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm1"><rect width="390" height="845" fill="#fff"/><rect x="14" y="160" width="110" height="46" rx="6" fill="#000"/><rect x="12" y="450" width="180" height="36" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm1)"/><rect x="14" y="160" width="110" height="46" rx="6" class="box"/><rect x="12" y="450" width="180" height="36" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T2</i>관람 장소 비교</h3><ul><li>영화관 칸을 열어야 바뀜</li><li>‘잠실’ 없이 ‘월드타워’로만 표시</li></ul></div></div><div class="pc" style="--i:2"><div class="ph"><div class="scr"><img src="tp/s3m.jpg" alt="스페셜관 비교 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm2"><rect width="390" height="845" fill="#fff"/><rect x="278" y="218" width="104" height="72" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm2)"/><rect x="278" y="218" width="104" height="72" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T3</i>스페셜관 비교</h3><ul><li>설명은 홈 사이드 메뉴에만 있음</li><li>예매 시간표에선 차이를 볼 수 없음</li></ul></div></div><div class="pc" style="--i:3"><div class="ph"><div class="scr"><img src="tp/s4.jpg" alt="상영 시간 선택 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm3"><rect width="390" height="845" fill="#fff"/><rect x="10" y="102" width="268" height="52" rx="6" fill="#000"/><rect x="10" y="626" width="372" height="124" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm3)"/><rect x="10" y="102" width="268" height="52" rx="6" class="box"/><rect x="10" y="626" width="372" height="124" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T4</i>상영 시간 선택</h3><ul><li>회차 칸에서 바로 바꿈(막힘 적음)</li><li>인원을 올려야 좌석 선택이 열림</li></ul></div></div><div class="pc" style="--i:4"><div class="ph"><div class="scr"><img src="tp/s5.jpg" alt="좌석 선택 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm4"><rect width="390" height="845" fill="#fff"/><rect x="36" y="304" width="322" height="96" rx="6" fill="#000"/><rect x="10" y="552" width="372" height="244" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm4)"/><rect x="36" y="304" width="322" height="96" rx="6" class="box"/><rect x="10" y="552" width="372" height="244" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T5</i>좌석 선택</h3><ul><li>좌석이 작고 촘촘함</li><li>고른 뒤 끝났는지 알 수 없음</li></ul></div></div></div>
 
 </div>
@@ -597,8 +621,7 @@ html.tall .ivs{overflow:hidden}
 <div class="dib"><div class="dbh"><p class="lb" id="dlb"></p><div class="dpg" id="dpg"></div></div><div class="dsw" id="dib"></div></div></div>
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
-</div>
-<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""><button class="ivbk pvbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ivx pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><button class="pvic pvbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><button class="ivbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>뒤로</span></button><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div></div>
 <script>
@@ -773,7 +796,7 @@ var HA=(function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)
     proj(t+4.2,0,1.6);}
   function steady(d){stop();if(ctx.state!=='running')ctx.resume();proj(ctx.currentTime+d,L0,1);}
   return {start:start,steady:steady,stop:stop};})();
-function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),st=slide.style;st.setProperty('--s',k);st.setProperty('--ex',((innerWidth/k-1920)/2).toFixed(1)+'px');st.setProperty('--ey',((innerHeight/k-1080)/2).toFixed(1)+'px');root.classList.toggle('tall',innerWidth<innerHeight);st.setProperty('--cv',Math.min(1.15,Math.max(innerWidth/1920,innerHeight/1080)/k).toFixed(4));}
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),st=slide.style;st.setProperty('--s',k);st.setProperty('--ex',((innerWidth/k-1920)/2).toFixed(1)+'px');st.setProperty('--ey',((innerHeight/k-1080)/2).toFixed(1)+'px');root.classList.toggle('tall',innerWidth<innerHeight);st.setProperty('--pf',Math.min(1,(innerHeight/k*.9-74)/981.05,(innerWidth/k-260)/481.33).toFixed(4));st.setProperty('--cv',Math.min(1.15,Math.max(innerWidth/1920,innerHeight/1080)/k).toFixed(4));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
 function later(fn,ms){T.push(setTimeout(fn,ms));}
@@ -868,12 +891,43 @@ var ty=null;
 addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
 addEventListener('touchend',function(e){if(ty===null)return;var d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(d>0?1:-1);ty=null;},{passive:true});
 var ivPop=document.querySelector('.ivpop'),ivFr=ivPop.querySelector('iframe');
-var pvPop=document.querySelector('.pvpop'),pvFr=pvPop.querySelector('iframe');
-// 프로토타입은 같은 주소(hangnar.github.io)라 안쪽 문서를 고칠 수 있음: 자체 섬(다이내믹 아일랜드)은 목업 섬과 겹치니 숨기고, 안에서 누른 Esc로도 닫힘
-function pvFix(){try{var d=pvFr.contentDocument;if(!d||!d.head)return;if(!d.getElementById('pvfix')){var st=d.createElement('style');st.id='pvfix';st.textContent='#island{display:none!important}';d.head.appendChild(st);}d.addEventListener('keydown',function(e){if(e.key==='Escape')ivClose();});}catch(e){}}
-pvFr.addEventListener('load',function(){pvFix();pvFr.classList.add('ld');});
-function pvLoad(){if(!pvFr.getAttribute('src'))pvFr.setAttribute('src',document.querySelector('[data-pv]').getAttribute('data-pv'));}
-function pvOpen(){pvLoad();ivMark();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
+var pvPop=document.querySelector('.pvpop'),pvFr=pvPop.querySelector('iframe'),pvBar=pvPop.querySelector('.pvbar'),pvSeq=0,pvCur=-1;
+// 과업별 시작 상태: 사용성 테스트(lotte-usability-test) 코드 그대로(앱 안에서 실행, P = 앱의 window.P)
+const SAT="const A=P.schedOf('월드타워'),dt=Object.keys(A).sort().find(id=>new Date(id+'T00:00:00').getDay()===6&&id>window.DATA.today)||Object.keys(A).sort()[3];const L=A[dt]||[];let s=L.find(x=>x.m==='숀 더 쉽: 공포의 털보 괴물'&&x.spl&&x.s>='20:00'&&P.layoutOf(x))||L.find(x=>x.spl==='SPLEX'&&x.s>='20:00'&&P.layoutOf(x))||L.find(x=>x.spl==='SPLEX'&&P.layoutOf(x))||L.find(x=>P.layoutOf(x));";
+// 과업별 시작 상태(앱 안에서 실행하는 JS 한 줄, P = 앱의 window.P). 두 버전 모두 같은 상태에서 시작함
+const ST={
+ home:'',
+ seat2:SAT+"try{P.openBooking({theater:s.th,movie:s.m});P.BK.slots=[s.th,null,null];P.BK.active=0;P.BK.date=s.dt;P.renderBK&&P.renderBK()}catch(e){}P.openSession(s.id);{let n=0;const w=setInterval(()=>{const b=document.querySelector('.pbt button');if(b&&!/나란히/.test((b.closest('.pbt').parentElement||document.body).innerText||''))b.click();if(++n>25)clearInterval(w)},200)};setTimeout(()=>{const bs=[...document.querySelectorAll('#stage > section:last-child button')];bs[4]&&bs[4].click();bs[4]&&bs[4].click();setTimeout(()=>{const g=[...document.querySelectorAll('#stage > section:last-child button')].find(b=>b.textContent.trim()==='좌석 선택');g&&g.click()},250)},450)",
+ wt_page:"P.openTheater('월드타워',{tabbar:'ev'})",
+ bk_py:"P.openBooking({theater:'평촌(범계역)'})",
+ bk_wt:"P.openBooking({theater:'월드타워'})",
+ // 나란히 앉을 자리가 없는 회차: 같은 줄에서 한 자리씩 건너 팔린 상태로 만들어 인원 2명이 나란히 앉을 수 없게 함
+ noadj:SAT+"const Ly=P.layoutOf(s),SO=P.soldOf(s,Ly),rows={};Ly.seats.forEach(q=>{const m=String(q[0]).match(/^([A-Z]+)(\\d+)$/);if(m)(rows[m[1]]=rows[m[1]]||[]).push([+m[2],q[0]])});Object.values(rows).forEach(r=>{r.forEach(q=>{if(q[0]%2)SO.add(q[1])})});try{P.openBooking({theater:s.th,movie:s.m});P.BK.slots=[s.th,null,null];P.BK.active=0;P.BK.date=s.dt;P.renderBK&&P.renderBK()}catch(e){}P.openSession(s.id);{let n=0;const w=setInterval(()=>{const b=document.querySelector('.pbt button');if(b&&!/나란히/.test((b.closest('.pbt').parentElement||document.body).innerText||''))b.click();if(++n>25)clearInterval(w)},200)}",
+ people:SAT+"try{P.openBooking({theater:s.th,movie:s.m});P.BK.slots=[s.th,null,null];P.BK.active=0;P.BK.date=s.dt;P.renderBK&&P.renderBK()}catch(e){}P.openSession(s.id);{let n=0;const w=setInterval(()=>{const b=document.querySelector('.pbt button');if(b&&!/나란히/.test((b.closest('.pbt').parentElement||document.body).innerText||''))b.click();if(++n>25)clearInterval(w)},200)}"
+};
+var PVT=[
+ {t:'영화 탐색',m:'‘숀 더 쉽’을 찾아 선택해 주세요.',p:'검색 아이콘이 없음 · 포스터를 눌러도 반응 없음',st:'home'},
+ {t:'관람 장소 비교',m:'잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.',p:'영화관 칸을 열어야 바뀜 · ‘잠실’ 없이 ‘월드타워’로만 표시',st:'bk_py'},
+ {t:'스페셜관 비교',m:'고른 영화관들의 스페셜관 정보를 확인하고 비교해 주세요.',p:'설명은 홈 사이드 메뉴에만 있음 · 예매 시간표에선 차이를 볼 수 없음',st:'wt_page'},
+ {t:'상영 시간 선택',m:'두 영화관 중 토요일 20-24시에 상영회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.',p:'회차 칸에서 바로 바꿈(막힘 적음) · 인원을 올려야 좌석 선택이 열림',st:'bk_py'},
+ {t:'좌석 선택',m:'두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.',p:'좌석이 작고 촘촘함 · 고른 뒤 끝났는지 알 수 없음',st:'noadj'}];
+pvPop.querySelector('.pvtl').innerHTML=PVT.map(function(x,i){return '<button class="pvtk" type="button" data-i="'+i+'"><b><i>T'+(i+1)+'</i>'+x.t+'</b><span>'+x.m+'</span><small>'+x.p+'</small></button>';}).join('');
+// 프로토타입은 같은 주소(hangnar.github.io)라 안쪽 문서를 다룰 수 있음: 자체 섬은 목업 섬과 겹치니 숨기고, 안에서 누른 Esc로도 닫힘
+function pvFix(cw){try{var d=cw.document;if(!d.getElementById('pvfix')){var st=d.createElement('style');st.id='pvfix';st.textContent='#island{display:none!important}';d.head.appendChild(st);}d.addEventListener('keydown',function(e){if(e.key==='Escape')ivClose();});d.addEventListener('pointerdown',function(){pvMenu(false);},true);}catch(e){}}
+// 과업 화면 열기: 화면을 흐리게 → 새로 불러 시작 상태 만들기 → 자리 잡은 뒤 다시 보이게(중간 단계는 안 보임)
+function pvGo(i,instant){var my=++pvSeq,src=document.querySelector('[data-pv]').getAttribute('data-pv'),code=i>=0?ST[PVT[i].st]:'';pvCur=i;
+  pvPop.querySelector('.pvdl').innerHTML=i>=0?'<i>T'+(i+1)+'</i> '+PVT[i].t:'사용성 테스트 시나리오';[].forEach.call(pvPop.querySelectorAll('.pvtk'),function(b,j){b.classList.toggle('on',j===i);});
+  pvFr.classList.remove('ld');
+  setTimeout(function(){if(my!==pvSeq)return;var url=src+'?r='+my;try{if(pvFr.getAttribute('src')&&pvFr.contentWindow)pvFr.contentWindow.location.replace(url);else pvFr.setAttribute('src',url);}catch(e){pvFr.setAttribute('src',url);}
+    var n=0,w=setInterval(function(){if(my!==pvSeq){clearInterval(w);return;}var cw=null,ok=false;try{cw=pvFr.contentWindow;ok=!!(cw&&cw.location.search==='?r='+my&&cw.P&&cw.DATA&&cw.document.readyState!=='loading');}catch(e){}
+      if(ok){clearInterval(w);pvFix(cw);if(code){try{new cw.Function('P',code)(cw.P);}catch(e){}}setTimeout(function(){if(my===pvSeq)pvFr.classList.add('ld');},code?(i===4?1500:900):200);}
+      else if(++n>200){clearInterval(w);pvFr.classList.add('ld');}},50);},instant?0:380);}
+function pvMenu(o){pvBar.classList.toggle('open',o);pvPop.querySelector('.pvdd').setAttribute('aria-expanded',o?'true':'false');}
+pvPop.querySelector('.pvdd').addEventListener('click',function(e){e.stopPropagation();pvMenu(!pvBar.classList.contains('open'));});
+pvPop.querySelector('.pvtl').addEventListener('click',function(e){var b=e.target.closest('.pvtk');if(!b)return;e.stopPropagation();pvMenu(false);pvGo(+b.getAttribute('data-i'));});
+pvPop.addEventListener('click',function(e){if(!pvBar.contains(e.target))pvMenu(false);});
+function pvLoad(){if(!pvFr.getAttribute('src'))pvGo(-1,true);}
+function pvOpen(){pvLoad();pvMenu(false);ivMark();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
 function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}ivMark();var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u){ivD.iv=0;ivFr.setAttribute('src',u);}ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
 var ivPush=0,ivD=window.__ivD={iv:0,pv:0},ivGo={iv:0,pv:0};
 function ivTrack(fr,k){fr.addEventListener('load',function(){if(ivGo[k]){ivGo[k]=0;ivD[k]=Math.max(1,ivD[k]-1);}else ivD[k]++;});}
@@ -881,13 +935,16 @@ ivTrack(ivFr,'iv');ivTrack(pvFr,'pv');
 function ivBack(fr,k){if(ivD[k]>1){try{ivGo[k]=1;fr.contentWindow.history.back();return;}catch(e){ivGo[k]=0;}}ivClose();}
 function ivMark(){try{history.pushState({iv:1},'');ivPush=1;}catch(e){}}
 function ivClose(){if(ivPush&&history.state&&history.state.iv){ivPush=0;try{history.back();}catch(e){}}ivHide();}
-function ivHide(){root.classList.remove('ivopen');pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
+function ivHide(){root.classList.remove('ivopen');pvMenu(false);pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
 addEventListener('popstate',function(){if(root.classList.contains('ivopen')){ivPush=0;ivHide();}});
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});
 ivPop.querySelector('.ivx').addEventListener('click',ivClose);
 ivPop.querySelector('.ivbk').addEventListener('click',function(){ivBack(ivFr,'iv');});
-pvPop.querySelector('.pvbk').addEventListener('click',function(){ivBack(pvFr,'pv');});
+// 프로토타입 뒤로: 열린 안내창 · 예매 시트는 닫고, 아니면 앱 화면 맨 위의 뒤로 버튼을 누름, 첫 화면이면 창을 닫음
+function pvBack(){try{var d=pvFr.contentDocument,q='.back,[aria-label="뒤로"],[data-go="back"]',secs=[].slice.call(d.querySelectorAll('#stage > section'));var top=secs[secs.length-1],b=top&&top.querySelector(q);
+  var mo=d.querySelector('.modal .ok');if(mo){mo.click();return;}var sh=d.querySelector('.sheet.on [data-close]');if(sh){sh.click();return;}if(secs.length>1&&b){b.click();return;}}catch(e){}ivClose();}
+pvPop.querySelector('.pvbk').addEventListener('click',pvBack);
 pvPop.querySelector('.pvx').addEventListener('click',ivClose);
 pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
 // 과업별 화면 문제 장에 들어오면 프로토타입을 미리 불러 둠(누르면 바로 보이게)

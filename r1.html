@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1차 사용성 평가 결과</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E6E9EE}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;letter-spacing:-0.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#F9FAFB;transform-origin:0 0;transform:scale(var(--s,1))}
+.hd{position:absolute;top:40px;left:0;right:40px;height:18px;font-size:18px;line-height:1;color:#8C8C8C}
+.hd span{position:absolute;top:0}
+h2{position:absolute;left:40px;top:138px;width:1040px;font-size:34px;font-weight:500;line-height:1.32;color:#000}
+.desc{position:absolute;left:1123px;top:138px;width:757px;font-size:20px;line-height:1.5;color:#3B4758}
+.card{position:absolute;left:40px;top:290px;width:1840px;height:750px;background:#fff;border:1px solid #E1E4E8;border-radius:12px;overflow:hidden}
+table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+th,td{font-size:18px;line-height:1.5;letter-spacing:-0.02em;text-align:left;padding:0 24px;vertical-align:middle}
+th{height:52px;background:#F1F3F6;font-size:16px;font-weight:500;color:#3B4758;border-bottom:1px solid #DCE1E7}
+td{font-weight:400;color:#3B4758;border-bottom:1px solid #DCE1E7}
+th:first-child,td:first-child{padding-left:32px} th:last-child,td:last-child{padding-right:32px}
+tr:last-child td{border-bottom:0}
+td+td,th+th{border-left:1px solid #EEF0F3}
+/* 글 역할 다섯 가지: 이름 18/600 진하게 · 핵심 값 18/600 진하게 · 알 수 있었던 것 18/500 진하게 · 자료 18/400 본문색 · 단위 · 라벨 18/400 흐리게(번호만 16/600) */
+.c1,.k{font-weight:600;color:#0E1A2B}
+.nb{font-size:16px;font-weight:600;color:#8C8C8C;margin-right:12px}
+.c4,.ins{font-weight:500;color:#0E1A2B}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+.m th.num,.m td.num{padding:0 10px}
+.m th.num{white-space:nowrap}
+small{font-weight:400}
+tbody tr{height:139px}
+.m tbody tr{height:77px}
+td.num b,.br b,td.w{font-weight:600;color:#0E1A2B}
+small,.kv em{font-size:18px;font-style:normal;color:#8C8C8C}
+.br{display:flex;align-items:center;gap:20px}
+.tr{flex:1;height:16px;border-radius:4px;background:#EEF0F3;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:4px;background:#9AA5B4}
+.br b{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:inline-block;margin-right:20px;white-space:nowrap}
+.kv em{margin-right:6px}
+.res{position:absolute;left:40px;top:936px;width:1840px;height:104px;background:#F2F3F5;border-radius:12px;padding:0 40px;display:flex;flex-direction:column;justify-content:center;gap:6px;letter-spacing:-0.02em}
+.res b{font-size:22px;font-weight:500;line-height:1.4;color:#0E1A2B}
+.res span{font-size:16px;font-weight:400;line-height:1.5;color:#3B4758}
+.frame+.frame{margin-top:24px}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{background:#F9FAFB}.frame{width:1920px;height:1080px;aspect-ratio:auto}.slide{transform:none}}
+
+/* 기준 장표 추가: 칸 안 보조 줄 · 라벨 줄(라벨 18/400 흐리게 · 값 18/400 본문색 · 첫 줄 18/500 진하게) */
+.cr tbody tr{height:232px}
+.cr td{vertical-align:top;padding-top:24px;padding-bottom:20px}
+.sub{margin-top:6px;font-weight:400;color:#3B4758}
+.lead{font-weight:500;color:#0E1A2B;margin-bottom:8px}
+.dl{display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:4px}
+.dl em{font-style:normal;color:#8C8C8C;font-weight:400}
+.ms tbody tr{height:69.8px}
+.ms td.grp{vertical-align:top;padding-top:21px}
+.ms td.grp.one{vertical-align:middle;padding-top:0}
+.ms tr>td:first-child:not(.grp){border-left:1px solid #EEF0F3;padding-left:24px}
+.sub2{margin-top:2px;font-weight:400;color:#8C8C8C}
+
+html,body{background:#F1F3F6}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));aspect-ratio:auto;margin:0 auto;border-radius:12px;box-shadow:0 10px 30px rgba(14,26,43,.08)}
+.wrap{padding:32px 0}.frame+.frame{margin-top:24px}
+.bx{position:absolute;background:#fff;border:1px solid #E1E4E8;border-radius:12px;overflow:hidden}
+.bh{height:52px;display:flex;align-items:center;padding:0 32px;background:#F1F3F6;border-bottom:1px solid #DCE1E7;font-size:16px;font-weight:500;color:#3B4758}
+.bb{padding:22px 32px 12px;font-size:18px;line-height:1.5;color:#3B4758}
+.bb .lead{margin-bottom:6px}
+.lab{margin-top:20px;margin-bottom:6px;color:#8C8C8C}
+.dl2,.dl3{display:grid;column-gap:16px;row-gap:4px}.dl2{grid-template-columns:200px 1fr}.dl3{grid-template-columns:90px 1fr}
+.dl2 em,.dl3 em{font-style:normal;color:#8C8C8C}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);height:58px}
+.b3 span{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#0E1A2B}
+.b3 span+span{border-left:1px solid #EEF0F3}
+.tk{padding-top:20px}.tk p{display:flex}.tk .nb{width:12px;margin-right:16px}
+.sc{display:flex}
+.scl{width:520px;flex:none;padding:28px 32px;font-size:18px;line-height:1.5;color:#3B4758;border-right:1px solid #EEF0F3}
+.scl .lab:first-child{margin-top:0}.scl .lab{margin-top:24px}
+.scr{flex:1;display:flex;align-items:center;justify-content:center;gap:26px}
+.scr img{height:372px;width:auto;display:block}
+.ut td.it{font-weight:500;color:#0E1A2B}
+.ut td.grp{vertical-align:middle;padding-top:0}
+.ut th.num{text-align:center}
+.ms tbody tr{height:69.6px}
+.ut td.lg{border-bottom:0}
+</style></head>
+<body><div class="wrap"><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 및 아이트래킹</span></div>
+<h2>사용성 평가 계획</h2>
+<div class="bx" style="left:40px;top:230px;width:760px;height:360px"><div class="bh">참가자 선정 기준</div><div class="bb">
+<p class="lead">핵심 개선점을 확인할 참가자 선정</p>
+<p>기본 기능을 사용하고 스스로 정보를 탐색할 수 있는 미디엄 유저를 선정했습니다. 실제 이용 과정에서 탐색과 선택의 불편을 확인하고자 했습니다.</p>
+<p class="lab">서비스 이용 경험</p>
+<div class="dl2"><em>기본 기능의 사용경험</em><span>2회 이상</span><em>기본 기능의 사용 빈도</em><span>1년에 3회~ 10회 미만</span><em>특수 기능의 사용경험</em><span>1회 이상</span><em>특수 기능의 사용 빈도</em><span>1년에 1회 이상 5회</span></div>
+</div></div>
+<div class="bx" style="left:840px;top:230px;width:1040px;height:112px"><div class="bh">문제점</div><div class="b3"><span>기억보다 인지</span><span>시스템 상태의 가시화</span><span>오류 예방</span></div></div>
+<div class="bx" style="left:840px;top:362px;width:1040px;height:228px"><div class="bh">Task</div><div class="bb tk"><p><span class="nb">1</span>현재 상영 중인 영화 중 보고 싶은 작품을 하나 찾아 상세 정보를 확인해 주세요.</p><p><span class="nb">2</span>이 작품을 상영하는 특별관의 위치와 상영시간을 비교해, 이동하기 가장 편한 영화관을 찾아보세요.</p><p><span class="nb">3</span>선택할 수 있는 관람 방식 중 자신에게 가장 적합한 것을 골라 주세요.</p><p><span class="nb">4</span>이번 주말 오후 8시 이후에 두 사람이 관람할 수 있는 시간을 선택해 주세요.</p><p><span class="nb">5</span>두 사람이 나란히 앉을 수 있는 좌석을 선택해 주세요.</p></div></div>
+<div class="bx sc" style="left:40px;top:620px;width:1840px;height:420px"><div class="scl">
+<p class="lab">Scenario</p>
+<p>OOO님은 이번 주 토요일 저녁 8시 이후, 영화를 즐겨 보는 친구의 생일이라 잠실에서 만나 함께 영화를 보기로 했습니다. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매하세요.</p>
+<p class="lab">진행 정보</p>
+<div class="dl3"><em>진행 일시</em><span>2026년 9월 28일 월요일 11시</span><em>참가자</em><span>정재훈, 이지우, 김다윤, 최은솔, 양유빈</span></div>
+</div><div class="scr"><img src="r1/p1.png" alt=""><img src="r1/p2.png" alt=""><img src="r1/p3.png" alt=""><img src="r1/p4.png" alt=""><img src="r1/p5.png" alt=""><img src="r1/p6.png" alt=""></div></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 및 아이트래킹</span></div>
+<h2>유저 기준표</h2>
+<div class="card ms ut"><table>
+<colgroup><col style="width:220px"><col style="width:360px"><col><col><col></colgroup>
+<thead><tr><th>구분</th><th>평가 항목</th><th class="num">라이트 유저</th><th class="num">미디엄 유저</th><th class="num">헤비 유저</th></tr></thead>
+<tbody><tr><td class="c1 grp" rowspan="4">서비스<br>이용 경험</td><td class="it">기본 기능의 사용경험</td><td class="num">1회 이하</td><td class="num">2회 이상 10회 미만</td><td class="num">10회 이상</td></tr><tr><td class="it">기본 기능의 사용빈도</td><td class="num">연 2회 이하</td><td class="num">연 3회 이상 10회 미만</td><td class="num">연 10회 이상</td></tr><tr><td class="it">특수 기능의 사용경험</td><td class="num">사용 경험 없음 또는 1회</td><td class="num">2회 이상 5회 미만</td><td class="num">5회 이상</td></tr><tr><td class="it">특수 기능의 사용빈도</td><td class="num">연 1회 이하</td><td class="num">연 2회 이상 5회 미만</td><td class="num">연 5회 이상</td></tr><tr><td class="c1 grp" rowspan="4">모바일 앱<br>사용 경험</td><td class="it">앱 설치 경험</td><td class="num">설치 과정에서 도움 필요</td><td class="num">혼자 설치 삭제 가능</td><td class="num">설치 권한 계정 업데이트 관리 가능</td></tr><tr><td class="it">설치한 앱의 개수</td><td class="num">10개 미만</td><td class="num">10개 이상 30개 미만</td><td class="num">30개 이상</td></tr><tr><td class="it">용어 규칙의 이해 정도</td><td class="num">낮음</td><td class="num">보통</td><td class="num">높음</td></tr><tr><td class="it">사용 방법의 학습 속도</td><td class="num">느림</td><td class="num">보통</td><td class="num">빠름</td></tr><tr><td class="c1 grp lg" rowspan="2">모바일 폰<br>사용경험</td><td class="it">현재 아이폰 사용기간</td><td class="num">1년 미만</td><td class="num">1년 이상 3년 미만</td><td class="num">3년 이상</td></tr><tr><td class="it">iOS 누적 사용기간</td><td class="num">1년 미만</td><td class="num">1년 이상 3년 미만</td><td class="num">3년 이상</td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>사용성 평가 측정 항목 10개<br>과업 성과 · 막힌 지점 · 개선안 효과 · 주관 평가로 나눠 수집</h2>
+<p class="desc">녹화는 화면 상태를 기록한 뒤 재생 · 안내문 동의 후 기록, 참가자 코드로만 저장<br>제외 최종 선택값(로그에 포함) · 도움 요청 · think-aloud(진행자 메모) ·<br>히트맵(재생 화면의 클릭 점으로 대체)</p>
+<div class="card ms"><table>
+<colgroup><col style="width:280px"><col style="width:400px"><col style="width:420px"><col></colgroup>
+<thead><tr><th>구분</th><th>항목</th><th>얻는 것</th><th>수집 방식</th></tr></thead>
+<tbody><tr><td class="c1 grp" rowspan="4">A. 과업 성과<p class="sub2">과업 × 버전별</p></td><td class="c1"><span class="nb">01</span>성공 여부 · 등급(S/P1/P2/F)</td><td class="c4">두 버전의 성공률 차이</td><td>자동 종료 기준으로 판정</td></tr><tr><td class="c1"><span class="nb">02</span>수행시간</td><td class="c4">어느 버전이 더 빠른지</td><td>자동 측정</td></tr><tr><td class="c1"><span class="nb">03</span>탭 횟수 · 최단 경로 대비</td><td class="c4">불필요한 동작의 양</td><td>자동(과업별 최소 누름 수 기준)</td></tr><tr><td class="c1"><span class="nb">04</span>사용경로</td><td class="c4">실제로 지나간 화면의 순서</td><td>자동 기록</td></tr><tr><td class="c1 grp" rowspan="4">B. 막힌 지점 찾기<p class="sub2">개선 근거</p></td><td class="c1"><span class="nb">05</span>클릭 로그와 재생</td><td class="c4">멈춘 곳, 누른 대상</td><td>시각 · 대상 · 화면 자동 기록</td></tr><tr><td class="c1"><span class="nb">06</span>정지 구간</td><td class="c4">이해하지 못한 화면</td><td>5초 이상 멈춤 계산</td></tr><tr><td class="c1"><span class="nb">07</span>되돌림 위치</td><td class="c4">잘못 들어간 화면</td><td>뒤로가기 한 화면 기록</td></tr><tr><td class="c1"><span class="nb">08</span>헛누름</td><td class="c4">눌러도 되는지 모르는 요소</td><td>반응 없는 누름 집계</td></tr><tr><td class="c1 grp one" rowspan="1">C. 개선안 효과 증명<p class="sub2">To-Be</p></td><td class="c1"><span class="nb">09</span>신규 기능 사용 여부</td><td class="c4">개선 기능을 찾아 썼는지</td><td>나란히 보기 · 다른 영화관 보기 · 시야 보기 · 비교표 사용 기록</td></tr><tr><td class="c1 grp one" rowspan="1">D. 주관 평가<p class="sub2">체감과 이유</p></td><td class="c1"><span class="nb">10</span>쉬움 정도 · 피드백 · SUS · 선호</td><td class="c4">체감 난이도와 선호 이유</td><td>과업마다 입력, 마무리에 SUS와 선호 질문</td></tr></tbody>
+</table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>과업별 성공 기준 T1–T3<br>종료 기준과 성공 · 헤맴 · 실패 판정</h2>
+<p class="desc">기준을 채우면 평가 링크가 과업을 자동으로 끝냄<br>자동 제안 판정을 연구자가 확인해 최종 판정함</p>
+<div class="card cr"><table><colgroup><col style="width:280px"><col style="width:380px"><col style="width:680px"><col></colgroup><thead><tr><th>과업</th><th>참가자 과업</th><th>자동 종료 기준</th><th>판정</th></tr></thead><tbody><tr><td class="c1"><span class="nb">T1</span>영화 탐색<p class="sub">숀 더 쉽 영화를 찾아 예매 화면까지 가는지 확인</p></td><td><p class="lead">‘숀 더 쉽’을 찾아 선택</p><div class="dl"><em>시작</em><span>처음 화면</span><em>제한</em><span>100초</span></div></td><td><p class="lead">숀 더 쉽 예매 화면에 들어가는가</p><div class="dl"><em>공통</em><span>예매하기 버튼 · 예매 시트 · 영화별 예매 중 하나로 숀 더 쉽 예매 화면에 들어감</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>다른 영화를 고름 · 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T2</span>관람 장소 비교<p class="sub">평촌 대신 잠실 근처 영화관을 찾아 상영 여부를 보는지 확인</p></td><td><p class="lead">잠실 근처 영화관 두 곳에서 숀 더 쉽 상영 확인</p><div class="dl"><em>시작</em><span>예매 화면 · 평촌</span><em>제한</em><span>100초</span></div></td><td><p class="lead">잠실 근처 영화관을 두 곳 이상 고르는가</p><div class="dl"><em>공통</em><span>평촌을 빼고 고른 영화관이 모두 잠실 근처(월드타워 · 강동 · 건대입구 · 위례 · 도곡)이며 두 곳 이상</span><em>집계</em><span>1초 이상 본 영화관만 셈</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>잠실 근처가 아닌 영화관만 고름 · 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T3</span>스페셜관 비교<p class="sub">스페셜관 정보를 찾아 차이를 비교하고 고르는지 확인</p></td><td><p class="lead">고른 영화관들의 스페셜관 정보 비교</p><div class="dl"><em>시작</em><span>As-Is 월드타워 영화관 화면 · To-Be 예매 화면 · 월드타워</span><em>제한</em><span>100초</span></div></td><td><p class="lead">스페셜관 상세 설명을 확인하는가</p><div class="dl"><em>As-Is</em><span>메뉴 &gt; 스페셜관 상세 화면으로 이동, 또는 영화 상세의 스페셜관 뱃지 설명을 엶</span><em>To-Be</em><span>As-Is 경로 또는 스페셜 뱃지 · 스페셜관 종류 · 정보로 상세를 확인한 뒤 스페셜관 회차를 고름</span><em>진행자</em><span>고른 이유를 말로 확인</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>설명을 보지 않고 고름 · 이유를 말하지 못함 · 포기 · 100초 초과</span></div></td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">평가 기준</span></div>
+<h2>과업별 성공 기준 T4–T6<br>종료 기준과 성공 · 헤맴 · 실패 판정</h2>
+<p class="desc">기준을 채우면 평가 링크가 과업을 자동으로 끝냄<br>자동 제안 판정을 연구자가 확인해 최종 판정함</p>
+<div class="card cr"><table><colgroup><col style="width:280px"><col style="width:380px"><col style="width:680px"><col></colgroup><thead><tr><th>과업</th><th>참가자 과업</th><th>자동 종료 기준</th><th>판정</th></tr></thead><tbody><tr><td class="c1"><span class="nb">T4</span>상영 시간 선택<p class="sub">두 영화관의 시간표를 비교해 회차를 고르는지 확인</p></td><td><p class="lead">토요일 20–24시 회차가 더 많은 영화관에서 회차 선택</p><div class="dl"><em>시작</em><span>예매 화면 · 평촌</span><em>제한</em><span>100초</span></div></td><td><p class="lead">두 영화관 시간표를 비교한 뒤 회차를 고르는가</p><div class="dl"><em>As-Is</em><span>두 영화관 시간표를 번갈아 본 뒤 한 영화관의 회차를 고름</span><em>To-Be</em><span>나란히 보기 또는 번갈아 보기로 비교한 뒤 회차를 고름</span><em>집계</em><span>1초 이상 본 영화관만 셈 · 20–24시 조건은 판정하지 않음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>한 영화관만 보고 고름 · 비교 없이 고름 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T5</span>좌석 선택<p class="sub">나란히 앉을 자리가 없을 때 조건을 유지한 채 대안 회차를 찾는지 확인</p></td><td><p class="lead">나란히 앉을 자리, 없으면 같은 조건의 다른 영화관 · 회차 찾기</p><div class="dl"><em>시작</em><span>좌석 선택 · 나란히 앉을 자리 없음</span><em>제한</em><span>100초</span></div></td><td><p class="lead">조건을 유지한 채 다른 회차의 좌석 화면에 들어가는가</p><div class="dl"><em>공통</em><span>인원 2명 · 같은 영화 · 같은 날짜 · 처음 회차 앞뒤 1시간으로 다른 영화관이나 회차의 좌석 화면에 들어감</span><em>참고</em><span>좌석 선택 · 결제하기는 필요 없음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>인원 · 영화 · 시간을 바꿈 · 대안을 찾지 못함 · 포기 · 100초 초과</span></div></td></tr><tr><td class="c1"><span class="nb">T6</span>좌석 시야 비교<p class="sub">좌석을 고르기 전에 좌석 시야를 확인하는지 확인</p></td><td><p class="lead">좌석 시야를 확인하고 자리 하나 선택</p><div class="dl"><em>시작</em><span>인원 선택 화면 · 수퍼플렉스</span><em>제한</em><span>100초 · To-Be만</span></div></td><td><p class="lead">좌석을 고르고 좌석 시야를 확인하는가</p><div class="dl"><em>As-Is</em><span>수행하지 않음</span><em>To-Be</em><span>좌석을 고르고 [좌석 시야 보기] 화면을 한 번 이상 엶</span><em>참고</em><span>결제하기는 필요 없음</span></div></td><td><div class="dl"><em>성공</em><span>종료 기준 충족 · 뒤로가기 1회 이하</span><em>헤맴</em><span>종료 기준 충족 · 뒤로가기 2회 이상 또는 처음 상태로 되돌림</span><em>실패</em><span>좌석 시야를 열지 않고 좌석만 고름 · 포기 · 100초 초과</span></div></td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 결과</span></div>
+<h2>1차 사용성 테스트 결과<br>영화관 · 스페셜관을 비교하는 미션에서 대부분 실패함</h2>
+<p class="desc">As-Is 앱 · 참가자 20명 · 미션 5개 · 2026.11.29–11.30<br>전체 성공률 43%(95회 중 41회 성공)</p>
+<div class="card"><table>
+<colgroup><col style="width:260px"><col style="width:340px"><col style="width:260px"><col style="width:420px"><col></colgroup>
+<thead><tr><th>미션</th><th>성공률</th><th>판정</th><th>발견한 문제</th><th>근거</th></tr></thead>
+<tbody><tr>
+<td class="c1"><span class="nb">01</span>영화 찾기</td>
+<td class="c2"><div class="br"><div class="tr"><i style="width:78%"></i></div><b>78%</b></div></td>
+<td class="c3">성공 14 · 헤맴 2 · 실패 2</td>
+<td class="c4">홈에서 검색 기능을 찾지 못함</td>
+<td class="c5">검색 기능을 찾지 못했다는 응답 8명 · 최단 4탭 미션에 28.5탭</td>
+</tr><tr>
+<td class="c1"><span class="nb">02</span>상영 확인</td>
+<td class="c2"><div class="br"><div class="tr"><i style="width:11%"></i></div><b>11%</b></div></td>
+<td class="c3">성공 2 · 헤맴 4 · 실패 13</td>
+<td class="c4">지역 기준으로 영화관을 찾기 어려움</td>
+<td class="c5">실패 13명 중 7명이 잠실 근처 영화관 위치를 모름</td>
+</tr><tr>
+<td class="c1"><span class="nb">03</span>스페셜관 비교</td>
+<td class="c2"><div class="br"><div class="tr"><i style="width:11%"></i></div><b>11%</b></div></td>
+<td class="c3">성공 2 · 헤맴 1 · 실패 16</td>
+<td class="c4">스페셜관끼리 차이를 비교할 수 없음</td>
+<td class="c5">헛누름 1인 평균 25회(미션 중 최다) · 차이 비교 어려움 4명 · 정보 위치를 찾지 못함 3명</td>
+</tr><tr>
+<td class="c1"><span class="nb">04</span>상영 시간 비교</td>
+<td class="c2"><div class="br"><div class="tr"><i style="width:84%"></i></div><b>84%</b></div></td>
+<td class="c3">성공 16 · 헤맴 1 · 실패 2</td>
+<td class="c4">번갈아 보며 시간을 고르는 데 큰 문제 없음</td>
+<td class="c5">시간 선택 · 번갈아 보기가 편했다는 응답 3명</td>
+</tr><tr>
+<td class="c1"><span class="nb">05</span>좌석 선택</td>
+<td class="c2"><div class="br"><div class="tr"><i style="width:35%"></i></div><b>35%</b></div></td>
+<td class="c3">성공 7 · 헤맴 4 · 실패 9</td>
+<td class="c4">좌석이 없을 때 다른 영화관 · 회차를 찾지 못함</td>
+<td class="c5">좌석 배치도 헛누름 141회(화면 중 최다) · 다른 영화관 · 회차를 찾는 방법을 모름 2명</td>
+</tr></tbody>
+</table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 결과</span></div>
+<h2>1차 사용성 테스트 항목별 결과<br>영화관 · 스페셜관을 고르는 미션에서 가장 크게 헤맴</h2>
+<p class="desc">As-Is 앱 · 참가자 20명 · 미션별 1인 평균, 시간은 끝낸 사람 중앙값<br>멈춤 5초 넘게 누르지 않음 · 헛누름 누를 수 없는 곳을 누름</p>
+<div class="card m"><table>
+<colgroup><col style="width:230px"><col style="width:150px"><col style="width:150px"><col style="width:160px"><col style="width:160px"><col style="width:150px"><col></colgroup>
+<thead><tr><th>항목</th><th class="num"><span class="nb">01</span>영화 찾기</th><th class="num"><span class="nb">02</span>상영 확인</th><th class="num"><span class="nb">03</span>스페셜관 비교</th><th class="num"><span class="nb">04</span>상영 시간 비교</th><th class="num"><span class="nb">05</span>좌석 선택</th><th>알 수 있었던 것</th></tr></thead>
+<tbody><tr><td class="k">성공률</td><td class="num">78%</td><td class="num w">11%</td><td class="num w">11%</td><td class="num">84%</td><td class="num">35%</td><td class="ins">영화관 · 스페셜관을 고르는 단계는 대부분 해내지 못함</td></tr><tr><td class="k">미션 시간</td><td class="num">39초</td><td class="num w">53초</td><td class="num">50초</td><td class="num">19초</td><td class="num">33초</td><td class="ins">영화 찾기도 39초로 상영 시간 비교의 2배 · 성공해도 바로 찾지 못함</td></tr><tr><td class="k">누른 횟수 / 최단</td><td class="num w">28.5<small> / 4</small></td><td class="num">31<small> / 10</small></td><td class="num">64<small> / 19</small></td><td class="num">6<small> / 4</small></td><td class="num">38<small> / 12</small></td><td class="ins">영화 찾기 28.5번(최단 4번) · 성공률 78% 뒤에 불편이 숨어 있음</td></tr><tr><td class="k">같은 경로로 끝낸 사람</td><td class="num">4<small> / 16명</small></td><td class="num w">1<small> / 6명</small></td><td class="num">1<small> / 3명</small></td><td class="num">4<small> / 17명</small></td><td class="num">6<small> / 11명</small></td><td class="ins">정해진 진입 경로가 드러나지 않아 사람마다 다른 화면으로 이동</td></tr><tr><td class="k">멈춤</td><td class="num">1.1회</td><td class="num w">2.4회</td><td class="num">1.9회</td><td class="num">1.2회</td><td class="num">1.6회</td><td class="ins">영화관을 고를 때 다음에 누를 곳을 판단하지 못함</td></tr><tr><td class="k">되돌림</td><td class="num">0.5회</td><td class="num">0.9회</td><td class="num w">2.6회</td><td class="num">0.2회</td><td class="num">1.6회</td><td class="ins">스페셜관 정보가 한 화면에 모여 있지 않아 화면을 오가며 비교함</td></tr><tr><td class="k">헛누름</td><td class="num">5.3회</td><td class="num">2.7회</td><td class="num w">24.9회</td><td class="num">2.3회</td><td class="num">9.4회</td><td class="ins">누를 수 있는 곳과 없는 곳이 구분되지 않음(포스터 · 좌석 배치도)</td></tr><tr><td class="k">체감 쉬움</td><td class="num w">2.4<small> / 5</small></td><td class="num">2.8<small> / 5</small></td><td class="num">3.0<small> / 5</small></td><td class="num">3.8<small> / 5</small></td><td class="num">4.5<small> / 5</small></td><td class="ins">좌석 선택은 끝낸 사람 4.5점 · 방법을 알면 쉽지만 찾기가 어려움</td></tr><tr><td class="k">의견 · 포기 사유</td><td class="num w">검색 못 찾음 8명</td><td class="num">영화관 위치 모름 7명</td><td class="num">차이 비교 어려움 4명</td><td class="num">번갈아 보기 편함 3명</td><td class="num">대안 찾는 법 모름 2명</td><td class="ins">검색 · 스페셜관 정보는 앱에 있지만 사용자가 찾지 못함</td></tr></tbody>
+</table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 결과</span></div>
+<h2>1차 사용성 테스트 미션별 인사이트<br>성공률보다 찾는 과정에서 불편이 드러남</h2>
+<p class="desc">As-Is 앱 · 참가자 20명 · 미션 5개<br>미션별 핵심 수치와 알 수 있었던 것</p>
+<div class="card t3"><table>
+<colgroup><col style="width:250px"><col style="width:150px"><col style="width:740px"><col></colgroup>
+<thead><tr><th>미션</th><th class="num">성공률</th><th>근거</th><th>알 수 있었던 것</th></tr></thead>
+<tbody><tr><td class="c1"><span class="nb">01</span>영화 찾기</td><td class="num"><b>78%</b></td><td class="kc"><span class="kv"><em>시간</em>39초</span><span class="kv"><em>누른 횟수</em>28.5번 · 최단 4번</span><span class="kv"><em>체감 쉬움</em>2.4 / 5</span><span class="kv"><em>의견</em>검색 못 찾음 8명</span></td><td class="c4">성공률은 높지만 검색을 찾지 못해 영화 목록을 넘기며 찾음 · 성공해도 불편함</td></tr><tr><td class="c1"><span class="nb">02</span>상영 확인</td><td class="num"><b>11%</b></td><td class="kc"><span class="kv"><em>시간</em>53초</span><span class="kv"><em>멈춤</em>1인 2.4회 · 미션 중 최다</span><span class="kv"><em>실패</em>19명 중 13명</span><span class="kv"><em>포기 사유</em>영화관 위치 모름 7명</span></td><td class="c4">지역 이름만으로는 가까운 영화관을 판단하지 못함</td></tr><tr><td class="c1"><span class="nb">03</span>스페셜관 비교</td><td class="num"><b>11%</b></td><td class="kc"><span class="kv"><em>되돌림</em>1인 2.6회 · 미션 중 최다</span><span class="kv"><em>헛누름</em>1인 25회 · 미션 중 최다</span><span class="kv"><em>실패</em>19명 중 16명</span><span class="kv"><em>포기 사유</em>차이 비교 어려움 4명</span></td><td class="c4">스페셜관 정보가 예매 화면에 없어 찾지 못하고, 찾아도 관끼리 비교할 수 없음</td></tr><tr><td class="c1"><span class="nb">04</span>상영 시간 비교</td><td class="num"><b>84%</b></td><td class="kc"><span class="kv"><em>시간</em>19초</span><span class="kv"><em>누른 횟수</em>6번 · 최단 4번</span><span class="kv"><em>체감 쉬움</em>3.8 / 5</span><span class="kv"><em>의견</em>번갈아 보기 편함 3명</span></td><td class="c4">시간표를 번갈아 보는 방식은 익숙해 지금 방식을 유지해도 됨</td></tr><tr><td class="c1"><span class="nb">05</span>좌석 선택</td><td class="num"><b>35%</b></td><td class="kc"><span class="kv"><em>헛누름</em>1인 9.4회 · 좌석 배치도 141회</span><span class="kv"><em>실패</em>20명 중 9명</span><span class="kv"><em>체감 쉬움</em>끝낸 사람 4.5 / 5</span><span class="kv"><em>포기 사유</em>대안 찾는 법 모름 2명</span></td><td class="c4">자리가 없을 때 조건을 유지한 채 다른 영화관 · 회차로 옮기는 방법이 드러나지 않음</td></tr></tbody>
+</table></div>
+</section></div></div><script>
+(function(){function fit(){var s=(document.documentElement.clientWidth-64)/1920;document.documentElement.style.setProperty('--s',s);[].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform='scale('+s+')';});}
+if(/embed/.test(location.search))addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});
+fit();addEventListener('resize',fit);})();
+</script></body></html>

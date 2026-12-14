@@ -217,12 +217,15 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .qbg{position:absolute;inset:0;background:#000 url(hook_screen_off.jpg) center/cover no-repeat;filter:brightness(.5);opacity:0;transform:none;pointer-events:none;transition:opacity .4s,transform .4s}
 .mg .qbg{opacity:1;transform:scale(1.03);transition:opacity .95s .95s cubic-bezier(.4,0,.2,1),transform 16s 2.4s cubic-bezier(.2,0,.2,1)}
 /* 천장 조명: 꺼진 사진 위에 켜진 패널 · 빛줄기 · 글자 자리 빛이 글자보다 먼저 켜짐 */
-.qlp{position:absolute;background:url(hook_screen.jpg) no-repeat;background-size:1920px 1080px;opacity:0;transition:opacity .3s}
+.qlx{position:absolute;inset:0;pointer-events:none;transform:none;transition:transform .4s}
+.mg .qlx{transform:scale(1.03);transition:transform 16s 2.4s cubic-bezier(.2,0,.2,1)}
+.qlp{position:absolute;background:url(hook_lights.png) no-repeat;background-size:1920px 140px;opacity:0;transition:opacity .3s}
 .mg .qlp{opacity:1;transition:opacity .45s var(--ld) cubic-bezier(.3,0,.2,1)}
-.qbm{position:absolute;inset:0;filter:blur(18px);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
-.qbm i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,232,0) 70px,rgba(255,247,232,.5) 104px,rgba(255,247,232,.26) 260px,rgba(255,247,232,.12) 430px,rgba(255,247,232,.04) 560px,rgba(255,247,232,0) 660px)}
+.qlp::after{content:"";position:absolute;left:-80px;right:-80px;top:-46px;bottom:-46px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,240,.38),rgba(255,250,240,.16) 30%,rgba(255,250,240,.05) 52%,rgba(255,250,240,0) 68%);mix-blend-mode:screen}
+.qbm{position:absolute;inset:0;filter:blur(16px);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+.qbm i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,232,0) 70px,rgba(255,247,232,.85) 104px,rgba(255,247,232,.46) 260px,rgba(255,247,232,.22) 430px,rgba(255,247,232,.08) 560px,rgba(255,247,232,0) 670px)}
 .mg .qbm{opacity:1;transition:opacity 1.1s 1.55s cubic-bezier(.2,0,.2,1)}
-.qgl{position:absolute;left:310px;top:210px;width:1300px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.34),rgba(255,248,236,.12) 45%,rgba(255,248,236,0) 72%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+.qgl{position:absolute;left:310px;top:210px;width:1300px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.52),rgba(255,248,236,.2) 45%,rgba(255,248,236,0) 72%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
 .mg .qgl{opacity:1;transition:opacity 1.3s 1.62s cubic-bezier(.2,0,.2,1)}
 .qk{position:absolute;left:340px;top:200px;width:1240px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:56px;font-weight:400;line-height:1.42;letter-spacing:-0.03em;color:rgba(255,255,255,.74);pointer-events:none}
 .qk b{font-weight:600;color:#fff;text-shadow:0 0 18px rgba(200,220,255,.35)}
@@ -231,7 +234,7 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .mg .qkl>span{transform:none;transition:transform 1.3s cubic-bezier(.16,1,.3,1) var(--d)}
 .mg .qb{transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .28s .34s linear,filter .5s}
 .mg .qb .qi>*:not(.qt){transition:opacity .3s}
-.qnt .qbg,.qnt .qbg *,.qnt .qkl>span,.qnt .qsc{transition:none!important}
+.qnt .qbg,.qnt .qbg *,.qnt .qlx,.qnt .qlx *,.qnt .qkl>span,.qnt .qsc{transition:none!important}
 .qd .qi{padding:48px 52px 36px;border-radius:36px}.qd .qm{width:36px;height:28px;margin-bottom:24px}.qd .qi p{font-size:38px;line-height:1.46}.qd .qg{font-size:20px;margin-top:32px;padding-top:22px}.qd .qt{left:60px}.qd .qb.ev .qt{left:auto;right:60px}
 .qi{position:relative;padding:38px 38px 30px;border-radius:30px;background:#F2F4F8}
 .qm{display:block;width:30px;height:23px;fill:#C3CBD8;margin-bottom:20px}
@@ -438,7 +441,7 @@ html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 <p class="ivm fx" style="--d:.5s"><b>2026.09.12</b>필드 리서치 · 현장 인터뷰 · 사진 21장</p>
 </div>
 <div class="scene hide qs" id="sq">
-<div class="qsc" aria-hidden="true"></div><div class="qbg" aria-hidden="true"><i class="qlp" style="left:290px;top:63px;width:159px;height:61px;background-position:-290px -63px;--ld:1.45s"></i><i class="qlp" style="left:881px;top:58px;width:142px;height:64px;background-position:-881px -58px;--ld:1.52s"></i><i class="qlp" style="left:1456px;top:56px;width:157px;height:63px;background-position:-1456px -56px;--ld:1.59s"></i><div class="qbm"><i style="clip-path:polygon(330px 102px,410px 102px,900px 620px,560px 620px)"></i><i style="clip-path:polygon(915px 100px,990px 100px,1220px 640px,700px 640px)"></i><i style="clip-path:polygon(1500px 97px,1575px 97px,1360px 620px,1020px 620px)"></i></div><div class="qgl"></div></div>
+<div class="qsc" aria-hidden="true"></div><div class="qbg" aria-hidden="true"><div class="qbm"><i style="clip-path:polygon(330px 102px,410px 102px,900px 620px,560px 620px)"></i><i style="clip-path:polygon(915px 100px,990px 100px,1220px 640px,700px 640px)"></i><i style="clip-path:polygon(1500px 97px,1575px 97px,1360px 620px,1020px 620px)"></i></div><div class="qgl"></div></div><div class="qlx" aria-hidden="true"><i class="qlp" style="left:290px;top:63px;width:159px;height:61px;background-position:-290px -63px;--ld:1.45s"></i><i class="qlp" style="left:881px;top:58px;width:142px;height:64px;background-position:-881px -58px;--ld:1.52s"></i><i class="qlp" style="left:1456px;top:56px;width:157px;height:63px;background-position:-1456px -56px;--ld:1.59s"></i></div>
 <div class="qd" id="qd">
 <div class="qb" style="--r:-3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>볼 영화</u>는 정해놨고, 극장은 집에서 가까운 데로 가요.</p><div class="qg"><i>A</i>영화관 방문 목적</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
 <div class="qb ev" style="--r:3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p>보고 싶은 영화는 <u>첫 화면</u>에 떠 있어서 검색은 안 해요.</p><div class="qg"><i>B</i>영화·콘텐츠 탐색</div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>

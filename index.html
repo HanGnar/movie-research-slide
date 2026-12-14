@@ -757,7 +757,7 @@ function mark(tb,ins){
 // 문제를 보는 관점(#s3) 소리(PM3 12-15): 관객 웅성임 → 사람이 사라지며 잦아들어 정적 → 영사기 불빛과 함께 영사기 도는 소리, 다음 장으로 넘길 때까지 이어짐(끝은 1.2초 겹쳐 이어 붙임)
 var HA=(function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
   var ctx=new AC(),M=ctx.createGain(),B={},V=[],TM=[],L0=2.5,XF=1.2,PV=.28;M.gain.value=.9;M.connect(ctx.destination);
-  ['crowd','projector'].forEach(function(n){fetch('snd/'+n+'.m4a?v=2').then(function(r){return r.arrayBuffer();}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);});}).then(function(b){B[n]=b;}).catch(function(){});});
+  ['crowd','projector'].forEach(function(n){fetch('snd/'+n+'.m4a?v=3').then(function(r){return r.arrayBuffer();}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);});}).then(function(b){B[n]=b;}).catch(function(){});});
   ['keydown','pointerdown','touchend','click'].forEach(function(e){addEventListener(e,function(){if(ctx.state!=='running')ctx.resume();},true);});
   function cv(a,b){var c=new Float32Array(64);for(var i=0;i<64;i++){var x=i/63;c[i]=a+(b-a)*(.5-.5*Math.cos(Math.PI*x));}return c;}
   function voice(b,when,off,len){var s=ctx.createBufferSource(),g=ctx.createGain(),k=ctx.createGain();s.buffer=b;s.connect(g);g.connect(k);k.connect(M);g.gain.value=0;s.start(when,off,len+.05);V.push({s:s,k:k});return g.gain;}

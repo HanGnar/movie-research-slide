@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>1차 개선안 설계</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{margin:0;padding:0;box-sizing:border-box}html{background:#F1F3F6}body{background:#F1F3F6}iframe{display:block;width:1920px;height:100px;border:0;background:#F1F3F6}</style></head><body><div id="w"></div><script>
+var P=['rq','vp','bm','fd','ia','fc'],w=document.getElementById('w'),fr=[];
+P.forEach(function(n){var f=document.createElement('iframe');f.src=n+'.html?embed';f.title=n;f.setAttribute('scrolling','no');f.addEventListener('load',function(){fit(f);try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});}catch(e){}});w.appendChild(f);fr.push(f);});
+function fit(f){try{var d=f.contentDocument;f.style.height=Math.ceil(d.documentElement.scrollHeight)+'px';}catch(e){}}
+function zoom(){document.documentElement.style.zoom=innerWidth/1920;fr.forEach(fit);}
+addEventListener('resize',zoom);zoom();
+addEventListener('message',function(e){if(e.data==='ivclose')parent.postMessage('ivclose','*');});
+if(/embed/.test(location.search))addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});
+setTimeout(function(){fr.forEach(fit);},1500);
+</script></body></html>

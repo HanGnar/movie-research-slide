@@ -132,19 +132,19 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .hbgo{background-image:url(hook_bg_e_off.jpg)}
 .hbgo.up{opacity:1;animation:hkIn 1s 3.3s cubic-bezier(.45,0,.55,1) both}
 .hbg{background-image:url(hook_bg_e.jpg)}
-.hbg.up{opacity:1;animation:hkIn 2s 5.35s cubic-bezier(.45,0,.55,1) both}
+.hbg.up{opacity:1;animation:hkIn 2s 4.45s cubic-bezier(.45,0,.55,1) both}
 .hglow{position:absolute;left:956px;top:232px;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:radial-gradient(circle,rgba(190,215,255,.5),rgba(90,140,255,.16) 28%,rgba(60,100,255,0) 60%);mix-blend-mode:screen;opacity:0;pointer-events:none}
-.hglow.up{opacity:.5;animation:hkIn 2.2s 5.4s cubic-bezier(.45,0,.55,1) both}
+.hglow.up{opacity:.5;animation:hkIn 2.2s 4.5s cubic-bezier(.45,0,.55,1) both}
 .hbeam{position:absolute;inset:0;filter:blur(22px);mix-blend-mode:screen;opacity:0;pointer-events:none}
 .hbeam i{position:absolute;inset:0;clip-path:polygon(49.2% 21%,50.4% 21%,92% 100%,8% 100%);background:linear-gradient(to bottom,rgba(185,210,255,.42) 21%,rgba(175,205,255,.22) 42%,rgba(170,200,255,.1) 58%,rgba(170,200,255,.035) 72%,rgba(170,200,255,0) 86%)}
 .hbeam::after{content:'';position:absolute;left:50%;top:70%;width:1500px;height:560px;margin:-280px 0 0 -750px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(170,200,255,.09),rgba(170,200,255,.04) 45%,rgba(170,200,255,0) 72%)}
-.hbeam.up{opacity:1;animation:hkIn 2.4s 5.45s cubic-bezier(.45,0,.55,1) both}
+.hbeam.up{opacity:1;animation:hkIn 2.4s 4.55s cubic-bezier(.45,0,.55,1) both}
 @keyframes hkIn{from{opacity:0}to{opacity:1}}
 .hk.up{opacity:1}
 .hk b{text-shadow:0 0 18px rgba(200,220,255,.35)}
 .done *{animation:none!important}
 .hdim{position:absolute;inset:0;background:radial-gradient(ellipse 62% 50% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.26) 72%,rgba(0,0,0,.38));opacity:0}
-.hdim.up{opacity:1;animation:hkIn 2s 4.6s cubic-bezier(.45,0,.55,1) both}
+.hdim.up{opacity:1;animation:hkIn 2s 4s cubic-bezier(.45,0,.55,1) both}
 .hk{opacity:0;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:56px;font-weight:400;line-height:1.42;letter-spacing:-0.03em;color:rgba(255,255,255,.74)}
 .hk b{font-weight:600;color:#fff}
 .hkl{display:block;overflow:hidden;padding:0 .1em .06em}
@@ -536,8 +536,8 @@ html.tall .ivs{overflow:hidden}
 <div class="hglow"></div>
 <div class="hbeam"><i></i></div>
 <h2 class="hk">
-<span class="hkl" style="--d:6.9s"><span>수요가 예매로 연결되지 않는 이유,</span></span>
-<span class="hkl" style="--d:7.1s"><span><b>특별관 시설과 마케팅만의 문제</b>일까요?</span></span>
+<span class="hkl" style="--d:5.6s"><span>수요가 예매로 연결되지 않는 이유,</span></span>
+<span class="hkl" style="--d:5.8s"><span><b>특별관 시설과 마케팅만의 문제</b>일까요?</span></span>
 </h2>
 </div>
 <div class="scene hide ivs" id="siv">
@@ -742,6 +742,22 @@ function mark(tb,ins){
   function reset(){tms.forEach(clearTimeout);tms=[];k=-1;scr.classList.remove('show');ov.innerHTML='';co.innerHTML='';screen(INS[0].ph,INS[0],1,true);}
   reset();
   return {set:set,reset:reset,get k(){return k;},last:INS.length-1,el:sc};})();
+// 문제를 보는 관점(#s3) 소리(PM3 12-15): 관객 웅성임 → 사람이 사라지며 잦아들어 정적 → 영사기 불빛과 함께 영사기 도는 소리, 다음 장으로 넘길 때까지 이어짐(끝은 1.2초 겹쳐 이어 붙임)
+var HA=(function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  var ctx=new AC(),M=ctx.createGain(),B={},V=[],TM=[],L0=2.5,XF=1.2,PV=.55;M.gain.value=.9;M.connect(ctx.destination);
+  ['crowd','projector'].forEach(function(n){fetch('snd/'+n+'.m4a?v=1').then(function(r){return r.arrayBuffer();}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);});}).then(function(b){B[n]=b;}).catch(function(){});});
+  ['keydown','pointerdown','touchend','click'].forEach(function(e){addEventListener(e,function(){if(ctx.state!=='running')ctx.resume();},true);});
+  function cv(a,b){var c=new Float32Array(64);for(var i=0;i<64;i++){var x=i/63;c[i]=a+(b-a)*(.5-.5*Math.cos(Math.PI*x));}return c;}
+  function voice(b,when,off,len){var s=ctx.createBufferSource(),g=ctx.createGain(),k=ctx.createGain();s.buffer=b;s.connect(g);g.connect(k);k.connect(M);g.gain.value=0;s.start(when,off,len+.05);V.push({s:s,k:k});return g.gain;}
+  function proj(when,off,fin){var b=B.projector;if(!b)return;var end=b.duration-.08,len=end-off,g=voice(b,when,off,len);
+    g.setValueCurveAtTime(cv(0,PV),when,fin);g.setValueCurveAtTime(cv(PV,0),when+len-XF,XF);
+    var nx=when+len-XF;TM.push(setTimeout(function(){proj(nx,L0,XF);},Math.max(0,(nx-ctx.currentTime-1.5)*1000)));}
+  function stop(){while(TM.length)clearTimeout(TM.pop());var t=ctx.currentTime;V.forEach(function(v){try{v.k.gain.setValueAtTime(v.k.gain.value,t);v.k.gain.linearRampToValueAtTime(0,t+.5);v.s.stop(t+.6);}catch(e){}});V=[];}
+  function start(d){stop();if(ctx.state!=='running')ctx.resume();var t=ctx.currentTime+d,c=B.crowd;
+    if(c){var g=voice(c,t,0,5);g.setValueCurveAtTime(cv(0,1),t,.6);g.setValueCurveAtTime(cv(1,0),t+2.3,1.2);}
+    proj(t+4.2,0,1.6);}
+  function steady(d){stop();if(ctx.state!=='running')ctx.resume();proj(ctx.currentTime+d,L0,1);}
+  return {start:start,steady:steady,stop:stop};})();
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),st=slide.style;st.setProperty('--s',k);st.setProperty('--ex',((innerWidth/k-1920)/2).toFixed(1)+'px');st.setProperty('--ey',((innerHeight/k-1080)/2).toFixed(1)+'px');root.classList.toggle('tall',innerWidth<innerHeight);st.setProperty('--cv',Math.min(1.15,Math.max(innerWidth/1920,innerHeight/1080)/k).toFixed(4));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
@@ -764,6 +780,7 @@ function sceneOff(s){s.el.classList.add('hide');}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
   if(DI&&s.el===DI.el){DI.reset();later(function(){DI.set(0);},wait+250);var de=s.el;de.classList.add('pnt','pre');void de.offsetWidth;de.classList.remove('pnt');later(function(){de.classList.remove('pre');},wait+80);}
+  if(s.el.id==='s3'&&HA)HA.start((wait+60)/1000);
   if(s.el.id==='sps'){var pe=s.el;pe.classList.add('pnt','pre');void pe.offsetWidth;pe.classList.remove('pnt');later(function(){pe.classList.remove('pre');},wait+80);}
   if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
   clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){QS.set(0);},wait+120);}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
@@ -776,6 +793,7 @@ function play(s,wait){
 function restore(s,wait){
   if(DI&&s.el===DI.el){s.el.classList.remove('pre');DI.set(DI.last,true);}
   if(s.el.id==='sps')s.el.classList.remove('pre');
+  if(s.el.id==='s3'&&HA)HA.steady(wait/1000);
   if(s.op){s.op.pause();try{if(s.op.duration)s.op.currentTime=s.op.duration-.05;}catch(e){}}
   s.el.classList.add('reset');s.el.classList.add('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   s.el.classList.add('done');setAll(s,['up','on'],true);finish(s);if(QS&&s.el===QS.el){QS.fit();QS.set(QS.last,true);}
@@ -791,7 +809,7 @@ function go(d){
   var n=clamp(step+d,0,N);if(n===step)return;sw(n,d);
 }
 function sw(n,d){
-  stop();
+  stop();if(HA)HA.stop();
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null;
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
   if(cur){sceneOff(cur);later(function(){clear(cur);},420);}

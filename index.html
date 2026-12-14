@@ -196,6 +196,9 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivph b{font-size:24px;font-weight:600;color:#000}.ivph span{margin-left:16px;font-size:16px;color:#8C8C8C}
 .ivha{display:flex;align-items:center;gap:12px}
 .ivdl{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #CDD2D9;border-radius:999px;color:#3B4758;font-size:18px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.ivbk{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #CDD2D9;border-radius:999px;background:#fff;color:#3B4758;font:inherit;font-size:18px;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ivbk:hover{border-color:#0E1A2B;color:#0E1A2B;background:#F9FAFB}.ivbk svg{width:20px;height:20px}
+.pvbk{position:absolute;left:calc(100% + 32px);top:88px;width:48px;height:48px;padding:0;justify-content:center;background:rgba(255,255,255,.92)}
 .ivdl:hover{border-color:#0E1A2B;color:#0E1A2B;background:#F9FAFB}.ivdl svg{width:20px;height:20px}
 .ivx{width:48px;height:48px;border-radius:50%;border:0;background:#F1F3F6;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .ivx:hover{background:#E1E4E8}.ivx svg{width:20px;height:20px}
@@ -595,8 +598,8 @@ html.tall .ivs{overflow:hidden}
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
 </div>
-<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""><button class="ivx pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-<div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
+<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""><button class="ivbk pvbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ivx pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><button class="ivbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>뒤로</span></button><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div></div>
 <script>
 (function(){
@@ -870,12 +873,21 @@ var pvPop=document.querySelector('.pvpop'),pvFr=pvPop.querySelector('iframe');
 function pvFix(){try{var d=pvFr.contentDocument;if(!d||!d.head)return;if(!d.getElementById('pvfix')){var st=d.createElement('style');st.id='pvfix';st.textContent='#island{display:none!important}';d.head.appendChild(st);}d.addEventListener('keydown',function(e){if(e.key==='Escape')ivClose();});}catch(e){}}
 pvFr.addEventListener('load',function(){pvFix();pvFr.classList.add('ld');});
 function pvLoad(){if(!pvFr.getAttribute('src'))pvFr.setAttribute('src',document.querySelector('[data-pv]').getAttribute('data-pv'));}
-function pvOpen(){pvLoad();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
-function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u)ivFr.setAttribute('src',u);ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
-function ivClose(){root.classList.remove('ivopen');pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
+function pvOpen(){pvLoad();ivMark();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
+function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}ivMark();var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u){ivD.iv=0;ivFr.setAttribute('src',u);}ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
+var ivPush=0,ivD=window.__ivD={iv:0,pv:0},ivGo={iv:0,pv:0};
+function ivTrack(fr,k){fr.addEventListener('load',function(){if(ivGo[k]){ivGo[k]=0;ivD[k]=Math.max(1,ivD[k]-1);}else ivD[k]++;});}
+ivTrack(ivFr,'iv');ivTrack(pvFr,'pv');
+function ivBack(fr,k){if(ivD[k]>1){try{ivGo[k]=1;fr.contentWindow.history.back();return;}catch(e){ivGo[k]=0;}}ivClose();}
+function ivMark(){try{history.pushState({iv:1},'');ivPush=1;}catch(e){}}
+function ivClose(){if(ivPush&&history.state&&history.state.iv){ivPush=0;try{history.back();}catch(e){}}ivHide();}
+function ivHide(){root.classList.remove('ivopen');pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
+addEventListener('popstate',function(){if(root.classList.contains('ivopen')){ivPush=0;ivHide();}});
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});
 ivPop.querySelector('.ivx').addEventListener('click',ivClose);
+ivPop.querySelector('.ivbk').addEventListener('click',function(){ivBack(ivFr,'iv');});
+pvPop.querySelector('.pvbk').addEventListener('click',function(){ivBack(pvFr,'pv');});
 pvPop.querySelector('.pvx').addEventListener('click',ivClose);
 pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
 // 과업별 화면 문제 장에 들어오면 프로토타입을 미리 불러 둠(누르면 바로 보이게)

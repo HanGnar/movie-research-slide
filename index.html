@@ -218,11 +218,12 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .pvsc iframe.ld{opacity:1;transition:opacity .55s ease}
 .pvfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* 폰 위 막대: 뒤로 · 과업 고르기 · 닫기(어두운 바탕 위 반투명 버튼), 폭은 폰과 같게 */
-.pvtop{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(481.33px*var(--pf,1))}
+/* 폰 위 막대: 과업 고르기(가운데) · 닫기(오른쪽 끝)(어두운 바탕 위 반투명 버튼), 폭은 폰과 같게 */
+.pvtop{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;height:48px;width:calc(481.33px*var(--pf,1))}
 .pvic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .25s,border-color .25s}
 .pvic:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.34)}.pvic svg{width:21px;height:21px}
-.pvbar{position:relative;flex:1;min-width:0;display:flex;justify-content:center}
+.pvbar{position:relative;display:flex;justify-content:center;max-width:calc(100% - 128px)}
+.pvtop .pvx{position:absolute;right:0;top:0}
 .pvdd{display:inline-flex;align-items:center;gap:10px;max-width:100%;height:48px;padding:0 16px 0 22px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
 .pvdd:hover,.pvbar.open .pvdd{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.34)}
 .pvdd i{font-style:normal;color:rgba(255,255,255,.6);font-weight:600}
@@ -621,7 +622,7 @@ html.tall .ivs{overflow:hidden}
 <div class="dib"><div class="dbh"><p class="lb" id="dlb"></p><div class="dpg" id="dpg"></div></div><div class="dsw" id="dib"></div></div></div>
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
-<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><button class="pvic pvbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
+<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><button class="ivbk" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>뒤로</span></button><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div></div>
 <script>
@@ -941,10 +942,6 @@ addEventListener('popstate',function(){if(root.classList.contains('ivopen')){ivP
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});
 ivPop.querySelector('.ivx').addEventListener('click',ivClose);
 ivPop.querySelector('.ivbk').addEventListener('click',function(){ivBack(ivFr,'iv');});
-// 프로토타입 뒤로: 열린 안내창 · 예매 시트는 닫고, 아니면 앱 화면 맨 위의 뒤로 버튼을 누름, 첫 화면이면 창을 닫음
-function pvBack(){try{var d=pvFr.contentDocument,q='.back,[aria-label="뒤로"],[data-go="back"]',secs=[].slice.call(d.querySelectorAll('#stage > section'));var top=secs[secs.length-1],b=top&&top.querySelector(q);
-  var mo=d.querySelector('.modal .ok');if(mo){mo.click();return;}var sh=d.querySelector('.sheet.on [data-close]');if(sh){sh.click();return;}if(secs.length>1&&b){b.click();return;}}catch(e){}ivClose();}
-pvPop.querySelector('.pvbk').addEventListener('click',pvBack);
 pvPop.querySelector('.pvx').addEventListener('click',ivClose);
 pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
 // 과업별 화면 문제 장에 들어오면 프로토타입을 미리 불러 둠(누르면 바로 보이게)

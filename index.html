@@ -201,6 +201,17 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .ivx:hover{background:#E1E4E8}.ivx svg{width:20px;height:20px}
 .ivpp iframe{flex:1;width:100%;border:0;background:#F1F3F6}
 
+/* As-Is 프로토타입 폰 보기: 덱의 폰 목업과 같은 틀, 화면 430×932에 프로토타입을 원래 크기로(확대 · 필터 없음 → 번지지 않음) */
+.pvpop{position:absolute;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;background:rgba(14,26,43,.62);opacity:0;pointer-events:none;transition:opacity .45s ease}
+.pvpop.open{opacity:1;pointer-events:auto}
+.pvw{position:relative;width:481.33px;height:981.05px;opacity:0;transform:translateY(40px) scale(.97);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .45s ease}
+.pvpop.open .pvw{opacity:1;transform:none;transition-delay:.06s}
+.pvsh{position:absolute;left:2%;right:2%;top:1%;bottom:1%;border-radius:15% / 7%;box-shadow:0 36px 80px rgba(0,0,0,.38)}
+.pvsc{position:absolute;left:5.333%;top:2.5%;width:430px;height:932px;overflow:hidden;border-radius:14.5% / 6.67%;background:#000;isolation:isolate}
+.pvsc iframe{display:block;width:430px;height:932px;border:0;background:#fff;opacity:0;transition:opacity .5s ease}
+.pvsc iframe.ld{opacity:1}
+.pvfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pvx{position:absolute;left:calc(100% + 32px);top:24px;background:rgba(255,255,255,.92)}
 /* 현장 인터뷰 한 줄 인사이트(따옴표 카드): 흰 바탕, 카드 다섯이 한 번에 */
 .qs{background:#fff;overflow:hidden;transition:background-color .35s}
 .qs.mg{background:#000;transition:background-color .01s 3.45s}
@@ -320,7 +331,7 @@ html:has(#siv:not(.hide)) .stage,html:has(#siu:not(.hide)) .stage,html:has(#sq:n
 html:has(#sq.mg:not(.hide)) .stage{background:#000;transition:background-color .6s 1.9s}
 html:has(#sop:not(.hide)) .stage,html:has(#s3:not(.hide)) .stage{background:#000}
 html.tall .ivs{overflow:hidden}
-.ivpop{top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px));left:calc(-1*var(--ex,0px));right:calc(-1*var(--ex,0px))}
+.ivpop,.pvpop{top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px));left:calc(-1*var(--ex,0px));right:calc(-1*var(--ex,0px))}
 /* 9 1차 결과 인사이트(D안): 1920×1080 안에서 글을 키움(표 18 · 블록 제목 36) */
 #sdi{--ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C8C8C;--line:#E7EAEE;--mark:#2F6BFF;--tint:#EDF3FF}
 #sdi .dlf{position:absolute;left:80px;top:90px;height:900px;width:990px;display:flex;flex-direction:column}
@@ -573,7 +584,7 @@ html.tall .ivs{overflow:hidden}
 <!-- ── 8 1차 사용성 테스트 과업별 화면 문제(PM3 12-14): PsTcMrd 페이지 그대로(제목 · 폰 다섯 대 · 문제 지점 늘 표시, 1920×1080 화면에서의 크기 · 간격) ── -->
 <div class="scene hide" id="sps">
 <h1 class="pst">웹 사용성 테스트를 제작하여 사용자가 탐색한 화면을 기록하고 문제를 도출했습니다</h1>
-<div class="ivbs psb"><button class="ivbtn" type="button" data-src="design.html?embed" data-t="테스트 설계" data-m="웹 테스트 제작 · 성공 기준 · 측정 항목">테스트 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+<div class="ivbs psb"><button class="ivbtn" type="button" data-src="design.html?embed" data-t="테스트 설계" data-m="웹 테스트 제작 · 성공 기준 · 측정 항목">테스트 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="ivbtn" type="button" data-pv="/lotte-asis-prototype/">As-Is 프로토타입 체험<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 <div class="pr"><div class="pc" style="--i:0"><div class="ph"><div class="scr"><img src="tp/s1.jpg" alt="영화 탐색 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm0"><rect width="390" height="845" fill="#fff"/><rect x="276" y="58" width="100" height="36" rx="6" fill="#000"/><rect x="8" y="498" width="378" height="190" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm0)"/><rect x="276" y="58" width="100" height="36" rx="6" class="box"/><rect x="8" y="498" width="378" height="190" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T1</i>영화 탐색</h3><ul><li>검색 아이콘이 없음</li><li>포스터를 눌러도 반응 없음</li></ul></div></div><div class="pc" style="--i:1"><div class="ph"><div class="scr"><img src="tp/s2.jpg" alt="관람 장소 비교 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm1"><rect width="390" height="845" fill="#fff"/><rect x="14" y="160" width="110" height="46" rx="6" fill="#000"/><rect x="12" y="450" width="180" height="36" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm1)"/><rect x="14" y="160" width="110" height="46" rx="6" class="box"/><rect x="12" y="450" width="180" height="36" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T2</i>관람 장소 비교</h3><ul><li>영화관 칸을 열어야 바뀜</li><li>‘잠실’ 없이 ‘월드타워’로만 표시</li></ul></div></div><div class="pc" style="--i:2"><div class="ph"><div class="scr"><img src="tp/s3m.jpg" alt="스페셜관 비교 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm2"><rect width="390" height="845" fill="#fff"/><rect x="278" y="218" width="104" height="72" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm2)"/><rect x="278" y="218" width="104" height="72" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T3</i>스페셜관 비교</h3><ul><li>설명은 홈 사이드 메뉴에만 있음</li><li>예매 시간표에선 차이를 볼 수 없음</li></ul></div></div><div class="pc" style="--i:3"><div class="ph"><div class="scr"><img src="tp/s4.jpg" alt="상영 시간 선택 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm3"><rect width="390" height="845" fill="#fff"/><rect x="10" y="102" width="268" height="52" rx="6" fill="#000"/><rect x="10" y="626" width="372" height="124" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm3)"/><rect x="10" y="102" width="268" height="52" rx="6" class="box"/><rect x="10" y="626" width="372" height="124" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T4</i>상영 시간 선택</h3><ul><li>회차 칸에서 바로 바꿈(막힘 적음)</li><li>인원을 올려야 좌석 선택이 열림</li></ul></div></div><div class="pc" style="--i:4"><div class="ph"><div class="scr"><img src="tp/s5.jpg" alt="좌석 선택 화면"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="psm4"><rect width="390" height="845" fill="#fff"/><rect x="36" y="304" width="322" height="96" rx="6" fill="#000"/><rect x="10" y="552" width="372" height="244" rx="6" fill="#000"/></mask></defs><rect class="dim" width="390" height="845" mask="url(#psm4)"/><rect x="36" y="304" width="322" height="96" rx="6" class="box"/><rect x="10" y="552" width="372" height="244" rx="6" class="box"/></svg></div><img class="frm" src="tp/frame.webp" alt=""></div><div class="cap"><h3><i>T5</i>좌석 선택</h3><ul><li>좌석이 작고 촘촘함</li><li>고른 뒤 끝났는지 알 수 없음</li></ul></div></div></div>
 
 </div>
@@ -584,6 +595,7 @@ html.tall .ivs{overflow:hidden}
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
 </div>
+<div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""><button class="ivx pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div></div>
 <script>
@@ -853,11 +865,21 @@ var ty=null;
 addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
 addEventListener('touchend',function(e){if(ty===null)return;var d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(d>0?1:-1);ty=null;},{passive:true});
 var ivPop=document.querySelector('.ivpop'),ivFr=ivPop.querySelector('iframe');
-function ivOpen(b){var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u)ivFr.setAttribute('src',u);ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
-function ivClose(){root.classList.remove('ivopen');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
+var pvPop=document.querySelector('.pvpop'),pvFr=pvPop.querySelector('iframe');
+// 프로토타입은 같은 주소(hangnar.github.io)라 안쪽 문서를 고칠 수 있음: 자체 섬(다이내믹 아일랜드)은 목업 섬과 겹치니 숨기고, 안에서 누른 Esc로도 닫힘
+function pvFix(){try{var d=pvFr.contentDocument;if(!d||!d.head)return;if(!d.getElementById('pvfix')){var st=d.createElement('style');st.id='pvfix';st.textContent='#island{display:none!important}';d.head.appendChild(st);}d.addEventListener('keydown',function(e){if(e.key==='Escape')ivClose();});}catch(e){}}
+pvFr.addEventListener('load',function(){pvFix();pvFr.classList.add('ld');});
+function pvLoad(){if(!pvFr.getAttribute('src'))pvFr.setAttribute('src',document.querySelector('[data-pv]').getAttribute('data-pv'));}
+function pvOpen(){pvLoad();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
+function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u)ivFr.setAttribute('src',u);ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
+function ivClose(){root.classList.remove('ivopen');pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});
 ivPop.querySelector('.ivx').addEventListener('click',ivClose);
+pvPop.querySelector('.pvx').addEventListener('click',ivClose);
+pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
+// 과업별 화면 문제 장에 들어오면 프로토타입을 미리 불러 둠(누르면 바로 보이게)
+(function(){var sc=document.getElementById('sps');if(!sc)return;new MutationObserver(function(){if(!sc.classList.contains('hide'))pvLoad();}).observe(sc,{attributes:true,attributeFilter:['class']});})();
 ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
 // 1차 사용성 테스트 장: 테스트 링크 화면 영상 15초 반복(세 폰이 서로 다른 구간) · 장이 보일 때만 재생
 (function(){var sc=document.getElementById('siu');if(!sc)return;var vs=[].slice.call(sc.querySelectorAll('video'));

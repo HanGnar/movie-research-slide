@@ -296,9 +296,13 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .uvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ivs:has(.upw.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
 #sdd .ivbs{flex-wrap:wrap;max-width:860px}
-.ivr3,.ivr3.up{left:1010px;top:-420px;width:1400px;grid-template-columns:repeat(3,1fr);gap:22px}
-#sdd .ivt img{background:#fff;box-shadow:0 0 0 1px #E1E4E8,0 16px 30px rgba(14,26,43,.10)}
-#sdd .ivfade{background:linear-gradient(90deg,#fff 0,#fff 44.7%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 61%)}
+.ivr3,.ivr3.up{left:850px;top:-420px;width:1244px;grid-template-columns:repeat(3,1fr);gap:22px}
+#sdd .ivt{display:flex;flex-direction:column;gap:26px;height:auto;transform:translateY(var(--o))}
+#sdd .ivt figure{position:relative;margin:0;width:100%;aspect-ratio:1000/640;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E1E4E8,0 20px 38px rgba(14,26,43,.10)}
+#sdd .ivt img{position:static;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;transform:none;will-change:auto}
+.sdv{position:absolute;left:720px;right:0;height:150px;z-index:2;pointer-events:none}
+.sdv.t{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}.sdv.b{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
+#sdd .ivfade{background:linear-gradient(90deg,#fff 0,#fff 37%,rgba(255,255,255,.85) 44%,rgba(255,255,255,0) 56%)}
 .dtl_old{position:absolute;left:var(--x);top:var(--y);width:400px;aspect-ratio:16/9;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 22px 34px rgba(14,26,43,.14),0 0 0 1px #E1E4E8;transform:rotate(-6deg) translateY(120px);opacity:0;transition:opacity .9s var(--d),transform 1.5s var(--d) cubic-bezier(.16,1,.3,1)}
 .upw.up .dtl{opacity:1;transform:rotate(-6deg)}
 .dtl img{width:100%;height:100%;object-fit:cover;display:block}
@@ -631,7 +635,7 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- ── 10 2차 프로토타입 전 정리(1차 개선안 설계 · 12-15): 사용성 테스트 장과 같은 양식, 문서 여섯 개를 버튼으로 열어 봄 ── -->
 <div class="scene hide ivs" id="sdd">
-<div class="card ivr ivr3"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--t:90s"><img src="dp/crop_rq.jpg" alt=""><img src="dp/crop_ia.jpg" alt=""><img src="dp/crop_bm.jpg" alt=""><img src="dp/crop_fd.jpg" alt=""><img src="dp/crop_rq.jpg" alt=""><img src="dp/crop_ia.jpg" alt=""><img src="dp/crop_bm.jpg" alt=""><img src="dp/crop_fd.jpg" alt=""></div></div><div class="ivc" style="--d:0.22s"><div class="ivt dn" style="--t:110s"><img src="dp/crop_vp.jpg" alt=""><img src="dp/crop_fc.jpg" alt=""><img src="dp/crop_fd.jpg" alt=""><img src="dp/crop_rq.jpg" alt=""><img src="dp/crop_vp.jpg" alt=""><img src="dp/crop_fc.jpg" alt=""><img src="dp/crop_fd.jpg" alt=""><img src="dp/crop_rq.jpg" alt=""></div></div><div class="ivc" style="--d:0.34s"><div class="ivt" style="--t:100s"><img src="dp/crop_bm.jpg" alt=""><img src="dp/crop_vp.jpg" alt=""><img src="dp/crop_ia.jpg" alt=""><img src="dp/crop_fc.jpg" alt=""><img src="dp/crop_bm.jpg" alt=""><img src="dp/crop_vp.jpg" alt=""><img src="dp/crop_ia.jpg" alt=""><img src="dp/crop_fc.jpg" alt=""></div></div></div><div class="ivfade"></div>
+<div class="card ivr ivr3"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--o:-30px"><figure><img src="dp/crop_rq.jpg" alt=""></figure><figure><img src="dp/crop_bm.jpg" alt=""></figure><figure><img src="dp/crop_ia.jpg" alt=""></figure><figure><img src="dp/crop_vp.jpg" alt=""></figure><figure><img src="dp/crop_fd.jpg" alt=""></figure><figure><img src="dp/crop_fc.jpg" alt=""></figure><figure><img src="dp/crop_rq.jpg" alt=""></figure></div></div><div class="ivc" style="--d:0.22s"><div class="ivt" style="--o:-190px"><figure><img src="dp/crop_fc.jpg" alt=""></figure><figure><img src="dp/crop_fd.jpg" alt=""></figure><figure><img src="dp/crop_rq.jpg" alt=""></figure><figure><img src="dp/crop_ia.jpg" alt=""></figure><figure><img src="dp/crop_bm.jpg" alt=""></figure><figure><img src="dp/crop_vp.jpg" alt=""></figure><figure><img src="dp/crop_fd.jpg" alt=""></figure></div></div><div class="ivc" style="--d:0.34s"><div class="ivt" style="--o:20px"><figure><img src="dp/crop_ia.jpg" alt=""></figure><figure><img src="dp/crop_vp.jpg" alt=""></figure><figure><img src="dp/crop_fd.jpg" alt=""></figure><figure><img src="dp/crop_fc.jpg" alt=""></figure><figure><img src="dp/crop_rq.jpg" alt=""></figure><figure><img src="dp/crop_bm.jpg" alt=""></figure><figure><img src="dp/crop_ia.jpg" alt=""></figure></div></div></div><div class="ivfade"></div><div class="sdv t"></div><div class="sdv b"></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">개선안 설계</p>
 <h1 class="ttl">1차 결과에서 확인한 문제를 바탕으로<br>요구사항을 정의하고<br>개선안을 설계했습니다</h1>
@@ -651,7 +655,7 @@ var N=scenes.length,step=0,T=[];
 var SM=null;
 
 // 사용자 리서치 장 사진 벽: 사진마다 따로 움직이며 맨 끝에서 맨 앞으로 이어 붙음(긴 한 덩어리를 통째로 옮기면 그리기가 늦어 사진이 끊겨 보임)
-;['siv','sdd'].forEach(function(id){var sc=document.getElementById(id);if(!sc)return;var G=18,cols=[].slice.call(sc.querySelectorAll('.ivt')).map(function(t){return {t:t,im:[].slice.call(t.querySelectorAll('img')),dir:t.classList.contains('dn')?-1:1,sec:parseFloat(t.style.getPropertyValue('--t'))||60,off:0};}),last=0;
+;['siv'].forEach(function(id){var sc=document.getElementById(id);if(!sc)return;var G=18,cols=[].slice.call(sc.querySelectorAll('.ivt')).map(function(t){return {t:t,im:[].slice.call(t.querySelectorAll('img')),dir:t.classList.contains('dn')?-1:1,sec:parseFloat(t.style.getPropertyValue('--t'))||60,off:0};}),last=0;
   function lay(c){var w=c.t.offsetWidth||300,y=0;c.b=[];c.h=[];c.im.forEach(function(i){var r=i.naturalWidth?i.naturalHeight/i.naturalWidth:1.333,h=w*r;c.b.push(y);c.h.push(h);y+=h+G;});c.L=y;c.v=(c.L/2)/c.sec;}
   function frame(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(!sc.classList.contains('hide')&&!document.documentElement.classList.contains('ivopen')){cols.forEach(function(c){if(!c.L)lay(c);c.off=((c.off+c.dir*c.v*dt)%c.L+c.L)%c.L;

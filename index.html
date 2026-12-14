@@ -262,6 +262,7 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .pgl button.cur b{color:#0E1A2B}
 html.dark .pgb{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18);color:#fff}
 html.ivopen .pgn{opacity:0;pointer-events:none}
+html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -545,7 +546,7 @@ scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.crea
   b.addEventListener('click',function(e){e.stopPropagation();pgOpen(false);pgb.blur();var n=i+1;if(n===step)return;
     if(root.classList.contains('ivopen'))ivClose();sw(n,n>step||scenes[n-1].op?1:-1);});li.appendChild(b);pgl.appendChild(li);});
 function pgOpen(o){pgn.classList.toggle('open',o);pgb.setAttribute('aria-expanded',o?'true':'false');}
-function pgSync(){pgn.querySelector('.pgnum').textContent=pad(step);pgn.querySelector('.pgname').textContent=step?(PG[step-1]||('페이지 '+step)):'페이지 선택';
+function pgSync(){root.classList.toggle('onop',!!(step&&scenes[step-1].op));pgn.querySelector('.pgnum').textContent=pad(step);pgn.querySelector('.pgname').textContent=step?(PG[step-1]||('페이지 '+step)):'페이지 선택';
   [].forEach.call(pgl.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i+1===step);});}
 pgb.addEventListener('click',function(e){e.stopPropagation();pgOpen(!pgn.classList.contains('open'));});
 addEventListener('click',function(e){if(!pgn.contains(e.target))pgOpen(false);});

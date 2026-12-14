@@ -293,6 +293,20 @@ html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 #sps .cap h3 i{font-style:normal;color:#8C8C8C;margin-right:6px}
 #sps .cap ul{margin-top:8px;list-style:none;display:grid;gap:4px}
 #sps .cap li{font-size:16px;line-height:1.4;color:#3B4758}
+
+/* 반응형: 1920×1080 틀 안 배치는 그대로 두고, 창 비율이 달라 생기는 여백까지 장면 바탕 · 사진을 늘리고 영상 장면은 화면을 덮게(최대 1.15배) */
+.slide{overflow:visible}
+.scene{isolation:isolate}
+.scene::before{content:'';position:absolute;top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px));left:calc(-1*var(--ex,0px));right:calc(-1*var(--ex,0px));background:inherit;z-index:-1;pointer-events:none}
+.ivs{overflow:visible}
+.ivfade{top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px))}
+#sop,#s3{transform:scale(var(--cv,1))}
+.stage{transition:background-color .6s}
+html:has(#siv:not(.hide)) .stage,html:has(#siu:not(.hide)) .stage,html:has(#sq:not(.hide)) .stage{background:#fff}
+html:has(#sq.mg:not(.hide)) .stage{background:#000;transition:background-color 1.15s .5s cubic-bezier(.4,0,.2,1)}
+html:has(#sop:not(.hide)) .stage,html:has(#s3:not(.hide)) .stage{background:#000}
+html.tall .ivs{overflow:hidden}
+.ivpop{top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px));left:calc(-1*var(--ex,0px));right:calc(-1*var(--ex,0px))}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -516,7 +530,7 @@ var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var d
     if(instant){void sc.offsetWidth;sc.classList.remove('qnt');}}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH);addEventListener('resize',fitH);fitH();
   return {set:set,fit:fitH,get k(){return k;},last:bs.length,el:sc};})();
-function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),st=slide.style;st.setProperty('--s',k);st.setProperty('--ex',((innerWidth/k-1920)/2).toFixed(1)+'px');st.setProperty('--ey',((innerHeight/k-1080)/2).toFixed(1)+'px');root.classList.toggle('tall',innerWidth<innerHeight);st.setProperty('--cv',Math.min(1.15,Math.max(innerWidth/1920,innerHeight/1080)/k).toFixed(4));}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function eo(t){return 1-Math.pow(1-t,3);}
 function later(fn,ms){T.push(setTimeout(fn,ms));}

@@ -296,7 +296,10 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .uvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ivs:has(.upw.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
 #sdd .ivbs{flex-wrap:wrap;max-width:860px}
-.dtl{position:absolute;left:var(--x);top:var(--y);width:400px;aspect-ratio:16/9;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 22px 34px rgba(14,26,43,.14),0 0 0 1px #E1E4E8;transform:rotate(-6deg) translateY(120px);opacity:0;transition:opacity .9s var(--d),transform 1.5s var(--d) cubic-bezier(.16,1,.3,1)}
+.ivr3,.ivr3.up{left:1020px;top:-420px;width:800px;grid-template-columns:repeat(2,1fr);gap:24px;transform:rotate(-10deg)}
+#sdd .ivt img{background:#fff;border-radius:20px;box-shadow:0 0 0 1px #E1E4E8,0 18px 36px rgba(14,26,43,.09)}
+#sdd .ivfade{background:linear-gradient(90deg,#fff 0,#fff 45%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 56%)}
+.dtl_old{position:absolute;left:var(--x);top:var(--y);width:400px;aspect-ratio:16/9;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 22px 34px rgba(14,26,43,.14),0 0 0 1px #E1E4E8;transform:rotate(-6deg) translateY(120px);opacity:0;transition:opacity .9s var(--d),transform 1.5s var(--d) cubic-bezier(.16,1,.3,1)}
 .upw.up .dtl{opacity:1;transform:rotate(-6deg)}
 .dtl img{width:100%;height:100%;object-fit:cover;display:block}
 .upw.upw2 .uph{width:342px;height:700px;transform:translateY(120px)}
@@ -628,7 +631,7 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- ── 10 2차 프로토타입 전 정리(1차 개선안 설계 · 12-15): 사용성 테스트 장과 같은 양식, 문서 여섯 개를 버튼으로 열어 봄 ── -->
 <div class="scene hide ivs" id="sdd">
-<div class="card upw"><div class="dtl" style="--x:150px;--y:130px;--d:0.15s"><img src="dp/rq_thumb.png" alt="요구사항정의서"></div><div class="dtl" style="--x:560px;--y:190px;--d:0.27s"><img src="dp/vp_thumb.png" alt="밸류 프로포지션"></div><div class="dtl" style="--x:150px;--y:400px;--d:0.39s"><img src="dp/bm_thumb.png" alt="벤치마킹"></div><div class="dtl" style="--x:560px;--y:460px;--d:0.51s"><img src="dp/fd_thumb.png" alt="기능정의서"></div><div class="dtl" style="--x:150px;--y:670px;--d:0.63s"><img src="dp/ia_thumb.png" alt="정보구조도"></div><div class="dtl" style="--x:560px;--y:730px;--d:0.75s"><img src="dp/fc_thumb.png" alt="플로우차트"></div></div>
+<div class="card ivr ivr3"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--t:100s"><img src="dp/rq_big.jpg" alt=""><img src="dp/bm_big.jpg" alt=""><img src="dp/ia_big.jpg" alt=""><img src="dp/rq_big.jpg" alt=""><img src="dp/bm_big.jpg" alt=""><img src="dp/ia_big.jpg" alt=""></div></div><div class="ivc" style="--d:0.24s"><div class="ivt dn" style="--t:120s"><img src="dp/vp_big.jpg" alt=""><img src="dp/fd_big.jpg" alt=""><img src="dp/fc_big.jpg" alt=""><img src="dp/vp_big.jpg" alt=""><img src="dp/fd_big.jpg" alt=""><img src="dp/fc_big.jpg" alt=""></div></div></div><div class="ivfade"></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">개선안 설계</p>
 <h1 class="ttl">1차 결과에서 확인한 문제를 바탕으로<br>요구사항을 정의하고<br>개선안을 설계했습니다</h1>
@@ -648,7 +651,7 @@ var N=scenes.length,step=0,T=[];
 var SM=null;
 
 // 사용자 리서치 장 사진 벽: 사진마다 따로 움직이며 맨 끝에서 맨 앞으로 이어 붙음(긴 한 덩어리를 통째로 옮기면 그리기가 늦어 사진이 끊겨 보임)
-(function(){var sc=document.getElementById('siv');if(!sc)return;var G=18,cols=[].slice.call(sc.querySelectorAll('.ivt')).map(function(t){return {t:t,im:[].slice.call(t.querySelectorAll('img')),dir:t.classList.contains('dn')?-1:1,sec:parseFloat(t.style.getPropertyValue('--t'))||60,off:0};}),last=0;
+;['siv','sdd'].forEach(function(id){var sc=document.getElementById(id);if(!sc)return;var G=18,cols=[].slice.call(sc.querySelectorAll('.ivt')).map(function(t){return {t:t,im:[].slice.call(t.querySelectorAll('img')),dir:t.classList.contains('dn')?-1:1,sec:parseFloat(t.style.getPropertyValue('--t'))||60,off:0};}),last=0;
   function lay(c){var w=c.t.offsetWidth||300,y=0;c.b=[];c.h=[];c.im.forEach(function(i){var r=i.naturalWidth?i.naturalHeight/i.naturalWidth:1.333,h=w*r;c.b.push(y);c.h.push(h);y+=h+G;});c.L=y;c.v=(c.L/2)/c.sec;}
   function frame(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(!sc.classList.contains('hide')&&!document.documentElement.classList.contains('ivopen')){cols.forEach(function(c){if(!c.L)lay(c);c.off=((c.off+c.dir*c.v*dt)%c.L+c.L)%c.L;
@@ -656,7 +659,7 @@ var SM=null;
     requestAnimationFrame(frame);}
   cols.forEach(function(c){c.im.forEach(function(i){if(!i.complete)i.addEventListener('load',function(){c.L=0;});});});
   addEventListener('resize',function(){cols.forEach(function(c){c.L=0;});});
-  requestAnimationFrame(frame);})();
+  requestAnimationFrame(frame);});
 
 // 현장에서 들은 말(마지막 한 번 더 넘기면 쌓인 말풍선이 한 장으로 합쳐지며 결론 문장으로 바뀜): 휠 · Enter 한 번에 말풍선 한 장이 아래에서 올라와 앞 장 위에 쌓임(덮인 장은 글자만 흐려지고 위로 비침, 최대 3장)
 var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var dk=document.getElementById('qd'),bs=[].slice.call(dk.querySelectorAll('.qb')),k=-1,q=sc.querySelector('.qsc'),qt=[];

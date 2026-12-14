@@ -350,7 +350,8 @@ html.tall .ivs{overflow:hidden}
 #sdi .dsw{min-height:0}
 #sdi .go{animation:sdiup .6s cubic-bezier(.32,.72,0,1) both}
 @keyframes sdiup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#sdi .dpg{display:flex;gap:6px}
+#sdi .dpg{display:none}
+#sdi .dib h2 .tk{color:var(--ink3);font-weight:600;margin-right:14px}
 #sdi .dpg i{display:block;width:36px;height:3px;border-radius:2px;background:var(--line);transition:background .35s}
 #sdi .dpg i.on{background:var(--ink)}
 /* 오른쪽 폰 */
@@ -573,7 +574,7 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- ── 9 1차 결과 인사이트(PM3 12-15, PM4 시안 D안 1797262498판 그대로): 왼쪽 항목별 결과 표 + 표 아래 인사이트 상자 · 오른쪽 폰 화면. 들어오면 인사이트 1 → Enter마다 다음 인사이트(표 근거 칸 짚기 · 폰 화면 바뀜 → 어두워짐 → 문제 지점 상자와 설명 한 줄씩) ── -->
 <div class="scene hide" id="sdi">
-<div class="dlf"><p class="dkk">항목별 결과 · 인사이트</p><h1 class="dh">성공률보다 찾는 과정에서 드러난 불편</h1><div class="dtw" id="dtw"></div>
+<div class="dlf"><p class="dkk">항목별 결과 · 특이사항</p><h1 class="dh">성공률보다 찾는 과정에서 드러난 불편</h1><div class="dtw" id="dtw"></div>
 <div class="dib"><div class="dbh"><p class="lb" id="dlb"></p><div class="dpg" id="dpg"></div></div><div class="dsw" id="dib"></div></div></div>
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
@@ -644,11 +645,11 @@ const INS=[
   c:'막힌 미션은 모두 필요한 기능이 화면에 보이지 않았음',on:[[0,3],[1,3],[2,3]]}
 ];
 INS.forEach(x=>{x.k=x.s[0][0];x.kl=x.s[0][1];x.b=x.c;});
-const EX=['검색 아이콘이 없어 영화 목록을 넘기며 찾았기 때문에, 성공률은 <b>78%</b>로 높았지만 최단 4번이면 되는 미션을 평균 <b>28.5번</b> 눌렀고 체감 쉬움도 <b>2.4점</b>으로 가장 낮았음',
- '영화관 · 스페셜관을 나란히 놓고 볼 화면이 없기 때문에, 영화 · 시간 하나를 고르는 미션은 <b>78–84%</b> 성공했지만 비교 미션은 <b>11%</b>만 성공했음',
- '스페셜관 설명이 예매 화면이 아닌 홈 사이드 메뉴에만 있기 때문에, 헛누름 <b>24.9회</b> · 되돌림 <b>2.6회</b>로 화면을 오갔고 같은 경로로 끝낸 사람은 3명 중 <b>1명</b>뿐이었음',
- '원하는 자리가 없을 때 다른 회차 · 영화관으로 넘어가는 방법이 화면에 없기 때문에, 끝낸 사람은 <b>4.5점</b>으로 쉽다고 했지만 성공률은 <b>35%</b>에 그쳤음',
- '회차 칸이 화면 맨 위에 보이기 때문에, 평균 <b>6번 · 19초</b>로 가장 빨리 끝냈고 성공률도 <b>84%</b>로 가장 높았음. 막힌 미션은 모두 필요한 기능이 화면에 보이지 않았음'];
+const EX=['검색 아이콘이 없어 영화 목록을 넘기며 찾음',
+ '영화관 · 스페셜관을 나란히 놓고 볼 화면이 없음',
+ '스페셜관 설명이 홈 사이드 메뉴에만 있어 예매 중에 찾지 못함',
+ '자리가 없을 때 다른 회차 · 영화관으로 넘어갈 방법이 없음',
+ '회차 칸이 화면 맨 위에 있어 헤매지 않음'];
 INS.forEach((x,i)=>{x.e=EX[i];});
 // 폰 화면: 인사이트마다 문제 지점(390×845 기준 상자)과 그 설명
 const PH=[
@@ -711,8 +712,8 @@ function mark(tb,ins){
   function pin(j,on){var g=co.querySelectorAll('g')[j],t=co.querySelectorAll('.dcl')[j];if(g)g.classList.toggle('in',on);if(t)t.classList.toggle('in',on);}
   function set(n,instant){var dir=n>=k?1:-1;k=n;tms.forEach(clearTimeout);tms=[];var x=INS[n],P=x.ph;
     mark(tb,x);
-    lb.innerHTML='인사이트 '+(n+1)+'<span>'+x.m+'</span>';
-    ib.innerHTML='<h2 class="go">'+x.t+'</h2><p class="ex go" style="animation-delay:.12s">'+x.e+'</p>';
+    lb.innerHTML='특이사항 '+(n+1);
+    ib.innerHTML='<h2 class="go"><span class="tk">'+x.m.match(/\d\d/g).map(function(d){return 'T'+(+d);}).join(' · ')+'</span>'+x.t+'</h2><p class="ex go" style="animation-delay:.12s">'+x.e+'</p>';
     [].forEach.call(pg.children,function(d,j){d.classList.toggle('on',j<=n);});
     if(instant){sc.classList.add('pnt');screen(P,x,dir,true);marks(P);scr.classList.add('show');P.r.forEach(function(r,j){pin(j,true);});void sc.offsetWidth;sc.classList.remove('pnt');return;}
     scr.classList.remove('show');[].forEach.call(co.querySelectorAll('g,.dcl'),function(e){e.classList.remove('in');});
@@ -786,7 +787,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 인사이트'];
+var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));

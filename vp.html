@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>밸류 프로포지션</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#F1F3F6;overflow-x:hidden}
+body{font-family:Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:24px 0 24px 0;width:1920px}
+.slide{position:relative;width:1920px;height:1080px;background:#f9fafb;overflow:hidden;margin:0 0 24px 0}
+.slide:last-child{margin-bottom:0}
+.slide i,.slide b{position:absolute;display:block;font-style:normal}
+.slide b{white-space:nowrap;letter-spacing:-.05em;font-weight:400}
+</style></head><body>
+<section class="slide">
+<b style="left:40px;top:40px;font-size:18px;line-height:1.4;font-weight:400;color:#8c8c8c;letter-spacing:-0.01em;">03</b>
+<b style="left:71px;top:40px;font-size:18px;line-height:1.4;font-weight:400;color:#8c8c8c;letter-spacing:-0.01em;">1차 개선안 설계</b>
+<b style="left:267px;top:40px;font-size:18px;line-height:1.4;font-weight:400;color:#8c8c8c;letter-spacing:-0.01em;">개선 항목 선정</b>
+<b style="left:40px;top:141px;font-size:40px;line-height:1.4;font-weight:700;color:#000;letter-spacing:-0.01em;">요구사항을 바탕으로 정한</b>
+<b style="left:40px;top:201px;font-size:40px;line-height:1.4;font-weight:700;color:#000;letter-spacing:-0.01em;">세 가지 핵심 개선 방향</b>
+<b style="left:1100px;top:137px;font-size:20px;line-height:1.4;font-weight:400;color:#3b4758;letter-spacing:-0.01em;">사용자 조사와 평가를 요구사항으로 정리하고, 벤치마킹으로 기능을 도출했습니다.</b>
+<b style="left:1100px;top:169px;font-size:20px;line-height:1.4;font-weight:400;color:#3b4758;letter-spacing:-0.01em;">요구사항 중요도와 핵심 과업 영향을 기준으로 우선순위를 정했습니다.</b>
+<i style="left:40px;top:413px;width:597px;height:626.7px;background:#fff;border:1px solid #e1e4e8;border-radius:12px;box-sizing:border-box"></i>
+<b style="left:85px;top:451px;font-size:20px;line-height:1.4;font-weight:700;color:#8c8c8c;letter-spacing:-0.01em;">1순위</b>
+<b style="left:85px;top:535px;font-size:36px;line-height:1.4;font-weight:700;color:#000;letter-spacing:-0.01em;">특별관 탐색</b>
+<b style="left:85px;top:598.8px;font-size:22px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-0.01em;">특별관의 차이를 이해하고 선택하도록</b>
+<i style="left:85px;top:671.6px;width:507px;height:1px;background:#dce1e7"></i>
+<b style="left:85px;top:715.1px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">요구사항</b>
+<i style="left:155px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:164px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-01</b>
+<i style="left:208px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:217px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-02</b>
+<i style="left:261px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:270px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-08</b>
+<i style="left:85px;top:764.6px;width:507px;height:230.1px;background:#f2f3f5;border-radius:8px"></i>
+<b style="left:113px;top:794.6px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">적용 기능</b>
+<i style="left:113px;top:838.4px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:125px;top:841.8px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-01</b>
+<b style="left:179px;top:836.6px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">특별관 정보·비교</b>
+<i style="left:113px;top:888.1px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:125px;top:891.5px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-02</b>
+<b style="left:179px;top:886.3px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">특별관 탐색–예매 연결</b>
+<i style="left:113px;top:937.8px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:125px;top:941.1999999999999px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-07</b>
+<b style="left:179px;top:936px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">좌석 시야 확인·비교</b>
+<i style="left:661px;top:413px;width:597px;height:626.7px;background:#fff;border:1px solid #e1e4e8;border-radius:12px;box-sizing:border-box"></i>
+<b style="left:706px;top:451px;font-size:20px;line-height:1.4;font-weight:700;color:#8c8c8c;letter-spacing:-0.01em;">2순위</b>
+<b style="left:706px;top:535px;font-size:36px;line-height:1.4;font-weight:700;color:#000;letter-spacing:-0.01em;">영화 탐색</b>
+<b style="left:706px;top:598.8px;font-size:22px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-0.01em;">원하는 영화를 찾아 예매로 이어지도록</b>
+<i style="left:706px;top:671.6px;width:507px;height:1px;background:#dce1e7"></i>
+<b style="left:706px;top:715.1px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">요구사항</b>
+<i style="left:776px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:785px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-03</b>
+<i style="left:829px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:838px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-06</b>
+<i style="left:706px;top:764.6px;width:507px;height:230.1px;background:#f2f3f5;border-radius:8px"></i>
+<b style="left:734px;top:794.6px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">적용 기능</b>
+<i style="left:734px;top:838.4px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:746px;top:841.8px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-03</b>
+<b style="left:800px;top:836.6px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">홈 통합 검색</b>
+<i style="left:734px;top:888.1px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:746px;top:891.5px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-06</b>
+<b style="left:800px;top:886.3px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">관람 목적별 탐색 탭</b>
+<b style="left:745.9px;top:942.3px;font-size:13px;line-height:1.4;font-weight:700;color:#b8bec7;letter-spacing:-0.01em;">–</b>
+<b style="left:800px;top:936px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">검색 결과에서 상세·예매 바로 연결</b>
+<i style="left:1282px;top:413px;width:597px;height:626.7px;background:#fff;border:1px solid #e1e4e8;border-radius:12px;box-sizing:border-box"></i>
+<b style="left:1327px;top:451px;font-size:20px;line-height:1.4;font-weight:700;color:#8c8c8c;letter-spacing:-0.01em;">3순위</b>
+<b style="left:1327px;top:535px;font-size:36px;line-height:1.4;font-weight:700;color:#000;letter-spacing:-0.01em;">영화관 탐색</b>
+<b style="left:1327px;top:598.8px;font-size:22px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-0.01em;">같은 조건으로 영화관과 회차를 비교하도록</b>
+<i style="left:1327px;top:671.6px;width:507px;height:1px;background:#dce1e7"></i>
+<b style="left:1327px;top:715.1px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">요구사항</b>
+<i style="left:1397px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:1406px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-04</b>
+<i style="left:1450px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:1459px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-05</b>
+<i style="left:1503px;top:712.6px;width:47px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:1512px;top:716.0px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">R-07</b>
+<i style="left:1327px;top:764.6px;width:507px;height:230.1px;background:#f2f3f5;border-radius:8px"></i>
+<b style="left:1355px;top:794.6px;font-size:16px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">적용 기능</b>
+<i style="left:1355px;top:838.4px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:1367px;top:841.8px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-04</b>
+<b style="left:1421px;top:836.6px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">지역 기반 영화관 검색</b>
+<i style="left:1355px;top:888.1px;width:52px;height:24px;background:#fff;border:1px solid #dce1e7;border-radius:6px;box-sizing:border-box"></i><b style="left:1367px;top:891.5px;font-size:13px;line-height:1.4;font-weight:700;color:#3b4758;letter-spacing:-.01em">F-05</b>
+<b style="left:1421px;top:886.3px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">복수 영화관·회차 비교</b>
+<b style="left:1366.9px;top:942.3px;font-size:13px;line-height:1.4;font-weight:700;color:#b8bec7;letter-spacing:-0.01em;">–</b>
+<b style="left:1421px;top:936px;font-size:22px;line-height:1.4;font-weight:700;color:#0e1a2b;letter-spacing:-0.01em;">조건을 유지한 대안 탐색</b>
+</section>
+<section class="slide">
+<i style="left:40px;top:222px;width:1840px;height:760px;background:#fff;border:1px solid #e1e4e8;border-radius:12px;box-sizing:border-box;"></i>
+<i style="left:41px;top:223px;width:180px;height:56px;border-top-left-radius:11px;background:#f1f3f6;"></i>
+<i style="left:221px;top:223px;width:400px;height:56px;background:#f1f3f6;"></i>
+<i style="left:621px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:977px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:1333px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:1689px;top:223px;width:190px;height:56px;border-top-right-radius:11px;background:#f1f3f6;"></i>
+<i style="left:41px;top:279px;width:180px;height:702px;border-bottom-left-radius:11px;background:#fafbfc;"></i>
+<i style="left:1333px;top:279px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1360px;top:326.5px;width:64.3px;height:23.5px;border:1px solid #c3cbd6;border-radius:5px;box-sizing:border-box;"></i>
+<i style="left:1716px;top:354.8px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:454.5px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1360px;top:502px;width:75.3px;height:23.5px;border:1px solid #c3cbd6;border-radius:5px;box-sizing:border-box;"></i>
+<i style="left:1716px;top:513.8px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1716px;top:546.8px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:630px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1360px;top:665.5px;width:88.9px;height:23.5px;border:1px solid #c3cbd6;border-radius:5px;box-sizing:border-box;"></i>
+<i style="left:1716px;top:705.8px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:805.5px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1360px;top:841px;width:88.9px;height:23.5px;border:1px solid #c3cbd6;border-radius:5px;box-sizing:border-box;"></i>
+<i style="left:1716px;top:881.3px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:221px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:621px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:977px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:1333px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:1689px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:41px;top:279px;width:180px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:279px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:279px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:221px;top:454.5px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:454.5px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:221px;top:630px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:630px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:221px;top:805.5px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:805.5px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<b  style="letter-spacing:-0.0400em;left:40px;top:38px;font-size:18px;line-height:21px;font-weight:400;color:#000;">Value Proposition</b>
+<b  style="letter-spacing:-0.0132em;left:349px;top:38px;font-size:18px;line-height:21px;font-weight:500;color:#000;">특별관 비교</b>
+<b  style="letter-spacing:-0.0103em;left:40px;top:140px;font-size:34px;line-height:40px;font-weight:500;color:#000;">특별관 비교에 적용할 Value Proposition</b>
+<b  style="letter-spacing:0.0000em;left:67px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">구분</b>
+<b  style="letter-spacing:-0.0190em;left:248px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">기능 설명</b>
+<b  style="letter-spacing:-0.0190em;left:648px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">선택 이유</b>
+<b  style="letter-spacing:0.0000em;left:1004px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">보완할 점</b>
+<b  style="letter-spacing:-0.0190em;left:1360px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">적용 방향</b>
+<b  style="letter-spacing:0.0000em;left:1716px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">요구사항</b>
+<b  style="letter-spacing:-0.0104em;left:67px;top:616.7px;font-size:22px;line-height:26px;font-weight:700;color:#0e1a2b;">특별관 비교</b>
+<b  style="letter-spacing:-0.0900em;left:248px;top:327.3px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">CGV</b>
+<b  style="letter-spacing:-0.0151em;left:300.1px;top:331.3px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">특별관 유형 카테고리 · 상영 포맷 라벨</b>
+<b  style="letter-spacing:-0.0253em;left:248px;top:365.3px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">특별관을 유형별로 모아 보여주고, 상영시간 옆에 포맷</b>
+<b  style="letter-spacing:-0.0194em;left:248px;top:387.8px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">라벨을 붙입니다.</b>
+<b  style="letter-spacing:-0.0232em;left:648px;top:345.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">어떤 특별관이 있는지 먼저 알고, 시간표에서도</b>
+<b  style="letter-spacing:-0.0176em;left:648px;top:369.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">종류를 바로 구분합니다.</b>
+<b  style="letter-spacing:-0.0229em;left:1004px;top:345.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">관마다 소개 기준이 달라 무엇이 다른지</b>
+<b  style="letter-spacing:-0.0158em;left:1004px;top:369.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">비교하기 어렵습니다.</b>
+<b  style="letter-spacing:0.0000em;left:1368.2px;top:330.5px;font-size:13px;line-height:15px;font-weight:700;color:#3b4758;">예매 버튼</b>
+<b  style="letter-spacing:0.0000em;left:1360px;top:362px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">특별관을 같은 항목(화면 · 소리 · 움직임 · 좌석 ·</b>
+<b  style="letter-spacing:-0.0158em;left:1360px;top:386px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">추가 요금)으로 비교하도록 구성합니다.</b>
+<b  style="letter-spacing:-0.0227em;left:1724.1px;top:358.8px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-01</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:359.5px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:-0.0115em;left:248px;top:514px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">롯데시네마 현황</b>
+<b  style="letter-spacing:-0.0104em;left:381px;top:518px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">특별관 필터</b>
+<b  style="letter-spacing:-0.0238em;left:248px;top:552px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">예매 화면에서 특별관만 걸러 그 회차를 보여줍니다.</b>
+<b  style="letter-spacing:-0.0227em;left:648px;top:520.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">일반관 회차 사이에서 특별관을 하나씩 찾지</b>
+<b  style="letter-spacing:-0.0183em;left:648px;top:544.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">않아도 됩니다.</b>
+<b  style="letter-spacing:-0.0225em;left:1004px;top:520.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">거른 뒤에도 관 이름만 보여, 어떤 경험인지</b>
+<b  style="letter-spacing:-0.0216em;left:1004px;top:544.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">확실하게 알기 어렵고, 화면에서 다시 찾아야 합니다.</b>
+<b  style="letter-spacing:-0.0029em;left:1368.1px;top:506px;font-size:13px;line-height:15px;font-weight:700;color:#3b4758;">특별관 버튼</b>
+<b  style="letter-spacing:-0.0202em;left:1360px;top:537.5px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">특별관별 분류와 특징 설명, 상영 가능한</b>
+<b  style="letter-spacing:-0.0165em;left:1360px;top:561.5px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">지역을 함께 보여줍니다.</b>
+<b  style="letter-spacing:-0.0227em;left:1724.1px;top:517.8px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-01</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:518.5px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:-0.0696em;left:1724.1px;top:550.8px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-02</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:551.5px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:-0.0105em;left:248px;top:678.3px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">네이버 검색</b>
+<b  style="letter-spacing:-0.0170em;left:347.1px;top:682.3px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">특별관 정보 확인</b>
+<b  style="letter-spacing:-0.0317em;left:248px;top:716.3px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">네이버 블로그와 카페에서 특별관 설명, 관람 리뷰, 좌석</b>
+<b  style="letter-spacing:-0.0272em;left:248px;top:738.8px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">정보를 확인할 수 있습니다.</b>
+<b  style="letter-spacing:-0.0198em;left:648px;top:696.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">특별관별 관람 경험과 좌석별 시야를 확인할</b>
+<b  style="letter-spacing:-0.0231em;left:648px;top:720.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">수 있습니다.</b>
+<b  style="letter-spacing:-0.0225em;left:1004px;top:684.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">특별관 설명과 리뷰를 확인하려면 화면을 오가야</b>
+<b  style="letter-spacing:-0.0211em;left:1004px;top:708.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">하며, 실제 좌석에서 화면 시야가 어떻게 보이는지</b>
+<b  style="letter-spacing:-0.0158em;left:1004px;top:732.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">비교하기 어렵습니다.</b>
+<b  style="letter-spacing:-0.0155em;left:1368.4px;top:669.5px;font-size:13px;line-height:15px;font-weight:700;color:#3b4758;">좌석 선택 화면</b>
+<b  style="letter-spacing:-0.0217em;left:1360px;top:701px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">같은 앱에서 이용 가능한 다양한 특별관의 특징을</b>
+<b  style="letter-spacing:-0.0208em;left:1360px;top:725px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">확인하고, 좌석 선택 후 선택 좌석의 예상 시야를</b>
+<b  style="letter-spacing:-0.0172em;left:1360px;top:749px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">화면에서 확인할 수 있도록 구성합니다.</b>
+<b  style="letter-spacing:-0.0513em;left:1724.1px;top:709.8px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-07</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:710.5px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:-0.0115em;left:248px;top:842.5px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">롯데시네마 현행</b>
+<b  style="letter-spacing:-0.0219em;left:381px;top:846.5px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">좌석 선택 후 회차 변경</b>
+<b  style="letter-spacing:-0.0229em;left:248px;top:880.5px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">원하는 좌석이 없을 때 이전 화면으로 돌아가 다른 조건을</b>
+<b  style="letter-spacing:-0.0231em;left:248px;top:903px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">선택해야 하거나, 좌석 선택 화면에서 회차만 바꿔서 찾을</b>
+<b  style="letter-spacing:-0.0156em;left:248px;top:925.5px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">수 있습니다.</b>
+<b  style="letter-spacing:-0.0208em;left:648px;top:859.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">원하는 위치의 좌석이 없을 때 동일한 영화와 지점</b>
+<b  style="letter-spacing:-0.0216em;left:648px;top:883.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">안에서 다른 회차나 특별관의 잔여 좌석을 선택할</b>
+<b  style="letter-spacing:-0.0231em;left:648px;top:907.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">수 있습니다.</b>
+<b  style="letter-spacing:-0.0243em;left:1004px;top:847.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">좌석 선택 단계에서 원하는 좌석이 없으면</b>
+<b  style="letter-spacing:-0.0199em;left:1004px;top:871.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">시간표로 돌아가야 합니다. 특별관이나 다른</b>
+<b  style="letter-spacing:-0.0208em;left:1004px;top:895.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">선택 조건을 다시 확인하거나 선택하는</b>
+<b  style="letter-spacing:-0.0188em;left:1004px;top:919.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">과정이 반복됩니다.</b>
+<b  style="letter-spacing:-0.0155em;left:1368.4px;top:845px;font-size:13px;line-height:15px;font-weight:700;color:#3b4758;">좌석 선택 화면</b>
+<b  style="letter-spacing:0.0000em;left:1360px;top:876.5px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">영화·지점·날짜·인원 조건을 유지한 채 같은 지점의</b>
+<b  style="letter-spacing:-0.0206em;left:1360px;top:900.5px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">다른 회차와 특별관으로 전환하고, 변경된</b>
+<b  style="letter-spacing:-0.0204em;left:1360px;top:924.5px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">상영관의 잔여 좌석을 바로 확인합니다.</b>
+<b  style="letter-spacing:-0.0513em;left:1724.1px;top:885.3px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-07</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:886px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+</section>
+<section class="slide">
+<i style="left:40px;top:222px;width:1840px;height:760px;background:#fff;border:1px solid #e1e4e8;border-radius:12px;box-sizing:border-box;"></i>
+<i style="left:41px;top:223px;width:180px;height:56px;border-top-left-radius:11px;background:#f1f3f6;"></i>
+<i style="left:221px;top:223px;width:400px;height:56px;background:#f1f3f6;"></i>
+<i style="left:621px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:977px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:1333px;top:223px;width:356px;height:56px;background:#f1f3f6;"></i>
+<i style="left:1689px;top:223px;width:190px;height:56px;border-top-right-radius:11px;background:#f1f3f6;"></i>
+<i style="left:41px;top:279px;width:180px;height:351px;background:#fafbfc;"></i>
+<i style="left:1333px;top:279px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1360px;top:326.5px;width:53.4px;height:23.5px;border:1px solid #c3cbd6;border-radius:5px;box-sizing:border-box;"></i>
+<i style="left:1716px;top:354.8px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:454.5px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1716px;top:530.3px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:41px;top:630px;width:180px;height:351px;border-bottom-left-radius:11px;background:#fafbfc;"></i>
+<i style="left:1333px;top:630px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1716px;top:689.3px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1716px;top:722.3px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:805.5px;width:356px;height:175.5px;background:#fafbfc;"></i>
+<i style="left:1716px;top:881.3px;width:46.2px;height:25px;border-radius:5px;background:#eef0f3;"></i>
+<i style="left:221px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:621px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:977px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:1333px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:1689px;top:223px;width:1px;height:56px;background:#eef0f3;"></i>
+<i style="left:41px;top:279px;width:180px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:279px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:279px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:279px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:279px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:221px;top:454.5px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:454.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:454.5px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:454.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:41px;top:630px;width:180px;height:1px;background:#dce1e7;"></i>
+<i style="left:41px;top:630px;width:1px;height:351px;background:#eef0f3;"></i>
+<i style="left:221px;top:630px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:630px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:630px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:630px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:221px;top:805.5px;width:400px;height:1px;background:#dce1e7;"></i>
+<i style="left:221px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:621px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:621px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:977px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:977px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1333px;top:805.5px;width:356px;height:1px;background:#dce1e7;"></i>
+<i style="left:1333px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<i style="left:1689px;top:805.5px;width:190px;height:1px;background:#dce1e7;"></i>
+<i style="left:1689px;top:805.5px;width:1px;height:175.5px;background:#eef0f3;"></i>
+<b  style="letter-spacing:-0.0400em;left:40px;top:38px;font-size:18px;line-height:21px;font-weight:400;color:#000;">Value Proposition</b>
+<b  style="letter-spacing:-0.0100em;left:349px;top:38px;font-size:18px;line-height:21px;font-weight:500;color:#000;">영화 탐색 · 영화관 탐색</b>
+<b  style="letter-spacing:-0.0005em;left:40px;top:140px;font-size:34px;line-height:40px;font-weight:500;color:#000;">영화·영화관 탐색에 적용할 Value Proposition</b>
+<b  style="letter-spacing:0.0000em;left:67px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">구분</b>
+<b  style="letter-spacing:-0.0190em;left:248px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">기능 설명</b>
+<b  style="letter-spacing:-0.0190em;left:648px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">선택 이유</b>
+<b  style="letter-spacing:0.0000em;left:1004px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">보완할 점</b>
+<b  style="letter-spacing:-0.0190em;left:1360px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">적용 방향</b>
+<b  style="letter-spacing:0.0000em;left:1716px;top:241.5px;font-size:16px;line-height:19px;font-weight:500;color:#3b4758;">요구사항</b>
+<b  style="letter-spacing:-0.0128em;left:67px;top:441.2px;font-size:22px;line-height:26px;font-weight:700;color:#0e1a2b;">영화 탐색</b>
+<b  style="letter-spacing:-0.0900em;left:248px;top:327.3px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">CGV</b>
+<b  style="letter-spacing:0.0000em;left:300.1px;top:331.3px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">영화 검색</b>
+<b  style="letter-spacing:-0.0222em;left:248px;top:365.3px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">검색 창에서 영화와 이벤트, 특별관의 이름을 검색해 예매로</b>
+<b  style="letter-spacing:-0.0204em;left:248px;top:387.8px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">들어갈 수 있습니다.</b>
+<b  style="letter-spacing:-0.0214em;left:648px;top:345.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">메뉴 구조를 몰라도 아는 이름 하나로</b>
+<b  style="letter-spacing:-0.0188em;left:648px;top:369.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">예매를 시작합니다.</b>
+<b  style="letter-spacing:-0.0240em;left:1004px;top:333.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">영화 및 콘텐츠, 상영관의 이름에서만 출발해,</b>
+<b  style="letter-spacing:-0.0215em;left:1004px;top:357.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">지역 · 날짜 같은 조건은 다음 단계에서 다시</b>
+<b  style="letter-spacing:-0.0183em;left:1004px;top:381.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">골라야 합니다.</b>
+<b  style="letter-spacing:0.0000em;left:1368.2px;top:330.5px;font-size:13px;line-height:15px;font-weight:700;color:#3b4758;">검색 창</b>
+<b  style="letter-spacing:-0.0224em;left:1360px;top:362px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">영화를 검색하고 관람 조건에 맞는 회차를</b>
+<b  style="letter-spacing:-0.0141em;left:1360px;top:386px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">선택하도록 구성합니다.</b>
+<b  style="letter-spacing:-0.0792em;left:1724.1px;top:358.8px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-03</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:359.5px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:0.0000em;left:248px;top:514px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">씨네Q</b>
+<b  style="letter-spacing:-0.0211em;left:306.7px;top:518px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">특별전 · GV 콘텐츠 카테고리</b>
+<b  style="letter-spacing:-0.0233em;left:248px;top:552px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">특별전 · GV처럼 관람 목적에 따라 콘텐츠를 나눠 보여줍니다.</b>
+<b  style="letter-spacing:-0.0213em;left:648px;top:532.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">영화 제목을 몰라도 관람 목적에서 고를 수 있습니다.</b>
+<b  style="letter-spacing:-0.0215em;left:1004px;top:520.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">행사 위주 분류, 관람 목적 분류로 콘텐츠 유형에</b>
+<b  style="letter-spacing:-0.0210em;left:1004px;top:544.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">따른 영화 탐색이 어렵습니다.</b>
+<b  style="letter-spacing:-0.0160em;left:1360px;top:520.8px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">유형별 분류 탭으로 원하는 영화를</b>
+<b  style="letter-spacing:-0.0165em;left:1360px;top:544.8px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">쉽게 찾도록 구성합니다.</b>
+<b  style="letter-spacing:-0.0804em;left:1724.1px;top:534.3px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-06</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:535px;font-size:13px;line-height:15px;font-weight:700;color:#8c8c8c;">S</b>
+<b  style="letter-spacing:-0.0104em;left:68px;top:792.2px;font-size:22px;line-height:26px;font-weight:700;color:#0e1a2b;">영화관 탐색</b>
+<b  style="letter-spacing:0.0000em;left:248px;top:678.3px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">메가박스</b>
+<b  style="letter-spacing:-0.0135em;left:325.9px;top:682.3px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">선호 극장 · 복수 극장 선택</b>
+<b  style="letter-spacing:-0.0248em;left:248px;top:716.3px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">자주 가는 극장을 먼저 보여주고, 여러 극장을 함께 골라</b>
+<b  style="letter-spacing:-0.0223em;left:248px;top:738.8px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">선택된 극장들의 전체 회차를 확인할 수 있습니다.</b>
+<b  style="letter-spacing:-0.0229em;left:648px;top:696.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">같은 영화 · 날짜로 여러 극장의 회차를 한</b>
+<b  style="letter-spacing:-0.0231em;left:648px;top:720.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">번에 봅니다.</b>
+<b  style="letter-spacing:-0.0178em;left:1004px;top:696.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">여러 극장을 골라도 거리 · 특별관 · 잔여석을 같은</b>
+<b  style="letter-spacing:-0.0210em;left:1004px;top:720.3px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">기준으로 나란히 보기 어렵습니다.</b>
+<b  style="letter-spacing:-0.0166em;left:1360px;top:696.3px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">고른 극장 2–3곳의 회차 · 특별관 · 잔여석을 한</b>
+<b  style="letter-spacing:-0.0175em;left:1360px;top:720.3px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">화면에서 비교하도록 구성합니다.</b>
+<b  style="letter-spacing:-0.0852em;left:1724.1px;top:693.3px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-04</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:694px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+<b  style="letter-spacing:-0.0751em;left:1724.1px;top:726.3px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-05</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:727px;font-size:13px;line-height:15px;font-weight:700;color:#8c8c8c;">S</b>
+<b  style="letter-spacing:0.0000em;left:248px;top:853.8px;font-size:20px;line-height:24px;font-weight:700;color:#0e1a2b;">배달의민족</b>
+<b  style="letter-spacing:-0.0159em;left:342.8px;top:857.8px;font-size:16px;line-height:19px;font-weight:700;color:#3b4758;">현재 지역 기반 결과 · 지역 변경</b>
+<b  style="letter-spacing:-0.0235em;left:248px;top:891.8px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">현재 위치나 설정한 지역을 기준으로 결과를 보여주고, 지역을</b>
+<b  style="letter-spacing:-0.0155em;left:248px;top:914.3px;font-size:15px;line-height:18px;font-weight:400;color:#3b4758;">바꿀 수 있습니다.</b>
+<b  style="letter-spacing:-0.0230em;left:648px;top:883.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">내 생활권에서 가까운 후보부터 봅니다.</b>
+<b  style="letter-spacing:-0.0222em;left:1004px;top:871.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">현재 위치 기준이라 ‘잠실에서 만나기’처럼 약속</b>
+<b  style="letter-spacing:-0.0217em;left:1004px;top:895.8px;font-size:16px;line-height:19px;font-weight:400;color:#3b4758;">장소가 다를 때는 맞지 않습니다.</b>
+<b  style="letter-spacing:-0.0195em;left:1360px;top:871.8px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">내가 선택한 지역을 기준으로 영화관을 탐색할</b>
+<b  style="letter-spacing:-0.0140em;left:1360px;top:895.8px;font-size:16px;line-height:19px;font-weight:700;color:#0e1a2b;">수 있습니다.</b>
+<b  style="letter-spacing:-0.0852em;left:1724.1px;top:885.3px;font-size:14px;line-height:16px;font-weight:700;color:#0e1a2b;">R-04</b>
+<b  style="letter-spacing:0.0000em;left:1770.2px;top:886px;font-size:13px;line-height:15px;font-weight:700;color:#0e1a2b;">M</b>
+</section>
+<script>
+(function(){function fit(){var z=innerWidth/1920;document.documentElement.style.zoom=z;}
+fit();addEventListener('resize',fit);
+if(/embed/.test(location.search)){addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});}})();
+</script>
+</body></html>

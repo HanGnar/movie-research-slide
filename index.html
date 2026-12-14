@@ -297,7 +297,7 @@ html.dark,html.dark body,.dark .slide{background:#000}
 /* 다이내믹 아일랜드 통일: 상태 표시줄 없는 웹 테스트 화면은 아일랜드 아래로 내리고 다른 폰과 같은 상태 표시줄 */
 .uvs::before{content:'';position:absolute;left:0;top:0;right:0;height:5.8%;background:var(--sb,#fff) url(di/sbar_k.png) 0 0/100% 100% no-repeat}
 .uvs video,.uvs img{top:5.8%;height:94.2%;object-position:50% 0}
-.uvs:has(video[data-lz*="app_rec"]),.uvs:has(video[src*="app_rec"]),.uvs:has(img[src="ut2/app.jpg"]){--sb:#E9E9ED}
+.uvs:has(video[data-lz*="app_rec"]),.uvs:has(video[src*="app_rec"]){--sb:#E9E9ED}
 .ivs:has(.upw.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
 #sdd .ivbs{flex-wrap:wrap;max-width:860px}
 .ivr3,.ivr3.up{left:850px;top:-420px;width:1244px;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -760,13 +760,13 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- ── 12 2차 사용성 테스트(구분 장, 1차 장 #siu와 같은 틀): 왼쪽 글 · 버튼 2개, 오른쪽 폰 두 대(2차 테스트 미션 화면 · 사전 질문, 사이트에서 결과 전송 막고 찍음) ── -->
 <div class="scene hide ivs" id="siu2">
-<div class="card upw upw2"><div class="uph" style="--x:125px;--y:65px;--d:0.15s"><div class="uvs"><img src="ut2/app.jpg" alt="2차 사용성 테스트 미션 화면"></div><img class="uvf" src="ut1/frame.webp" alt=""></div><div class="uph" style="--x:545px;--y:185px;--d:0.3s"><div class="uvs"><img src="ut2/pre.jpg" alt="2차 사용성 테스트 사전 질문 화면"></div><img class="uvf" src="ut1/frame.webp" alt=""></div></div>
+<div class="card upw upw2"><div class="uph" style="--x:125px;--y:65px;--d:0.15s"><div class="uvs"><video data-lz="ut2/app_rec.mp4" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div><div class="uph" style="--x:545px;--y:185px;--d:0.3s"><div class="uvs"><video data-lz="ut2/survey_rec.mp4" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">2차 사용성 테스트</p>
 <h1 class="ttl">개선한 화면으로<br>같은 상황의 미션을<br>2차 사용성 테스트로 검증했습니다</h1>
 <div class="ivbs fx" style="--d:.7s"><a class="ivbtn" href="https://lotte-usability-test-final.vercel.app/" target="_blank" rel="noopener">사용성 평가 참가자 링크<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a><a class="ivbtn" href="https://hangnar.github.io/lotte-usability-test/results.html" target="_blank" rel="noopener">사용성 평가 결과 링크<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a><button class="ivbtn" type="button" data-src="r2.html?embed" data-dl="r2.html" data-fn="2차_사용성_평가_결과.html" data-t="2차 사용성 평가 결과" data-m="평가 계획 · 기준 · 결과">2차 사용성 평가 결과 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 </div>
-<p class="ivm fx" style="--d:.5s"><b>참가자 18명</b>미션 8개 · 사용성 테스트 링크</p>
+<p class="ivm fx" style="--d:.5s"><b>참가자 20명</b>미션 8개 · 사용성 테스트 링크</p>
 </div>
 
 <div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
@@ -1116,10 +1116,10 @@ pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
 (function(){var sc=document.getElementById('sps');if(!sc)return;new MutationObserver(function(){if(!sc.classList.contains('hide'))pvLoad();}).observe(sc,{attributes:true,attributeFilter:['class']});})();
 ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
 // 1차 사용성 테스트 장: 테스트 링크 화면 영상 15초 반복(세 폰이 서로 다른 구간) · 장이 보일 때만 재생
-(function(){var sc=document.getElementById('siu');if(!sc)return;var vs=[].slice.call(sc.querySelectorAll('video'));
+['siu','siu2'].forEach(function(id){(function(){var sc=document.getElementById(id);if(!sc)return;var vs=[].slice.call(sc.querySelectorAll('video'));
   vs.forEach(function(v){v.addEventListener('loadedmetadata',sync);});
   function sync(){var on=!sc.classList.contains('hide');vs.forEach(function(v){if(on){if(!v.dataset.s&&v.readyState>=1){try{v.currentTime=+v.dataset.o;v.dataset.s=1;}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}
-  new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();})();
+  new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();})();});
 fit();addEventListener('resize',fit);
 })();
 </script>

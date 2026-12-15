@@ -1629,7 +1629,7 @@ function play(s,wait){
   if(DI&&s.el===DI.el){DI.reset();later(function(){if(DI.k<0)DI.set(0);},wait+250);var de=s.el;de.classList.add('pnt','pre');void de.offsetWidth;de.classList.remove('pnt');later(function(){de.classList.remove('pre');},wait+80);}
   if(s.el.id==='s3'&&HA)HA.start((wait+60)/1000);
   if(s.el.id==='sps'){var pe=s.el;pe.classList.add('pnt','pre');void pe.offsetWidth;pe.classList.remove('pnt');later(function(){pe.classList.remove('pre');},wait+80);}
-  if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
+  if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;OPG.arm(ov);later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
   clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);/* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   if(GL&&s.el===GL.el){if(GL.r){var gr=GL.r;GL.r=null;GL.from(gr);}else later(function(){GL.on();},wait);}
   if(SG&&s.el===SG.el&&SG.r){var sgr=SG.r;SG.r=null;SG.from(sgr);}
@@ -1648,15 +1648,24 @@ function restore(s,wait){
   if(GL&&s.el===GL.el)GL.fin();
   if(s.el.id==='sps')s.el.classList.remove('pre');
   if(s.el.id==='s3'&&HA)HA.steady(wait/1000);
-  if(s.op){s.op.pause();try{if(s.op.duration)s.op.currentTime=s.op.duration-.05;}catch(e){}}
+  if(s.op){OPG.done(s.op);s.op.pause();try{if(s.op.duration)s.op.currentTime=s.op.duration-.05;}catch(e){}}
   s.el.classList.add('reset');s.el.classList.add('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   s.el.classList.add('done');setAll(s,['up','on'],true);finish(s);if(QS&&s.el===QS.el){QS.fit();QS.set(QS.last,true);}
   if(s.sm&&SM)SM.jump(4);
   later(function(){s.el.classList.remove('hide');},wait);
 }
+/* 01 오프닝(PM4 12-15, 사용자 '마블 나오고 Enter 눌러야 뉴스'): 인트로 끝 검은 화면(37.6초)에서 소리를 줄이며 멈춤 → Enter로 뉴스(37.87초~) 재생. 인트로 중 Enter는 뉴스로 건너뜀, 뉴스 중 Enter는 다음 장 */
+var OPG=(function(){var J=37.6,F=37.1,st=2,raf=0,v0=null;
+  function loop(){if(!v0)return;if(st===0&&!v0.paused){var t=v0.currentTime;if(t>=F)v0.volume=Math.max(0,Math.min(1,1-(t-F)/(J-F)));if(t>=J){v0.pause();st=1;v0.volume=1;}}raf=requestAnimationFrame(loop);}
+  function arm(v){v0=v;st=0;v.volume=1;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+  function done(v){v0=v;st=2;v.volume=1;cancelAnimationFrame(raf);}
+  function on(v,d){if(d<=0||v!==v0||st===2)return false;st=2;v.volume=1;try{if(v.currentTime<J)v.currentTime=J;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});return true;}
+  function off(){cancelAnimationFrame(raf);}
+  return {arm:arm,done:done,on:on,off:off};})();
 function go(d){
   if(root.classList.contains('ivopen'))return;
   var cs=step?scenes[step-1]:null;
+  if(cs&&cs.op&&OPG.on(cs.op,d))return;
   if(cs&&cs.sm&&SM){if(d>0&&SM.sub>=0&&SM.sub<4){SM.next();return;}if(d<0&&SM.sub>0){SM.prev();return;}}
   if(cs&&BM&&cs.el===BM.el){if(d>0&&BM.k<BM.last){BM.set(BM.k+1);return;}if(d<0&&BM.k>0){BM.set(BM.k-1);return;}}
   if(cs&&R3&&cs.el===R3.el){if(d>0&&R3.k<R3.last){R3.set(R3.k+1);return;}if(d<0&&R3.k>0){R3.set(R3.k-1);return;}}

@@ -13,7 +13,7 @@
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));R.classList.toggle('mdark',!!(M.on&&c&&DARK.indexOf(c.id)>-1));}
   var DARK=['sgl','send'];   /* 어두운 사진 바탕인데 html.dark가 안 켜지는 장: 폰에서 늘 펼친 메뉴를 어두운 색으로(12-16 HPP3 QA 11장) */
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||14);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||15);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}

@@ -2,7 +2,9 @@
 var P=['rq','vp','bm','ft1','ft2','ft3','fd','ia','fc'],w=document.getElementById('w'),fr=[];
 P.forEach(function(n){var f=document.createElement('iframe');f.src=n+'.html?embed&v=4';f.title=n;f.setAttribute('scrolling','no');f.addEventListener('load',function(){fit(f);try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});}catch(e){}});w.appendChild(f);fr.push(f);});
 function fit(f){try{var d=f.contentDocument;f.style.height=Math.ceil(d.documentElement.scrollHeight)+'px';}catch(e){}}
-function zoom(){/* 폰 · 좁은 창(900 미만, PM3 12-16 모바일): 1920 장표를 화면 폭에 맞추면 글이 4px가 돼 못 읽음 → 75%로 보여 주고 좌우로 밀어 봄 */document.documentElement.style.zoom=innerWidth<900?.75:innerWidth/1920;fr.forEach(fit);}
+/* 폰(PM3 12-16 모바일): 1920 장표를 폰 폭에 맞추면 글이 4px가 돼 못 읽음 → 75%로 보여 주고 좌우로 밀어 봄. 덱 안이면 덱의 모바일 판(parent.MOB.on)을 따르고, 따로 열면 손가락 기기(마우스 없음) + 폭 900 미만 또는 높이 500 미만일 때만. PC는 창이 좁아도 그대로 */
+function m75(){try{if(parent!==window&&parent.MOB)return !!parent.MOB.on;}catch(e){}return matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches&&(Math.min(innerWidth,screen.width)<900||Math.min(innerHeight,screen.height)<500);}/* 화면(screen) 크기도 봄: 폰은 내용이 넓어지면 창 폭이 커지게 보고해서 켜졌다 꺼졌다 할 수 있음 */
+function zoom(){document.documentElement.style.zoom=m75()?.75:innerWidth/1920;fr.forEach(fit);}
 addEventListener('resize',zoom);zoom();
 addEventListener('message',function(e){if(e.data==='ivclose')parent.postMessage('ivclose','*');});
 if(/embed/.test(location.search))addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});

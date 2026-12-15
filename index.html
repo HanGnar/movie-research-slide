@@ -655,44 +655,34 @@ html.tall .ivs{overflow:hidden}
 /* siu3 */.uvs.u3e{background:#F1F3F6}
 /* siu3 버튼 4개(12-15): 글자 꺾임 없이, 넘치면 다음 줄 */#siu3 .ivbs{flex-wrap:wrap}#siu3 .ivbtn{white-space:nowrap;flex:none}
 
-/* 15 최종 개선안 화면 변화(#sfn, PM4 12-15 2판): 카드 없앰. 폰이 1차 → 2차 → 3차로 커지며 한 바닥선에 섬, 1 · 2차는 어둡게 + 바뀐 곳 상자, 3차는 밝은 화면 그대로 + 굵은 상자 */
-#sfn .fnt{position:absolute;left:60px;right:60px;top:66px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em}
-#sfn .fntb{position:absolute;left:0;right:0;top:142px;display:flex;justify-content:center;gap:30px}
+/* 14 최종 개선안 화면 변화(#sfn, PM4 12-15 3판): 폰 전체 키움, 1 · 2차는 어둡게 + 바뀐 곳 상자(내용에 맞춤), 3차는 실제 최종 개선안 화면 영상(AI가 누를 곳을 먼저 짚음) · 그라데이션 없음 */
+#sfn .fnt{position:absolute;left:60px;right:60px;top:62px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em}
+#sfn .fntb{position:absolute;left:0;right:0;top:136px;display:flex;justify-content:center;gap:30px}
 #sfn .fntb button{border:0;background:none;font:inherit;font-size:21px;font-weight:600;color:#B4BBC6;cursor:pointer;letter-spacing:-0.02em;transition:color .35s ease}
 #sfn .fntb button i{font-style:normal;font-size:15px;font-weight:500;margin-right:7px}
 #sfn .fntb button.cur{color:#0E1A2B}
 #sfn .fntb button.cur i{color:#2F6BFF}
-#sfn .fnr{position:absolute;left:0;right:0;top:196px;height:846px;display:flex;justify-content:center;align-items:flex-end}
-#sfn .fnc{width:248px;margin-right:56px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1)}
-#sfn .fnc+.fnc{margin-right:120px;transition-delay:.08s}
-#sfn .fnf{position:relative;display:flex;gap:40px}
-#sfn .fnf::before{content:'';position:absolute;left:-90px;right:-90px;top:60px;bottom:40px;background:radial-gradient(closest-side,rgba(47,107,255,.10),rgba(47,107,255,0));opacity:0;transition:opacity 1.2s ease .5s;pointer-events:none}
-#sfn .fnr.up .fnf::before{opacity:1}
-#sfn .fnp{width:300px;opacity:0;transform:translateY(32px);transition:opacity .6s ease .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s}
-#sfn .fnf.two .fnp{width:280px}
-#sfn .fnp+.fnp{transition-delay:.42s}
+#sfn .fnr{position:absolute;left:0;right:0;top:186px;height:868px;display:flex;justify-content:center;align-items:flex-end}
+#sfn .fnc{width:282px;margin-right:60px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+#sfn .fnc+.fnc{margin-right:128px;transition-delay:.08s}
+#sfn .fnp{width:350px;opacity:0;transform:translateY(32px);transition:opacity .6s ease .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s}
 #sfn .fnr.up .fnc,#sfn .fnr.up .fnp{opacity:1;transform:none}
 #sfn .fnr.gone .fnc,#sfn .fnr.gone .fnp{opacity:0!important;transform:none!important;transition:opacity .28s ease!important}
-#sfn .fnl{height:28px;font-size:16px;font-weight:600;color:#8C95A3;margin-bottom:12px;letter-spacing:-0.01em;white-space:nowrap}
-#sfn .fnp .fnl{font-size:19px;font-weight:700;color:#2F6BFF}
-#sfn .fnp+.fnp .fnl{visibility:hidden}
+#sfn .fnl{height:28px;font-size:17px;font-weight:600;color:#8C95A3;margin-bottom:12px;letter-spacing:-0.01em;white-space:nowrap}
+#sfn .fnp .fnl{font-size:20px;font-weight:700;color:#2F6BFF}
 #sfn .fph{position:relative;width:100%;aspect-ratio:1350/2760;filter:drop-shadow(0 12px 22px rgba(14,26,43,.12))}
-#sfn .fnp .fph{filter:drop-shadow(0 26px 44px rgba(14,26,43,.22))}
+#sfn .fnp .fph{filter:drop-shadow(0 26px 44px rgba(14,26,43,.22));cursor:pointer}
 #sfn .fsc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%;isolation:isolate}
-#sfn .fsc img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sfn .fsc img,#sfn .fsc video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 #sfn .fsc svg{position:absolute;inset:0;width:100%;height:100%}
 #sfn .ffr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #sfn .fdm{fill:rgba(10,16,26,.36);opacity:0;transition:opacity .6s ease}
 #sfn .fbx{fill:none;stroke:#2F6BFF;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s ease}
-#sfn .fhl{fill:none;stroke:rgba(47,107,255,.22);stroke-width:9;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s ease}
-#sfn .fnp .fbx{stroke-width:3}
 #sfn .fnr.up .fdm{opacity:1;transition-delay:.55s}
-#sfn .fnr.up .fbx,#sfn .fnr.up .fhl{opacity:1;transition-delay:calc(.75s + var(--i)*.1s)}
-#sfn .fnr.up .fnp .fbx,#sfn .fnr.up .fnp .fhl{transition-delay:calc(1.05s + var(--i)*.12s)}
-#sfn .fnr.up .fnp+.fnp .fbx,#sfn .fnr.up .fnp+.fnp .fhl{transition-delay:calc(1.3s + var(--i)*.12s)}
+#sfn .fnr.up .fbx{opacity:1;transition-delay:calc(.75s + var(--i)*.1s)}
 #sfn .fcp{margin-top:20px;height:92px}
-#sfn .fcp h3{font-size:20px;font-weight:600;line-height:1.3;color:#3B4758;letter-spacing:-0.02em;word-break:keep-all}
-#sfn .fcp li{list-style:none;margin-top:5px;font-size:16px;line-height:1.45;color:#8C95A3;word-break:keep-all}
+#sfn .fcp h3{font-size:21px;font-weight:600;line-height:1.3;color:#3B4758;letter-spacing:-0.02em;word-break:keep-all}
+#sfn .fcp li{list-style:none;margin-top:5px;font-size:17px;line-height:1.45;color:#8C95A3;word-break:keep-all}
 #sfn .fnp .fcp h3{font-size:24px;font-weight:700;color:#0E1A2B}
 #sfn .fnp .fcp li{font-size:18px;color:#3B4758}
 /* ── 14-2 3차 사용성 테스트 결과(#sr3, PM2 12-15, r3w_gen.py): #sdi 규칙 복사 ── */
@@ -1029,7 +1019,7 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- /sr2 -->
 
-<!-- ── 14 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 A안 2판. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴), 3차는 크고 밝게 ── -->
+<!-- ── 14 최종 개선안 화면 변화(#sfn, PM4 12-15): 3판. 항목 6개, Enter 한 번에 한 항목, 3차는 최종 개선안 화면 영상(fn/v1–v6.mp4, 녹화 scratchpad fnv/rec.py) ── -->
 <div class="scene hide" id="sfn">
 <h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
 <nav class="fntb" aria-label="항목"></nav>
@@ -1181,52 +1171,56 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   function src(n){return SRC[n]||('fn/'+n+'.webp');}
   var A=[
    {t:'영화 찾기',h:'검색이 홈 맨 위로 올라옴',r:[
-    {img:'s1',b:[[276,58,100,36]],h:'검색 아이콘 없음',l:['영화 목록을 넘기며 찾음']},
-    {img:'d4_content',b:[[18,232,826,100]],h:'검색 화면 추가',l:['영화 · 콘텐츠 · 이벤트를 한 번에 찾음']},
-    [{img:'home',b:[[18,232,826,100],[14,446,846,64]],h:'홈 맨 위 검색창',l:['들어오자마자 바로 검색','관람 목적별로 영화 거르기']}]]},
+    {img:'s1',b:[[279,60,92,30]],h:'검색 아이콘 없음',l:['영화 목록을 넘기며 찾음']},
+    {img:'d4_content',b:[[32,236,796,104]],h:'검색 화면 추가',l:['영화 · 콘텐츠 · 이벤트를 한 번에 찾음']},
+    {v:1,h:'홈 맨 위 검색창',l:['들어오자마자 영화 이름으로 바로 검색']}]},
    {t:'영화관 비교',h:'비교 기능 이름을 ‘영화관 비교하기’로',r:[
-    {img:'s2',b:[[14,160,110,46],[12,450,180,36]],h:'영화관 칸을 열어야 바뀜',l:['‘잠실’ 없이 ‘월드타워’로만 표시']},
-    {img:'h3_cmp',b:[[650,458,172,46],[16,890,828,820]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
-    [{img:'f1k',b:[[606,466,236,58]],h:'‘영화관 비교하기’ 버튼',l:['날짜 바로 위, 이름으로 기능을 알 수 있음']},
-     {img:'f41',b:[[650,466,190,58],[16,896,828,820]],h:'비교 중엔 ‘비교 끝내기’',l:['날짜 · 영화는 그대로 두고 두 열 비교']}]]},
+    {img:'s2',b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',l:['‘잠실’ 없이 ‘월드타워’로만 표시']},
+    {img:'h3_cmp',b:[[646,456,180,50],[32,901,532,834]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
+    {v:2,h:'‘영화관 비교하기’ 버튼',l:['두 영화관 회차를 날짜 그대로 나란히 비교']}]},
    {t:'스페셜관 비교',h:'관 설명을 회차 고르는 자리로',r:[
-    {img:'s3m',b:[[278,218,104,72]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
-    {img:'a3_cmp',b:[[14,784,770,62],[14,890,830,700]],h:'예매 화면 안 비교표',l:['화면 · 사운드 · 좌석 · 요금을 표로']},
-    [{img:'f1k',b:[[18,744,826,64],[18,846,826,132]],h:'관을 고르면 관 카드',l:['사진과 한 줄 설명을 회차 위에 표시']},
-     {img:'f9',b:[[0,268,860,540],[20,1318,820,180],[20,1700,820,98]],h:'관 설명 화면',l:['화면 · 소리 · 좌석 차이를 영상으로','‘이 관 회차 보기’로 예매로 돌아감']}]]},
+    {img:'s3m',b:[[306,224,54,62]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
+    {img:'a3_cmp',b:[[35,785,664,70],[32,866,796,736]],h:'예매 화면 안 비교표',l:['화면 · 사운드 · 좌석 · 요금을 표로']},
+    {v:3,h:'관을 고르면 관 카드 · 관 설명',l:['화면 · 소리 · 좌석 차이를 예매 중에 바로 확인']}]},
    {t:'대안 찾기',h:'고른 회차를 고정하고 조건으로 거름',r:[
-    {img:'s5',b:[[10,552,372,244]],h:'다른 회차로 넘어갈 방법 없음',l:['자리가 없으면 처음부터 다시 고름']},
-    {img:'i2_pop',b:[[14,280,830,94],[14,640,580,292]],h:'같은 조건으로 다른 영화관',l:['가까운 영화관 순으로 회차 표시']},
-    [{img:'f5o',b:[[34,358,796,170],[34,650,524,82]],h:'지금 고른 회차를 위에 고정',l:['관 종류 · 앞뒤 1시간으로 거르기','회차마다 시간 차이 표시']}]]},
+    {img:'s5',b:[[12,546,366,251]],h:'다른 회차로 넘어갈 방법 없음',l:['자리가 없으면 처음부터 다시 고름']},
+    {img:'i2_pop',b:[[28,282,804,90],[32,631,267,293]],h:'같은 조건으로 다른 영화관',l:['가까운 영화관 순으로 회차 표시']},
+    {v:4,h:'지금 고른 회차를 위에 고정',l:['같은 조건으로 다른 영화관 회차를 바로 비교']}]},
    {t:'좌석 시야',h:'관 모델로 360° 둘러보기',r:[
-    {img:'s5',b:[[36,304,322,96]],h:'좌석 위치만 보임',l:['앉았을 때의 시야는 알 수 없음']},
-    {img:'b2_view',b:[[0,222,860,598],[16,876,828,214]],h:'좌석 시야 화면 추가',l:['좌석끼리 시야 비교']},
-    [{img:'f7b',b:[[0,222,860,598],[714,666,112,128]],h:'끌어서 360° 둘러보기',l:['앞 열 · 뒤 열로 한 줄씩 옮기며 비교']}]]},
+    {img:'s5',b:[[37,307,316,90]],h:'좌석 위치만 보임',l:['앉았을 때의 시야는 알 수 없음']},
+    {img:'b2_view',b:[[4,222,852,602],[30,872,800,220]],h:'좌석 시야 화면 추가',l:['좌석끼리 시야 비교']},
+    {v:5,h:'끌어서 360° 둘러보기',l:['고른 좌석에서 보이는 화면을 직접 확인']}]},
    {t:'스페셜관 추천',h:'홈에서 영화에 맞는 관을 먼저 제안',r:[
-    {img:'s1',b:[[8,498,378,190]],h:'인기 순위만 보임',l:['스페셜관 제안 없음']},
-    {img:'f1_pt_sp',b:[[0,246,860,66],[16,344,832,58]],h:'스페셜관 상영 영화 모아 보기',l:['영화 찾기의 스페셜관 탭']},
-    [{img:'f8',b:[[18,360,626,694]],h:'‘스페셜관에서 보면 더 좋은 영화’',l:['관람평 · 영화 정보로 고른 이유 한 줄']},
-     {img:'f8r',b:[[20,658,820,244],[20,974,840,672],[40,1700,780,98]],h:'추천 이유 화면',l:['어느 관이 좋은지 먼저 · 달라지는 장면','추천한 관으로 바로 예매']}]]}
+    {img:'s1',b:[[14,497,372,191]],h:'인기 순위만 보임',l:['스페셜관 제안 없음']},
+    {img:'f1_pt_sp',b:[[258,250,134,72],[35,343,805,55]],h:'스페셜관 상영 영화 모아 보기',l:['영화 찾기의 스페셜관 탭']},
+    {v:6,h:'‘스페셜관에서 보면 더 좋은 영화’',l:['추천 이유를 보고 추천한 관으로 바로 예매']}]}
   ];
-  var row=sc.querySelector('.fnr'),tb=sc.querySelector('.fntb'),k=-1,tm=0,pre=false,uid=0;
+  var row=sc.querySelector('.fnr'),tb=sc.querySelector('.fntb'),k=-1,tm=0,tv=0,pre=false,uid=0,V={};
   tb.innerHTML=A.map(function(a,i){return '<button type="button"><i>0'+(i+1)+'</i>'+a.t+'</button>';}).join('');
-  function ph(s,fin){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
+  function ph(s){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
     function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="'+rx+'"'+x+'/>';}
-    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs>'+(fin?'':'<rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>')+s.b.map(function(r,i){return (fin?rc(r,' class="fhl" style="--i:'+i+'"'):'')+rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
+    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs><rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>'+s.b.map(function(r,i){return rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
+  function vid(n){if(!V[n]){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='fn/v'+n+'p.webp';v.src='fn/v'+n+'.mp4';v.setAttribute('aria-label','최종 개선안 화면 영상');V[n]=v;}return V[n];}
+  function pv(){return '<div class="fph"><div class="fsc" data-v="1"></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
   function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
   function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
     '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
-    '<div class="fnf'+(a.r[2].length>1?' two':'')+'">'+a.r[2].map(function(x){return '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn"><i>0'+(A.indexOf(a)+1)+'</i>'+a.t+'</span></p>'+ph(x,1)+cp(x)+'</div>';}).join('')+'</div>';}
-  function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].concat(a.r[2]).forEach(function(s){var im=new Image();im.src=src(s.img);});});}
+    '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn"><i>0'+(A.indexOf(a)+1)+'</i>'+a.t+'</span></p>'+pv()+cp(a.r[2])+'</div>';}
+  function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].forEach(function(s){var im=new Image();im.src=src(s.img);});vid(a.r[2].v);});}
+  function mount(n,end){var a=A[n],v=vid(a.r[2].v),box=row.querySelector('.fsc[data-v]');clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});box.appendChild(v);
+    if(end){var go=function(){try{v.currentTime=Math.max(0,v.duration-.05);}catch(e){}};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});return;}
+    try{v.currentTime=0;}catch(e){}tv=setTimeout(function(){var p=v.play();if(p&&p.catch)p.catch(function(){});},950);
+    box.parentNode.onclick=function(e){e.stopPropagation();try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});};}
   function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
   function set(n,instant){preload();clearTimeout(tm);k=n;tabs();
     if(instant||!row.innerHTML){row.classList.remove('gone','up');row.innerHTML=html(A[n]);
+      mount(n,instant);
       if(instant){row.classList.add('reset');row.classList.add('up');void row.offsetWidth;row.classList.remove('reset');}
       else{void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});}
       return;}
-    row.classList.add('gone');
-    tm=setTimeout(function(){row.classList.remove('up','gone');row.innerHTML=html(A[n]);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
-  function reset(){clearTimeout(tm);k=-1;row.innerHTML='';row.classList.remove('up','gone');tabs();preload();}
+    row.classList.add('gone');clearTimeout(tv);
+    tm=setTimeout(function(){row.classList.remove('up','gone');row.innerHTML=html(A[n]);mount(n);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
+  function reset(){clearTimeout(tm);clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});k=-1;row.innerHTML='';row.classList.remove('up','gone');tabs();preload();}
   [].forEach.call(tb.children,function(b,i){b.addEventListener('click',function(e){e.stopPropagation();if(i!==k)set(i);});});
   return {set:set,reset:reset,get k(){return k;},last:A.length-1,el:sc};})();
 var R3=(function(){var sc=document.getElementById('sr3');if(!sc)return null; /* 13 3차 결과(r3w_gen.py): #sdi 컨트롤러와 같은 동작 */

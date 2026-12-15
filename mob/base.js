@@ -12,7 +12,7 @@
   function mark(){SC.forEach(function(s){s.classList.toggle('mr',getComputedStyle(s).getPropertyValue('--mready').trim()==='1');});sync();}
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));}
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||10);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||11);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}
@@ -25,8 +25,8 @@
   M.wheelOK=function(e){if(!M.on)return false;var s=scroller(e.target);if(!s)return false;return e.deltaY>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>1;};
   new MutationObserver(sync).observe(document.getElementById('slide'),{subtree:true,attributes:true,attributeFilter:['class']});
   /* 메뉴: 지금 탭을 가운데로, 지금 탭을 다시 누르면 장 목록 열기 · 닫기 */
-  function center(){if(!M.on)return;var r=document.querySelector('.ctr'),b=r&&r.querySelector('button.cur');if(b)r.scrollLeft=b.offsetLeft-(r.clientWidth-b.offsetWidth)/2;}
-  var ctr=document.querySelector('.ctr');
+  function center(){if(!M.on)return;var r=document.querySelector('.ctn .ctr'),b=r&&r.querySelector('button.cur');if(b)r.scrollLeft=b.offsetLeft-(r.clientWidth-b.offsetWidth)/2;}
+  var ctr=document.querySelector('.ctn .ctr');
   if(ctr)new MutationObserver(function(){setTimeout(center,30);}).observe(ctr,{subtree:true,attributes:true,attributeFilter:['class']});
   if(ctr)ctr.addEventListener('click',function(e){if(!M.on)return;var b=e.target.closest('button');if(!b||!b.classList.contains('cur'))return;e.stopPropagation();var i=[].indexOf.call(ctr.querySelectorAll('button'),b);
     var D=window.DECK;if(!D)return;if(document.querySelector('.ctn').classList.contains('dd'))D.ddClose();else D.ddOpen(i);},true);

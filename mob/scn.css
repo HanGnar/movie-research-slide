@@ -21,3 +21,5 @@ html.mob #scn .cnph{height:auto;width:min(60vw,240px)}
 html.mob #scn .cng{display:none!important}
 html.mob #scn.gm .cntw{opacity:1;transition:opacity .6s ease}
 #scn{--mready:1}
+/* 사파리(WebKit) 폰 가로에서 폰 그림 그림자 필터(drop-shadow) 층이 왼쪽 위에 네모로 남던 것(12-16 HPP5 QA, PM4): 폰에서는 그림자 필터를 뺌 */
+html.mob #scn .cnph{filter:none}

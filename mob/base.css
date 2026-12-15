@@ -13,12 +13,12 @@ html.mob .scene.mr::-webkit-scrollbar{display:none}
 html.mob .ctn,html.mob .ctn.show{top:calc(10px + env(safe-area-inset-top));height:44px;width:calc(100vw - 16px)!important;max-width:560px;border-radius:22px}
 html.mob .ctn.dd{height:auto}
 html.mob .ctn::before,html.mob .ctn::after{display:none}
-html.mob .ctr,html.mob .ctn.show .ctr{left:0;right:0;top:6px;transform:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6px;scroll-behavior:smooth}
-html.mob .ctr::-webkit-scrollbar{display:none}
-html.mob .ctr button{height:32px;padding:0 12px;font-size:13px}
-html.mob .ctr button:first-of-type{margin-left:auto}
-html.mob .ctr button:last-child{margin-right:auto}
-html.mob .ctr button:hover{background:transparent}
+html.mob .ctn .ctr,html.mob .ctn.show .ctr{left:0;right:0;top:6px;transform:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6px;scroll-behavior:smooth}
+html.mob .ctn .ctr::-webkit-scrollbar{display:none}
+html.mob .ctn .ctr button{height:32px;padding:0 12px;font-size:13px}
+html.mob .ctn .ctr button:first-of-type{margin-left:auto}
+html.mob .ctn .ctr button:last-child{margin-right:auto}
+html.mob .ctn .ctr button:hover{background:transparent}
 html.mob .cts{top:44px}
 html.mob .ctl{top:50px}
 html.mob .ctl button{height:40px;font-size:14px}
@@ -29,3 +29,6 @@ html.mob .ctl button span{overflow:hidden;text-overflow:ellipsis}
 html.mob.mfull .slide{--ex:0px!important;--ey:0px!important;--pf:var(--mpf,.5)!important;--cv:1!important}
 /* 결과 보기 창(.ivpop) · 프로토타입 창(.pvpop): 폰에서는 화면 가득 */
 html.mob.mfull .ivpp{width:100%;height:100%;border-radius:0}
+
+/* 메뉴 탭 줄 양 끝을 옅게: 옆에 탭이 더 있다는 표시(12-16 HPP5 · HPP3 QA, 새 모양 없이 끝만 흐림) */
+html.mob .ctn .ctr{-webkit-mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}

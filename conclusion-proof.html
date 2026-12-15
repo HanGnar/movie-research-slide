@@ -1,0 +1,169 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19 결론 시안 · 인지와 선택</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+/* 19 결론 시안(12-16): 3차 휴대폰 참가자 15명 · 2차 21명(18 3차 결과 장과 같은 기준). 사후 설문 q8 · q9 · q8b, 미션 7 · 8 기록, 18장 표(미션 3 체감 쉬움)
+   글자 위계(네 시안 같은 값): 머리글 22/600 · 제목 52/600 · 항목 26/600 · 보조 20/500 · 숫자 80/700(C의 대표 숫자만 200) */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F9FAFB;overflow:hidden}
+body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0E1A2B;-webkit-font-smoothing:antialiased;letter-spacing:-0.02em}
+em,i{font-style:normal}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));overflow:hidden;background:#F9FAFB;
+  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--line:#E1E4E8;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
+.tabs{position:absolute;left:24px;top:20px;z-index:20;display:flex;gap:6px}
+.tabs button{font:inherit;font-size:16px;font-weight:500;color:#5B6676;background:#fff;border:1px solid #DDE1E7;border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button.on{background:#0E1A2B;color:#fff;border-color:#0E1A2B}
+.hint{position:absolute;right:28px;bottom:22px;z-index:20;font-size:15px;color:#A3ABB7}
+.opt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.opt.on{opacity:1;visibility:visible;transition:opacity .45s}
+
+/* 위계 */
+.lh{position:absolute;left:120px;top:96px}
+.lk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
+.lt{margin-top:8px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+.nm{font-size:26px;font-weight:600;line-height:1.4;color:var(--ink)}
+.sb{font-size:20px;font-weight:500;line-height:1.45;color:var(--ink3);font-variant-numeric:tabular-nums}
+.nb{font-size:80px;font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb small{font-size:32px;font-weight:600;letter-spacing:0;margin-left:4px}
+.nb.k{color:var(--bl)}
+
+/* 등장: .opt.on에서 .rv가 올라옴, 단계는 .s1 · .s2 … */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--io),transform .5s var(--io)}
+.opt.on .rv.go{opacity:1;transform:none;transition:opacity .8s var(--io) var(--d,0s),transform 1s var(--eo) var(--d,0s)}
+.bar{position:relative;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w)*100%);background:var(--ink);border-radius:2px;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--io)}
+.bar b{position:absolute;top:-6px;width:2px;height:16px;left:calc(var(--p)*100%);background:var(--ink3);opacity:0;transition:opacity .3s}
+.go .bar i{transform:none;transition:transform 1.3s var(--eo) calc(var(--d,0s) + .25s)}
+.go .bar b{opacity:1;transition:opacity .5s var(--io) calc(var(--d,0s) + .1s)}
+.bar.k i{background:var(--bl)}
+.bwrap{position:relative;padding-top:6px}
+
+/* A 두 단: 인지 | 선택 */
+#a .cl{position:absolute;top:340px;width:760px}
+#a .cl.l{left:120px}#a .cl.r{left:1040px}
+#a .ch{padding-bottom:18px;border-bottom:1px solid var(--line)}
+#a .rw{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 24px;padding:30px 0 28px;border-bottom:1px solid var(--line)}
+#a .rw .bwrap{grid-column:1/-1;margin-top:18px}
+
+/* B 흐름 */
+#b .fl{position:absolute;left:120px;right:120px;top:500px}
+#b .ln{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+#b .ln i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+#b.on.k0 .ln i{transform:none;transition:transform 2.4s var(--io) .2s}
+#b .st{position:absolute;top:0;width:360px}
+#b .st .dt{width:20px;height:20px;border-radius:50%;background:#F9FAFB;border:2px solid var(--line);transition:border-color .3s,background-color .3s}
+#b .st.go .dt{border-color:var(--ink);background:var(--ink);transition:border-color .3s var(--d),background-color .3s var(--d)}
+#b .st.last.go .dt{border-color:var(--bl);background:var(--bl)}
+#b .st .sx{margin-top:40px}
+#b .st .nb{margin-top:26px}
+#b .st .sb.n{margin-bottom:6px}
+
+/* C 대표 숫자 */
+#c .hl{position:absolute;left:120px;top:340px;width:780px}
+#c .hn{font-size:200px;font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--bl);font-variant-numeric:tabular-nums;margin-top:20px}
+#c .hn small{font-size:72px;font-weight:600;letter-spacing:-0.02em;margin-left:6px}
+#c .dots{display:flex;align-items:center;gap:12px;margin-top:44px}
+#c .dots i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;transition:background-color .2s,border-color .2s}
+#c .dots.go i.f{background:var(--ink);border-color:var(--ink);transition:background-color .35s var(--io) var(--dd),border-color .35s var(--io) var(--dd)}
+#c .dots .sb{margin-left:12px;white-space:nowrap}
+#c .rs{position:absolute;left:1060px;right:120px;top:340px}
+#c .rw{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:36px 0;border-top:1px solid var(--line)}
+#c .rw:last-child{border-bottom:1px solid var(--line)}
+
+/* D 세 줄 */
+#d .ls{position:absolute;left:120px;right:120px;top:350px}
+#d .rw{display:grid;grid-template-columns:200px 1fr 420px;align-items:center;padding:40px 0;border-top:1px solid var(--line);transition:opacity .6s var(--io)}
+#d .rw:last-child{border-bottom:1px solid var(--line)}
+#d .rw .no{font-size:22px;font-weight:600;color:var(--ink3)}
+#d .rw .no b{display:block;margin-top:4px;font-size:26px;font-weight:600;color:var(--ink)}
+#d .rw .vr{text-align:right}
+#d .rw .vr .sb{margin-top:10px}
+#d.dim .rw.go:not(.cur){opacity:.32}
+</style></head><body>
+<div class="stage"><div class="slide" id="slide">
+<nav class="tabs"><button data-o="a">A 두 단</button><button data-o="b">B 흐름</button><button data-o="c">C 대표 숫자</button><button data-o="d">D 세 줄</button></nav>
+<p class="hint">Enter 다음 단계 · 1–4 시안</p>
+
+<!-- A: 왼쪽 인지, 오른쪽 선택. Enter 1: 인지 · Enter 2: 선택 -->
+<section class="opt" id="a" data-n="2">
+<div class="lh rv go"><p class="lk">결론</p><h1 class="lt">스페셜관의 차이를 인지하고,<br>목적에 맞는 관을 고름</h1></div>
+<div class="cl l">
+<p class="lk ch rv" data-s="1">인지</p>
+<div class="rw rv" data-s="1" style="--d:.1s"><div><p class="nm">스페셜관 정보를 비교할 수 있었음</p><p class="sb">사후 설문 · 2차 19%</p></div><p class="nb" data-to="47">47<small>%</small></p><div class="bwrap"><div class="bar"><i style="--w:.47"></i><b style="--p:.19"></b></div></div></div>
+<div class="rw rv" data-s="1" style="--d:.25s"><div><p class="nm">스페셜관을 비교해서 고름</p><p class="sb">사후 설문 · 2차 43%</p></div><p class="nb k" data-to="73">73<small>%</small></p><div class="bwrap"><div class="bar k"><i style="--w:.73"></i><b style="--p:.43"></b></div></div></div>
+<div class="rw rv" data-s="1" style="--d:.4s"><div><p class="nm">스페셜관 비교 체감 쉬움</p><p class="sb">미션 3 · 2차 3.7</p></div><p class="nb" data-to="4.5" data-dec="1">4.5<small>/ 5</small></p><div class="bwrap"><div class="bar"><i style="--w:.9"></i><b style="--p:.74"></b></div></div></div>
+</div>
+<div class="cl r">
+<p class="lk ch rv" data-s="2">선택</p>
+<div class="rw rv" data-s="2" style="--d:.1s"><div><p class="nm">스페셜관 회차를 고름</p><p class="sb">미션 7 · 15명</p></div><p class="nb" data-to="100">100<small>%</small></p><div class="bwrap"><div class="bar"><i style="--w:1"></i></div></div></div>
+<div class="rw rv" data-s="2" style="--d:.25s"><div><p class="nm">데이트에 둘이 앉는 관을 고름</p><p class="sb">미션 8 · 14명 중 10명</p></div><p class="nb" data-to="71">71<small>%</small></p><div class="bwrap"><div class="bar"><i style="--w:.71"></i></div></div></div>
+<div class="rw rv" data-s="2" style="--d:.4s"><div><p class="nm">비교 정보가 관 결정에 도움</p><p class="sb">사후 설문 · 2차 4.2</p></div><p class="nb" data-to="4.7" data-dec="1">4.7<small>/ 5</small></p><div class="bwrap"><div class="bar"><i style="--w:.94"></i><b style="--p:.84"></b></div></div></div>
+</div>
+</section>
+
+<!-- B: 네 단계가 선을 따라 차례로 -->
+<section class="opt" id="b" data-n="1">
+<div class="lh rv go"><p class="lk">결론</p><h1 class="lt">스페셜관의 차이를 인지하고,<br>목적에 맞는 관을 고름</h1></div>
+<div class="fl">
+<div class="ln"><i></i></div>
+<div class="st rv" data-s="1" style="left:0;--d:.2s"><div class="dt"></div><div class="sx"><p class="sb n">01 인지</p><p class="nm">비교 정보를 찾음</p><p class="nb" data-to="47">47<small>%</small></p><p class="sb" style="margin-top:14px">2차 19%</p></div></div>
+<div class="st rv" data-s="1" style="left:calc((100% - 360px)/3);--d:.95s"><div class="dt"></div><div class="sx"><p class="sb n">02 비교</p><p class="nm">비교해서 고름</p><p class="nb" data-to="73">73<small>%</small></p><p class="sb" style="margin-top:14px">2차 43%</p></div></div>
+<div class="st rv" data-s="1" style="left:calc((100% - 360px)*2/3);--d:1.7s"><div class="dt"></div><div class="sx"><p class="sb n">03 판단</p><p class="nm">비교 정보가 결정에 도움</p><p class="nb" data-to="4.7" data-dec="1">4.7<small>/ 5</small></p><p class="sb" style="margin-top:14px">2차 4.2</p></div></div>
+<div class="st rv last" data-s="1" style="left:calc(100% - 360px);--d:2.45s"><div class="dt"></div><div class="sx"><p class="sb n">04 선택</p><p class="nm">데이트에 둘이 앉는 관</p><p class="nb k" data-to="71">71<small>%</small></p><p class="sb" style="margin-top:14px">미션 8 · 14명 중 10명</p></div></div>
+</div>
+</section>
+
+<!-- C: 대표 숫자 하나 + 사람 15명 점, Enter로 오른쪽 근거 셋 -->
+<section class="opt" id="c" data-n="2">
+<div class="lh rv go"><p class="lk">결론</p><h1 class="lt">스페셜관의 차이를 인지하고,<br>목적에 맞는 관을 고름</h1></div>
+<div class="hl">
+<p class="nm rv" data-s="1">스페셜관을 비교해서 고름</p>
+<p class="hn rv" data-s="1" style="--d:.1s" data-to="73">73<small>%</small></p>
+<div class="dots rv" data-s="1" style="--d:.2s"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><span class="sb">15명 중 11명</span></div>
+<p class="sb rv" data-s="1" style="--d:.3s;margin-top:22px">사후 설문 · 2차 43%(21명 중 9명)</p>
+</div>
+<div class="rs">
+<div class="rw rv" data-s="2" style="--d:.05s"><div><p class="nm">스페셜관 회차를 고름</p><p class="sb">미션 7 · 15명</p></div><p class="nb" data-to="100">100<small>%</small></p></div>
+<div class="rw rv" data-s="2" style="--d:.2s"><div><p class="nm">데이트에 둘이 앉는 관을 고름</p><p class="sb">미션 8 · 14명 중 10명</p></div><p class="nb" data-to="71">71<small>%</small></p></div>
+<div class="rw rv" data-s="2" style="--d:.35s"><div><p class="nm">비교 정보가 관 결정에 도움</p><p class="sb">사후 설문 · 2차 4.2</p></div><p class="nb" data-to="4.7" data-dec="1">4.7<small>/ 5</small></p></div>
+</div>
+</section>
+
+<!-- D: 인지 · 비교 · 선택 세 줄, Enter마다 한 줄(지금 줄만 진하게), 마지막에 모두 진하게 -->
+<section class="opt" id="d" data-n="4">
+<div class="lh rv go"><p class="lk">결론</p><h1 class="lt">스페셜관의 차이를 인지하고,<br>목적에 맞는 관을 고름</h1></div>
+<div class="ls">
+<div class="rw rv" data-s="1"><p class="no">01<b>인지</b></p><div><p class="nm">스페셜관 정보를 비교할 수 있었음</p><p class="sb">사후 설문</p></div><div class="vr"><p class="nb" data-to="47">47<small>%</small></p><p class="sb">2차 19%</p></div></div>
+<div class="rw rv" data-s="2"><p class="no">02<b>비교</b></p><div><p class="nm">스페셜관을 비교해서 고름</p><p class="sb">사후 설문</p></div><div class="vr"><p class="nb" data-to="73">73<small>%</small></p><p class="sb">2차 43%</p></div></div>
+<div class="rw rv" data-s="3"><p class="no">03<b>선택</b></p><div><p class="nm">데이트에 둘이 앉는 관을 고름</p><p class="sb">미션 8</p></div><div class="vr"><p class="nb k" data-to="71">71<small>%</small></p><p class="sb">14명 중 10명</p></div></div>
+</div>
+</section>
+
+</div></div>
+<script>
+(function(){
+var slide=document.getElementById('slide'),O=[].slice.call(document.querySelectorAll('.opt')),tabs=[].slice.call(document.querySelectorAll('.tabs button')),cur=null,k=0,T=[];
+function fit(){slide.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}addEventListener('resize',fit);fit();
+function later(f,ms){T.push(setTimeout(f,ms));}
+function count(el,delay){var to=+el.dataset.to,dec=+(el.dataset.dec||0),sm=el.querySelector('small'),sx=sm?sm.outerHTML:'';
+  el.innerHTML=(0).toFixed(dec)+sx;later(function(){var t0=performance.now(),D=1100;(function f(now){var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,4);el.innerHTML=(to*e).toFixed(dec)+sx;if(t<1&&el.isConnected)requestAnimationFrame(f);})(t0);},delay);}
+function dsec(el){var d=getComputedStyle(el).getPropertyValue('--d');return (parseFloat(d)||0)*1000;}
+function step(n){k=n;var o=cur;o.classList.remove('k0');void o.offsetWidth;if(n>=1&&o.id==='b')o.classList.add('k0');
+  [].forEach.call(o.querySelectorAll('[data-s]'),function(el){var s=+el.dataset.s,was=el.classList.contains('go');el.classList.toggle('go',s<=n);
+    if(s===n&&!was){var base=dsec(el);[].forEach.call(el.matches('[data-to]')?[el]:el.querySelectorAll('[data-to]'),function(c){count(c,base+250);});
+      if(el.classList.contains('dots'))[].forEach.call(el.querySelectorAll('i.f'),function(d,i){d.style.setProperty('--dd',(base/1000+.35+i*.07)+'s');});}});
+  if(o.id==='d'){o.classList.toggle('dim',n>=1&&n<4);[].forEach.call(o.querySelectorAll('.rw'),function(r){r.classList.toggle('cur',+r.dataset.s===n);});}}
+function show(id){while(T.length)clearTimeout(T.pop());O.forEach(function(o){o.classList.remove('on','k0','dim');[].forEach.call(o.querySelectorAll('[data-s]'),function(e){e.classList.remove('go');});});
+  cur=document.getElementById(id);tabs.forEach(function(b){b.classList.toggle('on',b.dataset.o===id);});void cur.offsetWidth;cur.classList.add('on');k=0;later(function(){step(1);},500);
+  try{history.replaceState(null,'','#'+id);}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.o);b.blur();});});
+addEventListener('keydown',function(e){var n=+cur.dataset.n;
+  if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();if(k<n)step(k+1);}
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();if(k>1)step(k-1);}
+  else if(/^[1-4]$/.test(e.key))show('abcd'[+e.key-1]);});
+addEventListener('hashchange',function(){if(/^#[abcd]$/.test(location.hash)&&(!cur||cur.id!==location.hash.slice(1)))show(location.hash.slice(1));});
+show(/^#[abcd]$/.test(location.hash)?location.hash.slice(1):'a');
+})();
+</script>
+</body></html>

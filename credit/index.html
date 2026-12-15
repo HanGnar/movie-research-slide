@@ -401,6 +401,9 @@ if(EMBED)parent.postMessage({ec:'ready'},'*');
 if(EMBED){let ty=null,tx=0;addEventListener('touchstart',e=>{const p=e.touches[0];ty=p.clientY;tx=p.clientX;},{passive:true});
   addEventListener('touchend',e=>{if(ty===null)return;const p=e.changedTouches[0],dy=p.clientY-ty,dx=p.clientX-tx;ty=null;
     if(dy>70&&Math.abs(dy)>Math.abs(dx)*1.5&&!e.target.closest('.vbar'))parent.postMessage({ec:'back'},'*');},{passive:true});}
+if(EMBED){const giveBack=()=>{if(running)return;try{parent.focus();}catch(e){}};addEventListener('focus',giveBack);
+  addEventListener('keydown',e=>{if(running)return;if(['Enter','ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();try{parent.DECK&&parent.DECK.go(1);}catch(x){}giveBack();}},true);
+  const ytf=setInterval(()=>{const f=document.querySelector('#ytw iframe');if(f){f.tabIndex=-1;clearInterval(ytf);}},500);}
 if(EMBED)addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();parent.postMessage({ec:'back'},'*');}});
 /* 미리보기: ?silent&t=90 → 소리 없이 90초부터 바로 */
 if(Q.has('silent'))start(+Q.get('t')||0);

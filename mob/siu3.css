@@ -5,7 +5,7 @@ html.mob #siu3 .ivl{position:static;order:1;width:auto;display:block;padding-top
 html.mob #siu3 .ivk{font-size:13px;margin-bottom:10px}
 html.mob #siu3 .ivl .ttl{font-size:24px;line-height:1.38;transform:none}
 html.mob #siu3 .ivbs{margin-top:20px;gap:8px}
-html.mob #siu3 .ivbtn{font-size:14px;padding:10px 14px 10px 16px;gap:6px;white-space:normal;flex:0 1 auto}
+html.mob #siu3 .ivbtn{font-size:14px;padding:10px 14px 10px 16px;min-height:44px;box-sizing:border-box;gap:6px;white-space:normal;flex:0 1 auto}
 html.mob #siu3 .ivba svg{width:14px;height:14px}
 html.mob #siu3 .upw{position:relative!important;order:2;left:auto;top:auto;width:100%;height:auto;display:flex!important;flex-direction:row;justify-content:center;align-items:flex-start;gap:16px;margin-top:28px;flex:none}
 html.mob #siu3 .upw .uph,html.mob #siu3 .upw.up .uph{position:relative;left:auto;top:auto;width:min(44vw,170px);height:auto;aspect-ratio:370/757;transform:none}

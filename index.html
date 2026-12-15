@@ -1975,14 +1975,15 @@ addEventListener('keydown',function(e){
 var lastT=0,lastM=0,armed=true;
 addEventListener('wheel',function(e){
   if(e.target.closest&&e.target.closest('.pvmenu'))return; /* 프로토타입 과업 목록은 휠로 스크롤(12-15 PM2: 전체 휠 막기 때문에 T5 아래가 안 내려갔음) */
+  if(window.MOB&&MOB.wheelOK(e))return;   /* 모바일 판: 장 안 스크롤이 남았으면 휠은 스크롤 */
   e.preventDefault();if(root.classList.contains('ivopen')||root.classList.contains('rtopen'))return;var now=performance.now(),m=Math.abs(e.deltaY);
   if(now-lastT>220)armed=true;else if(lastM<12&&m>28&&m>lastM*2)armed=true;
   lastT=now;lastM=m;
   if(armed&&m>6){armed=false;go(e.deltaY>0?1:-1);}
 },{passive:false});
-var ty=null;
-addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
-addEventListener('touchend',function(e){if(ty===null)return;var d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(d>0?1:-1);ty=null;},{passive:true});
+var ty=null,tx=0,tEd=null;   /* 모바일 판(12-16 PM4): 장 안에 더 내려갈(올라갈) 글이 있으면 그 방향 밀기는 스크롤만, 가로로 민 건 장 넘김 아님 */
+addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;tEd=window.MOB&&MOB.on?MOB.edges(e.target):null;},{passive:true});
+addEventListener('touchend',function(e){if(ty===null)return;var d=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;ty=null;if(Math.abs(d)<=40||Math.abs(dx)>Math.abs(d))return;if(tEd&&!tEd[d>0?1:0])return;go(d>0?1:-1);},{passive:true});
 var ivPop=document.querySelector('.ivpop'),ivFr=ivPop.querySelector('iframe');
 var pvPop=document.querySelector('.pvpop'),pvFr=pvPop.querySelector('iframe'),pvBar=pvPop.querySelector('.pvbar'),pvSeq=0,pvCur=-1;
 // 과업별 시작 상태: 사용성 테스트(lotte-usability-test) 코드 그대로(앱 안에서 실행, P = 앱의 window.P)
@@ -2077,4 +2078,5 @@ ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
 fit();addEventListener('resize',fit);
 })();
 </script>
+<script src="mob/base.js?v=1"></script><!-- 모바일 판 바탕(12-16 PM4): 폰이면 mob/base.css · mob/<장>.css · mob/<장>.js를 받음. 데스크톱은 아무것도 안 받음 -->
 </body></html>

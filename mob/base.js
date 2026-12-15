@@ -1,0 +1,32 @@
+/* 모바일 판 바탕(PM4 12-16). 장별 모바일 배치는 mob/<장 id>.css · mob/<장 id>.js(장을 맡은 세션이 씀).
+   장 css에 `#<id>{--mready:1}`을 넣으면 그 장은 모바일 배치를 마친 장(.mr)으로 바뀜.
+   window.MOB = {on, ids, edges(el), wheelOK(e), onChange(fn)} */
+(function(){
+  var R=document.documentElement,Q=location.search,FORCE=/[?&]mob\b/.test(Q)?1:/[?&]desk\b/.test(Q)?-1:0;
+  var SC=[].slice.call(document.querySelectorAll('.scene')),IDS=SC.map(function(s){return s.id;}),loaded=false,fns=[];
+  var M=window.MOB={on:false,ids:IDS,onChange:function(f){fns.push(f);}};
+  function want(){if(FORCE)return FORCE>0;return innerWidth<900||innerHeight<500;}
+  function mark(){SC.forEach(function(s){s.classList.toggle('mr',getComputedStyle(s).getPropertyValue('--mready').trim()==='1');});sync();}
+  function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
+  function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));}
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||1);
+    var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
+    IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
+      var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}
+  function apply(){var on=want(),was=M.on;M.on=on;R.classList.toggle('mob',on);R.style.setProperty('--mvh',innerHeight+'px');R.style.setProperty('--mpf',Math.min(1,(innerHeight*.86-74)/981.05,(innerWidth-24)/481.33).toFixed(4));
+    if(on)load();mark();if(on!==was)fns.forEach(function(f){try{f(on);}catch(e){}});
+    try{dispatchEvent(new CustomEvent('mobchange',{detail:on}));}catch(e){}}
+  /* 손가락 밀기: 장 안에서 아직 더 내려갈(올라갈) 글이 있으면 장을 넘기지 않고 스크롤만 */
+  function scroller(el){for(;el&&el!==document.body&&el.nodeType===1;el=el.parentElement){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+2)return el;}return null;}
+  M.edges=function(el){var s=scroller(el);if(!s)return null;return [s.scrollTop<=1,s.scrollTop+s.clientHeight>=s.scrollHeight-2];};
+  M.wheelOK=function(e){if(!M.on)return false;var s=scroller(e.target);if(!s)return false;return e.deltaY>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>1;};
+  new MutationObserver(sync).observe(document.getElementById('slide'),{subtree:true,attributes:true,attributeFilter:['class']});
+  /* 메뉴: 지금 탭을 가운데로, 지금 탭을 다시 누르면 장 목록 열기 · 닫기 */
+  function center(){if(!M.on)return;var r=document.querySelector('.ctr'),b=r&&r.querySelector('button.cur');if(b)r.scrollLeft=b.offsetLeft-(r.clientWidth-b.offsetWidth)/2;}
+  if(typeof ctSync==='function'){var o=ctSync;ctSync=function(){o.apply(this,arguments);center();};}
+  var ctr=document.querySelector('.ctr');
+  if(ctr)ctr.addEventListener('click',function(e){if(!M.on)return;var b=e.target.closest('button');if(!b||!b.classList.contains('cur'))return;e.stopPropagation();var i=[].indexOf.call(ctr.querySelectorAll('button'),b);
+    if(document.querySelector('.ctn').classList.contains('dd'))ddClose();else ddOpen(i);},true);
+  addEventListener('resize',apply);addEventListener('orientationchange',function(){setTimeout(apply,250);});
+  apply();setTimeout(center,300);
+})();

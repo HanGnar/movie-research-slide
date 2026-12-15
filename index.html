@@ -1793,7 +1793,7 @@ function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)FN.reset();}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
   if(R3&&s.el===R3.el){R3.reset();later(function(){if(R3.k<0)R3.set(0);},wait+250);var re3=s.el;re3.classList.add('pnt','pre');void re3.offsetWidth;re3.classList.remove('pnt');later(function(){re3.classList.remove('pre');},wait+80);}
-  if(FN&&s.el===FN.el){FN.reset();later(function(){if(FN.k<0)FN.set(0);},wait+250);}
+  if(FN&&s.el===FN.el){FN.reset();} /* 12-16 사용자: 들어와도 자동으로 돌지 않음, 카드를 눌러야 기능이 보임 */
   if(MV&&s.el===MV.el){later(function(){if(MV.k<0)MV.set(0);},wait+200);}
   if(R2&&s.el===R2.el){R2.reset();later(function(){if(R2.k<0)R2.set(0);},wait+250);var re2=s.el;re2.classList.add('pnt','pre');void re2.offsetWidth;re2.classList.remove('pnt');later(function(){re2.classList.remove('pre');},wait+80);}
   if(BM&&s.el===BM.el){var be=s.el;be.classList.add('pnt','pre','bin');later(function(){be.classList.remove('bin');},wait+1600);BM.set(0,true);be.classList.add('pnt');void be.offsetWidth;be.classList.remove('pnt');later(function(){be.classList.remove('pre');},wait+80);}
@@ -1813,7 +1813,7 @@ function play(s,wait){
 // 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
 function restore(s,wait){
   if(R3&&s.el===R3.el){s.el.classList.remove('pre');R3.set(R3.last,true);}
-  if(FN&&s.el===FN.el){FN.set(FN.last,true);}
+  if(FN&&s.el===FN.el){FN.reset();}
   if(MV&&s.el===MV.el){MV.set(MV.last,true);}
   if(CN&&s.el===CN.el){s.el.classList.remove('pre','gm');CN.set(CN.last,true);}
   if(R2&&s.el===R2.el){s.el.classList.remove('pre');R2.set(R2.last,true);}
@@ -1845,7 +1845,7 @@ function go(d){
   if(cs&&R3&&cs.el===R3.el){if(d>0&&R3.k<R3.last){R3.set(R3.k+1);return;}if(d<0&&R3.k>0){R3.set(R3.k-1);return;}}
   if(cs&&R2&&cs.el===R2.el){if(d>0&&R2.k<R2.last){R2.set(R2.k+1);return;}if(d<0&&R2.k>0){R2.set(R2.k-1);return;}}
   if(cs&&DI&&cs.el===DI.el){if(d>0&&DI.k<DI.last){DI.set(DI.k+1);return;}if(d<0&&DI.k>0){DI.set(DI.k-1);return;}}
-  if(cs&&FN&&cs.el===FN.el){if(d>0&&FN.k<FN.last){FN.set(FN.k+1);return;}if(d<0&&FN.k>0){FN.set(FN.k-1);return;}}
+  /* 17 비교 장: Enter · 휠은 기능을 넘기지 않고 바로 다음 · 이전 장(12-16 사용자) */
   if(cs&&CN&&cs.el===CN.el){if(d>0&&CN.k<CN.last){CN.set(CN.k+1);return;}if(d<0&&CN.k>0){CN.set(CN.k-1);return;}}
   if(cs&&MV&&cs.el===MV.el){if(d>0&&MV.k<MV.last){MV.set(MV.k+1);return;}if(d<0&&MV.k>0){MV.set(MV.k-1);return;}}
   if(cs&&QS&&cs.el===QS.el){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}

@@ -1050,6 +1050,18 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 #sfin .hk{z-index:2}
 #sfin .hkl>span{opacity:0;filter:blur(8px);transition:transform .95s cubic-bezier(.16,1,.3,1),opacity .6s ease,filter .8s ease}
 #sfin .hkl.up>span{opacity:1;filter:none;transition-delay:var(--d)}
+
+/* 12-16 면접용 짧은 판(?brief): 위 메뉴 · 페이지 고르기 숨김, 07은 문장 하나(제목 글꼴 그대로, 제자리에서 옅게부터 나타남) */
+html.brief .ctn,html.brief .ctw,html.brief .pgn{display:none!important}
+html.brief #sq>*:not(.bq){display:none!important}
+html.brief #sq .bq{position:absolute;inset:0;display:grid;place-items:center;padding:0 200px}
+html.brief #sq .bq p{margin:0;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-.03em;color:#000;text-align:center;word-break:keep-all}
+/* 07 · 17은 원래 들어올 때 한 번에 바뀜 → 짧은 판에서는 앞 장이 옅어지는 동안 옅게부터 나타나게(크기 · 자리는 그대로) */
+html.brief #sq:not(.hide),html.brief #sfn:not(.hide){animation:bfin .7s cubic-bezier(.25,.1,.25,1) .18s both}
+html.brief #sq:not(.hide) .bq p{animation:bfin .9s cubic-bezier(.25,.1,.25,1) .4s both}
+@keyframes bfin{from{opacity:0}to{opacity:1}}
+html.mob.brief #sq .bq{padding:0 var(--mpad,20px)}
+html.mob.brief #sq .bq p{font-size:24px}
 </style></head>
 <body>
 <nav class="ctn" aria-label="카테고리 이동"></nav><nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -1380,10 +1392,13 @@ var Q=[],K=-1;window.LZ=function(el,fn){var i=S.indexOf(el);if(i<0||i<=K+2)fn();
 function go(k){K=Math.max(K,k);S.forEach(function(s,i){if(i<=k+2)[].slice.call(s.querySelectorAll('[data-lz]')).forEach(function(v){v.src=v.getAttribute('data-lz');v.removeAttribute('data-lz');try{v.load()}catch(e){}});});Q=Q.filter(function(q){if(q[0]<=k+2){try{q[1]();}catch(e){}return false;}return true;});}
 var ov=document.querySelector('.opv');if(ov&&!matchMedia('(hover:none) and (pointer:coarse)').matches)ov.preload='auto'; /* 오프닝 영상(44.6MB): PC는 예전처럼 미리 다 받고, 폰 · 태블릿은 첫 부분만 받고 재생하며 받음 */
 var mo=new MutationObserver(function(){var k=-1;S.forEach(function(s,i){if(!s.classList.contains('hide'))k=Math.max(k,i);});if(k>=0)go(k);});
-S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});});})();</script>
+S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});});window.LZK=go;})();</script>
 <script>
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
+var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,8,10,17,18,20];   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
+if(BRIEF){root.classList.add('brief');(function(){var q=document.getElementById('sq');if(q){var b=document.createElement('div');b.className='bq';b.innerHTML='<p>사용자가 특별관의 차이를 비교 및 인지하지 못한다는 문제를 알 수 있음.</p>';q.appendChild(b);}})();}
+function bNext(s,d){var i;if(d>0){for(i=0;i<BL.length;i++)if(BL[i]>s)return BL[i];return s;}for(i=BL.length-1;i>=0;i--)if(BL[i]<s)return BL[i];return s;}
 /* 23 엔딩 크레딧 조종(PM5 12-16) */
 var EC={el:document.getElementById('send'),run:false,
   post:function(m){var f=this.el&&this.el.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({ec:m},'*');}catch(e){}},
@@ -1893,8 +1908,9 @@ function go(d){if(window.MRS_PING)MRS_PING(d);   /* 포트폴리오 허기에 �
   if(cs&&CN&&cs.el===CN.el){if(d>0&&CN.k<CN.last){CN.set(CN.k+1);return;}if(d<0&&CN.k>0){CN.set(CN.k-1);return;}}
   if(cs&&MV&&cs.el===MV.el){if(d>0&&MV.k<MV.last){MV.set(MV.k+1);return;}if(d<0&&MV.k>0){MV.set(MV.k-1);return;}}
   if(cs&&EC.el&&cs.el===EC.el&&d>0){if(!EC.run)EC.go();return;}
-  if(cs&&QS&&cs.el===QS.el){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}
-  var n=clamp(step+d,0,N);if(n===step)return;sw(n,d);
+  if(cs&&QS&&cs.el===QS.el&&!BRIEF){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}
+  var n=BRIEF?bNext(step,d):clamp(step+d,0,N);if(n===step)return;sw(n,d);
+  if(BRIEF&&window.LZK){var bm=bNext(n,1);if(bm!==n)try{LZK(bm-1);}catch(e){}}   /* ?brief: 건너뛰어 갈 다음 장 그림 · 화면을 미리 받음(10 → 17에서 폰이 비어 보이지 않게) */
 }
 function sw(n,d){
   stop();if(HA)HA.stop();

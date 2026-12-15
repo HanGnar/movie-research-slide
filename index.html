@@ -2076,7 +2076,9 @@ ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
   function sync(){var on=!sc.classList.contains('hide');vs.forEach(function(v){if(on){if(!v.dataset.s&&v.readyState>=1){try{v.currentTime=+v.dataset.o;v.dataset.s=1;}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}
   new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();})();});
 fit();addEventListener('resize',fit);
+/* 모바일 판(12-16 PM4) · 장 안 다른 페이지(iframe)가 부르는 창구: 장 넘김 · 장 이동 · 메뉴 장 목록 */
+window.DECK={go:go,sw:sw,ctGo:ctGo,ddOpen:ddOpen,ddClose:ddClose,step:function(){return step;},N:N,scenes:scenes};
 })();
 </script>
-<script src="mob/base.js?v=1"></script><!-- 모바일 판 바탕(12-16 PM4): 폰이면 mob/base.css · mob/<장>.css · mob/<장>.js를 받음. 데스크톱은 아무것도 안 받음 -->
+<script src="mob/base.js?v=2"></script><!-- 모바일 판 바탕(12-16 PM4): 폰이면 mob/base.css · mob/<장>.css · mob/<장>.js를 받음. 데스크톱은 아무것도 안 받음 -->
 </body></html>

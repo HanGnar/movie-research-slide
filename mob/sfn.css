@@ -1,1 +1,5 @@
-/* #sfn 모바일 배치 — 맡은 세션 PM4. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sfn{--mready:1} */
+/* #sfn 모바일 배치 — PM4. 17 As-Is · To-Be 기능 비교: 비교 페이지(lotte-usability-test/asis-tobe.html)가 스스로 폰 배치(html.m)로 바뀜.
+   여기서는 메뉴 아래를 비교 페이지로 꽉 채우기만. 비교 페이지 안에서 위아래로 밀면 발표 웹 장이 넘어감(페이지가 parent.go 부름) */
+html.mob #sfn.mr{padding:0;overflow:hidden}
+html.mob #sfn .fnif{top:calc(var(--mtop) - 6px);height:calc(100% - var(--mtop) + 6px)}
+#sfn{--mready:1}

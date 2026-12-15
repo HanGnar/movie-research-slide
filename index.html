@@ -178,6 +178,36 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 #scn .on .tk i{transform:none;transition-delay:var(--d,0s)}
 #scn .cbr b{width:64px;flex:none;text-align:right;font-size:17px;font-weight:600;color:#8C95A3;font-variant-numeric:tabular-nums}
 #scn .cbr.f b{color:#0E1A2B;font-weight:700}
+/* 21 팀 회고(#srt, PM5 12-16): 단체 사진은 아래에서 천천히 올라오고, 말풍선 셋이 차례로 떠오름. 말풍선에 올리면 살짝 들림. 전체 보기 창은 바탕이 어두워지고 창이 옅게 올라옴. 글 위계 머리 22/600 · 제목 52/600 · 묶음 18/700 · 핵심 28/700 · 보충 21/500 · 원문 20/500 */
+#srt .rth{position:absolute;left:100px;top:96px}
+#srt .rtk{display:block;margin-bottom:10px;font-size:22px;font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:#8C95A3}
+#srt .card{padding:0;background:none;border:0;border-radius:0;align-items:stretch}
+#srt .rtbw{position:absolute;right:100px;top:170px;transform:translateY(20px);transition-delay:.25s}
+#srt .rtbw.up{transform:none}
+#srt .rtqs{position:absolute;left:100px;right:100px;top:270px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+#srt .rtq{position:relative;background:#fff;border:1px solid #E1E4E8;border-radius:28px;padding:38px 40px 40px;transform:translateY(28px);box-shadow:0 0 0 rgba(14,26,43,0);transition:opacity .7s ease calc(.55s + var(--i)*.16s),transform 1.1s cubic-bezier(.16,1,.3,1) calc(.55s + var(--i)*.16s),box-shadow .35s ease}
+#srt .rtq.up{transform:none}
+#srt .rtq.up:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,26,43,.08);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease}
+#srt .rtq.gone,#srt .rtbw.gone,#srt .rtm.gone{transition:opacity .35s!important}
+#srt .rtl{font-size:18px;font-weight:700;letter-spacing:-0.01em;color:#0E1A2B}
+#srt .rtl span{margin-right:10px;color:#2F6BFF;font-variant-numeric:tabular-nums}
+#srt .rt1{margin-top:16px;font-size:28px;font-weight:700;line-height:1.42;letter-spacing:-0.03em;color:#0E1A2B;word-break:keep-all}
+#srt .rt2{margin-top:14px;font-size:21px;font-weight:500;line-height:1.55;color:#3B4758;word-break:keep-all}
+#srt .rtt{position:absolute;bottom:-14px;width:26px;height:26px;background:#fff;border-right:1px solid #E1E4E8;border-bottom:1px solid #E1E4E8;transform:rotate(45deg)}
+#srt .rtq:nth-child(1) .rtt{right:20%}#srt .rtq:nth-child(2) .rtt{left:calc(50% - 13px)}#srt .rtq:nth-child(3) .rtt{left:20%}
+#srt .rtm{position:absolute;left:50%;bottom:0;width:820px;margin-left:-410px;transform:translateY(60px);transition:opacity .9s ease .1s,transform 1.4s cubic-bezier(.16,1,.3,1) .1s}
+#srt .rtm.up{transform:none}
+#srt .rtm img{display:block;width:100%}
+#srt .rtpop{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(14,26,43,.42);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+html.rtopen #srt .rtpop{opacity:1;visibility:visible;transition:opacity .4s ease}
+#srt .rtd{position:relative;width:1640px;background:#fff;border-radius:28px;padding:52px 64px 60px;display:flex;flex-direction:column;opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .3s ease}
+html.rtopen #srt .rtd{opacity:1;transform:none;transition:opacity .5s ease .08s,transform .8s cubic-bezier(.16,1,.3,1) .08s}
+#srt .rtdh{display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #E1E4E8}
+#srt .rtdh p{font-size:34px;font-weight:700;letter-spacing:-0.03em;color:#0E1A2B}
+#srt .rtx0{width:48px;height:48px;border:0;border-radius:50%;background:#F2F4F7;color:#3B4758;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+#srt .rtx0:hover{background:#E4E8ED}#srt .rtx0 svg{width:22px;height:22px}
+#srt .rtdb{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;padding-top:34px;min-height:0}
+#srt .rtx{margin-top:16px;font-size:20px;font-weight:500;line-height:1.75;color:#3B4758;word-break:keep-all}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 .blk{display:flex;flex-direction:column;gap:28px;height:420px}
 .blk>.cap{text-align:center}
@@ -1275,6 +1305,16 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 </div>
 <!-- /scn -->
 
+<!-- ── 21 팀 회고(#srt, PM5 12-16): 프로젝트 결론 뒤 · 최종 결론 훅 앞. 까치 옷 단체 사진 위 말풍선 셋(반영해 본 것 · 잘한 것 · 아쉬운 것), 글은 사용자 회고 글을 사용자 말투 그대로 줄임. '프로젝트 회고 전체 보기' = 원문 세 단 창(rtOpen) ── -->
+<div class="scene hide" id="srt">
+<h1 class="ttl rth"><span class="rtk">팀 회고</span>까치기동대가 돌아본 프로젝트</h1>
+<div class="card rtbw"><a class="ivbtn rtb" href="#" role="button">프로젝트 회고 전체 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="rtqs"><div class="card rtq" style="--i:0"><p class="rtl"><span>01</span>반영해 본 것</p><p class="rt1">AI로 사용자 행동을 기록하는 웹 테스트를 직접 만들어 봤습니다.</p><p class="rt2">편할 거라 예상한 화면을 사용자는 전혀 다르게 쓰기도 했고, 직접 모은 데이터가 저희 판단을 다시 돌아보게 했습니다.</p><i class="rtt"></i></div><div class="card rtq" style="--i:1"><p class="rtl"><span>02</span>잘한 것</p><p class="rt1">가장 잘한 결정은 프로젝트 목표를 다시 잡은 일입니다.</p><p class="rt2">목표를 ‘스페셜관 이해와 앱 사용성 개선’으로 바꾸면서, 해결할 문제와 확인할 변화가 분명해졌습니다.</p><i class="rtt"></i></div><div class="card rtq" style="--i:2"><p class="rtl"><span>03</span>아쉬운 것</p><p class="rt1">데이터를 모은 만큼 사용자의 선택 이유는 충분히 듣지 못했습니다.</p><p class="rt2">다음에는 AI로 응답을 정리하고 추가 질문도 준비해서, 무엇을 보고 골랐는지 더 자세히 듣고 싶습니다.</p><i class="rtt"></i></div></div>
+<div class="card rtm"><img src="rt/team.webp" alt="까치기동대"></div>
+<div class="rtpop" aria-hidden="true"><div class="rtd" role="dialog" aria-label="프로젝트 회고 전체"><div class="rtdh"><p>프로젝트 회고</p><button class="rtx0" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rtdb"><div class="rtc"><p class="rtl"><span>01</span>반영해 본 것</p><p class="rtx">이번 프로젝트에서는 AI를 활용해 기획자로서 궁금했던 점을 직접 확인해 보고자 했습니다. 자료를 정리하고 프로토타입을 만드는 과정에 더해, 사용자의 행동을 기록할 수 있는 웹 테스트 환경을 구체화했습니다. 참가자가 각자의 휴대폰으로 과업을 수행하는 동안 시간과 클릭 수, 이동 경로를 모으고 사후 응답과 함께 살펴보았습니다. 그 과정에서 제가 편리할 것이라고 예상했던 화면을 사용자는 전혀 다르게 이용하기도 한다는 것을 알게 되었습니다. 직접 모은 데이터가 제 판단을 다시 돌아보게 했고, 수정이 필요한 이유를 설명하는 근거가 되었습니다. AI 덕분에 기획자가 직접 시도할 수 있는 일이 넓어졌다는 것을 실감한 경험이었습니다.</p></div><div class="rtc"><p class="rtl"><span>02</span>잘한 것</p><p class="rtx">가장 잘한 결정은 프로젝트의 목표를 다시 잡은 일이라고 생각합니다. 처음에는 ‘특별관 수요 증가’를 목표로 삼았지만, 앱 개선만으로는 시설이나 가격, 상영작까지 영향을 주는 수요 변화를 확인하기 어려웠습니다. 이후 목표를 ‘특별관 이해와 앱 사용성 개선’으로 구체화하면서 저희가 해결할 문제와 직접 확인할 수 있는 변화가 분명해졌습니다. 지역명으로 영화관을 찾지 못하는 행동은 검색 기능 개선으로, 특별관의 차이를 모르고 선택하는 행동은 정보 제공과 비교 기능으로 연결했습니다. 개선 후에도 사용자가 새 기능을 발견하지 못하면 위치와 설명을 다시 수정했습니다. 목표를 바꾸고 화면을 고치는 과정에서, 처음의 생각을 끝까지 유지하는 것보다 사용자 반응에 따라 판단을 수정하는 일이 중요하다는 것을 배웠습니다.</p></div><div class="rtc"><p class="rtl"><span>03</span>아쉬운 것</p><p class="rtx">가장 아쉬운 점은 데이터를 모은 만큼 사용자의 선택 이유를 충분히 듣지는 못했다는 것입니다. AI를 활용해 조사와 분석을 더 깊게 해볼 수 있었는데, 화면과 기능을 완성하는 데 집중하면서 클릭 수와 수행 시간 뒤에 있는 이유까지 살펴보지 못한 것 같습니다. 같은 화면에서 오래 머물렀더라도 정보를 찾지 못한 사람과 여러 선택지를 신중하게 비교한 사람에게 필요한 개선은 달랐을 것입니다. 특별관을 자주 이용하는 사람, 잘 모르는 사람, 관심은 있지만 이용하지 않는 사람의 의견도 더 세밀하게 나누어 듣고 싶었습니다. ‘편리했다’는 답변을 받았을 때 어떤 정보가 선택에 도움이 되었는지 한 번 더 물었다면, 결과를 더 자신 있게 설명할 수 있었을 것 같습니다. 다음에는 AI로 응답을 정리하고 추가 질문도 준비해서, 사용자가 어떤 점을 중요하게 생각하고 선택했는지 더 자세히 들어보고 싶습니다.</p></div></div></div></div>
+</div>
+<!-- /srt -->
+
 <!-- ── 21 최종 결론(#sfin, PM3 12-16): 사진 한 장 + 글 두 줄. 글은 임시(사용자와 정하는 중) ── -->
 <div class="scene hide hook" id="sfin">
 <img class="sfi" src="fin/c2.jpg?v=1" alt="">
@@ -1864,7 +1904,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 설계','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','프로젝트 결론','최종 결론'];
+var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 설계','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','프로젝트 결론','팀 회고','최종 결론'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));
@@ -1881,13 +1921,14 @@ addEventListener('keydown',function(e){
   if(pgn.contains(document.activeElement)&&!pgn.classList.contains('open'))document.activeElement.blur();
   if(pgn.classList.contains('open')){if(e.key==='Escape'){pgOpen(false);pgb.blur();}return;}
   if(root.classList.contains('ivopen')){if(e.key==='Escape')ivClose();return;}
+  if(root.classList.contains('rtopen')){if(e.key==='Escape')rtClose();return;}
   var nx=['Enter','ArrowDown','ArrowRight','PageDown',' '],pv=['ArrowUp','ArrowLeft','PageUp','Backspace'];
   if(nx.indexOf(e.key)>-1){e.preventDefault();go(1);}else if(pv.indexOf(e.key)>-1){e.preventDefault();go(-1);}
 });
 var lastT=0,lastM=0,armed=true;
 addEventListener('wheel',function(e){
   if(e.target.closest&&e.target.closest('.pvmenu'))return; /* 프로토타입 과업 목록은 휠로 스크롤(12-15 PM2: 전체 휠 막기 때문에 T5 아래가 안 내려갔음) */
-  e.preventDefault();if(root.classList.contains('ivopen'))return;var now=performance.now(),m=Math.abs(e.deltaY);
+  e.preventDefault();if(root.classList.contains('ivopen')||root.classList.contains('rtopen'))return;var now=performance.now(),m=Math.abs(e.deltaY);
   if(now-lastT>220)armed=true;else if(lastM<12&&m>28&&m>lastM*2)armed=true;
   lastT=now;lastM=m;
   if(armed&&m>6){armed=false;go(e.deltaY>0?1:-1);}
@@ -1967,6 +2008,12 @@ function ivClose(){if(ivPush&&history.state&&history.state.iv){ivPush=0;try{hist
 function ivHide(){ivPend=0;root.classList.remove('ivopen');pvMenu(false);pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
 addEventListener('popstate',function(){if(root.classList.contains('ivopen')){ivPush=0;ivHide();}});
+/* 21 팀 회고 전체 보기 창(PM5 12-16) */
+function rtOpen(){root.classList.add('rtopen');document.querySelector('#srt .rtpop').setAttribute('aria-hidden','false');}
+function rtClose(){root.classList.remove('rtopen');document.querySelector('#srt .rtpop').setAttribute('aria-hidden','true');}
+(function(){var b=document.querySelector('#srt .rtb'),pp=document.querySelector('#srt .rtpop');
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();rtOpen();b.blur();});
+  pp.addEventListener('click',function(e){e.stopPropagation();if(e.target===pp||e.target.closest('.rtx0'))rtClose();});})();
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});
 ivPop.querySelector('.ivx').addEventListener('click',ivClose);
 

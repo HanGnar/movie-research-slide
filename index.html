@@ -107,7 +107,11 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 #scn .cnit tr:last-child td{border-bottom:0}
 #scn .cnit th{background:#F3F5F8;font-size:18px;font-weight:600;color:var(--ink);padding:16px 12px}
 #scn .cnit th:first-child{width:62%;text-align:left;padding-left:24px}
-#scn .cnsv th:first-child{width:81%}
+#scn .cnsv th:first-child{width:auto}
+#scn .cnit.cnsv td.rh q{display:block;margin-top:8px;font-size:20px;font-weight:500;line-height:1.45;color:var(--ink2);quotes:'“' '”'}
+#scn .cnit.cnsv td.rh q::before{content:open-quote}#scn .cnit.cnsv td.rh q::after{content:close-quote}
+#scn .cntw.focus tr[data-k]:not(.on) td q{color:#C9CED6}
+#scn .cnit.cnsv tr.on td.rh q{color:var(--mark)}
 #scn .cnit td.rh{position:relative}
 #scn .cnit.cnsv td.rh{padding-left:174px;line-height:1.4;white-space:normal}
 #scn .cnit.cnsv td.rh i{position:absolute;left:24px;top:50%;transform:translateY(-50%)}
@@ -1257,10 +1261,10 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 <tr data-k="2"><td class="rh"><i>영화 예매</i>상영 확인 · 회차 · 좌석 선택 평균</td><td>44%<em>38초</em></td><td class="f">79%<em>24초</em></td></tr>
 <tr data-k="3"><td class="rh"><i>스페셜관 비교</i>헛누름 · 체감 쉬움</td><td>26.2회<em>3.5 / 5</em></td><td class="f">1.6회<em>4.5 / 5</em></td></tr>
 </tbody></table>
-<table class="cnit cnsv"><thead><tr><th>사후 설문</th><th>3차</th></tr></thead><tbody>
-<tr data-k="4"><td class="rh"><i>인지</i>스페셜관별 화면 · 음향 · 좌석 · 요금 정보를<br>비교할 수 있었다</td><td class="f">47%<em>2차 19%</em></td></tr>
-<tr data-k="4"><td class="rh"><i>비교</i>스페셜관 정보를 비교해서 관을 골랐다<em>가장 많이 본 정보 · 화면 크기와 영상 설명</em></td><td class="f">73%<em>2차 43%</em></td></tr>
-<tr data-k="4"><td class="rh"><i>선택</i>비교 정보가 스페셜관을 고르는 데 도움이 됐다</td><td class="f">4.7<small> / 5</small><em>2차 4.2</em></td></tr>
+<table class="cnit cnsv"><thead><tr><th>사후 설문 · 참가자 의견</th></tr></thead><tbody>
+<tr data-k="4"><td class="rh"><i>인지</i>15명 중 7명이 스페셜관별 화면 · 음향 · 좌석 정보를 비교할 수 있었다고 답함<q>스페셜관 각각의 장점 및 특징이 있어서 좋음</q></td></tr>
+<tr data-k="4"><td class="rh"><i>비교</i>15명 중 11명이 스페셜관 정보를 비교해서 관을 고름<q>스페셜관을 클릭하면 바로 하단에 관련 정보를 바로 확인할 수 있게 배치해서 편한 것 같다</q></td></tr>
+<tr data-k="4"><td class="rh"><i>선택</i>비교 정보가 관을 고르는 데 도움이 됐다는 응답 5점 중 4.7점<q>스페셜관 특징이 한줄요약되어있어서 좋음</q></td></tr>
 </tbody></table>
 </div></div>
 <div class="cnr"><div class="cnph"><div class="cnsc"><img src="fn/home.webp" alt="" data-k="1"><img src="fn/f41.webp" alt="" data-k="2"><img src="fn/f1k.webp" alt="" data-k="3"><img src="fn/f9.webp" alt="" data-k="4">

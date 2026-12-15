@@ -2,7 +2,7 @@
    html.mob  = 폰 · 세로 태블릿(가로 900 미만 또는 높이 500 미만, 주소 ?mob 이면 강제 · ?desk 이면 끔)
    html.mfull = 지금 장이 모바일 배치를 마친 장(.mr)이라 슬라이드를 폰 화면 크기 그대로(1:1 px) 씀.
    모바일 배치를 아직 안 한 장은 예전처럼 1920×1080을 줄여서 보여 줌. 데스크톱은 이 파일을 아예 받지 않음. */
-html.mob{--mtop:68px;--mpad:20px;--mbot:28px}
+html.mob{--mtop:70px;--mpad:20px;--mbot:28px}
 html.mob.mfull .slide{width:100vw;height:var(--mvh,100vh);transform:none}
 html.mob:not(.mfull) .scene.mr{visibility:hidden}
 html.mob.mfull .scene:not(.mr){visibility:hidden}
@@ -10,17 +10,17 @@ html.mob .scene.mr{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:
 html.mob .scene.mr::-webkit-scrollbar{display:none}
 
 /* 위 카테고리 메뉴: 화면 폭에 맞춘 알약, 탭은 가로로 밀어 봄, 지금 탭은 가운데로. 지금 탭을 한 번 더 누르면 그 카테고리 장 목록 */
-html.mob .ctn,html.mob .ctn.show{top:calc(10px + env(safe-area-inset-top));height:44px;width:calc(100vw - 16px)!important;max-width:560px;border-radius:22px}
+html.mob .ctn,html.mob .ctn.show{top:calc(10px + env(safe-area-inset-top));height:48px;width:calc(100vw - 16px)!important;max-width:560px;border-radius:22px}
 html.mob .ctn.dd{height:auto}
 html.mob .ctn::before,html.mob .ctn::after{display:none}
-html.mob .ctn .ctr,html.mob .ctn.show .ctr{left:0;right:0;top:6px;transform:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6px;scroll-behavior:smooth}
+html.mob .ctn .ctr,html.mob .ctn.show .ctr{left:0;right:0;top:4px;transform:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6px;scroll-behavior:smooth}
 html.mob .ctn .ctr::-webkit-scrollbar{display:none}
-html.mob .ctn .ctr button{height:32px;padding:0 12px;font-size:13px}
+html.mob .ctn .ctr button{height:40px;padding:0 12px;font-size:13px}
 html.mob .ctn .ctr button:first-of-type{margin-left:auto}
 html.mob .ctn .ctr button:last-child{margin-right:auto}
 html.mob .ctn .ctr button:hover{background:transparent}
-html.mob .cts{top:44px}
-html.mob .ctl{top:50px}
+html.mob .cts{top:48px}
+html.mob .ctl{top:54px}
 html.mob .ctl button{height:40px;font-size:14px}
 html.mob .ctl button span{overflow:hidden;text-overflow:ellipsis}
 
@@ -32,3 +32,12 @@ html.mob.mfull .ivpp{width:100%;height:100%;border-radius:0}
 
 /* 메뉴 탭 줄 양 끝을 옅게: 옆에 탭이 더 있다는 표시(12-16 HPP5 · HPP3 QA, 새 모양 없이 끝만 흐림) */
 html.mob .ctn .ctr{-webkit-mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+
+/* 손가락 누름 영역 40px 이상(12-16 HPP3 QA): 탭 40 · 지시자도 같이 */
+html.mob .ctn .cti{height:40px}
+html.mob .ctn,html.mob .ctn.show{border-radius:24px}
+/* 어두운 사진 장(html.mdark): 메뉴를 어두운 유리 · 흰 글로 */
+html.mob.mdark .ctn{background:rgba(28,28,30,.55);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.mob.mdark .ctr button,html.mob.mdark .ctl button{color:rgba(255,255,255,.78)}
+html.mob.mdark .ctr button.cur,html.mob.mdark .ctl button.cur,html.mob.mdark .ctl button.cur b{color:#fff}
+html.mob.mdark .cti,html.mob.mdark .ctl button.cur{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}

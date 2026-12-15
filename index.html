@@ -790,6 +790,13 @@ html.tall .ivs{overflow:hidden}
 #sr3 .it thead th{height:100px}
 #sr3 .it td.op{padding:5px 4px}
 /* /sr3 */
+/* 15 최종 개선안 화면 변화(12-15 사용자): 위 항목 줄 빼고 항목 이름은 3차 이름표 옆에만 · 3차 프로토타입 체험 버튼(11장 2차 버튼과 같은 모양 · 같은 창, 3차 테스트 화면 tobe_fin) */
+#sfn .fntb{display:none}
+#sfn .fnpv{position:absolute;left:0;right:0;top:142px;z-index:6;display:flex;justify-content:center}
+#sfn .fnpv .ivbtn{margin-top:0;border:1.5px solid #0E1A2B;color:#0E1A2B;font-weight:600;font-size:21px}
+#sfn .fnpv .ivbtn:hover{background:#0E1A2B;color:#fff}
+#sfn .fnl .fnn{margin-left:14px;color:#0E1A2B;font-weight:700}
+#sfn .fnl .fnn i{font-style:normal;font-weight:500;font-size:.8em;color:#2F6BFF;margin-right:6px}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -1024,6 +1031,7 @@ html.tall .ivs{overflow:hidden}
 <div class="scene hide" id="sfn">
 <h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
 <nav class="fntb" aria-label="항목"></nav>
+<div class="fnpv"><button class="ivbtn" type="button" data-pv="/lotte-usability-test/tobe_fin.html">3차 프로토타입 체험<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 <div class="fnr"></div>
 </div>
 <!-- /sfn -->
@@ -1206,7 +1214,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
   function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
     '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
-    '<div class="fnf'+(a.r[2].length>1?' two':'')+'">'+a.r[2].map(function(x){return '<div class="fnp"><p class="fnl">3차 · 최종 개선안</p>'+ph(x,1)+cp(x)+'</div>';}).join('')+'</div>';}
+    '<div class="fnf'+(a.r[2].length>1?' two':'')+'">'+a.r[2].map(function(x){return '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn"><i>0'+(A.indexOf(a)+1)+'</i>'+a.t+'</span></p>'+ph(x,1)+cp(x)+'</div>';}).join('')+'</div>';}
   function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].concat(a.r[2]).forEach(function(s){var im=new Image();im.src=src(s.img);});});}
   function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
   function set(n,instant){preload();clearTimeout(tm);k=n;tabs();
@@ -1547,6 +1555,7 @@ const ST={
  seat2:SAT+"try{P.openBooking({theater:s.th,movie:s.m});P.BK.slots=[s.th,null,null];P.BK.active=0;P.BK.date=s.dt;P.renderBK&&P.renderBK()}catch(e){}P.openSession(s.id);{let n=0;const w=setInterval(()=>{const b=document.querySelector('.pbt button');if(b&&!/나란히/.test((b.closest('.pbt').parentElement||document.body).innerText||''))b.click();if(++n>25)clearInterval(w)},200)};setTimeout(()=>{const bs=[...document.querySelectorAll('#stage > section:last-child button')];bs[4]&&bs[4].click();bs[4]&&bs[4].click();setTimeout(()=>{const g=[...document.querySelectorAll('#stage > section:last-child button')].find(b=>b.textContent.trim()==='좌석 선택');g&&g.click()},250)},450)",
  wt_page:"P.openTheater('월드타워',{tabbar:'ev'})",
  bk_py:"P.openBooking({theater:'평촌(범계역)'})",
+ bk_py_chi:"P.openBooking({theater:'평촌(범계역)',movie:'극장판 치이카와: 인어 섬의 비밀'})",
  bk_wt:"P.openBooking({theater:'월드타워'})",
  // 나란히 앉을 자리가 없는 회차: 같은 줄에서 한 자리씩 건너 팔린 상태로 만들어 인원 2명이 나란히 앉을 수 없게 함
  noadj:SAT+"const Ly=P.layoutOf(s),SO=P.soldOf(s,Ly),rows={};Ly.seats.forEach(q=>{const m=String(q[0]).match(/^([A-Z]+)(\\d+)$/);if(m)(rows[m[1]]=rows[m[1]]||[]).push([+m[2],q[0]])});Object.values(rows).forEach(r=>{r.forEach(q=>{if(q[0]%2)SO.add(q[1])})});try{P.openBooking({theater:s.th,movie:s.m});P.BK.slots=[s.th,null,null];P.BK.active=0;P.BK.date=s.dt;P.renderBK&&P.renderBK()}catch(e){}P.openSession(s.id);{let n=0;const w=setInterval(()=>{const b=document.querySelector('.pbt button');if(b&&!/나란히/.test((b.closest('.pbt').parentElement||document.body).innerText||''))b.click();if(++n>25)clearInterval(w)},200)}",
@@ -1566,6 +1575,16 @@ var PVT2=[
  {t:'상영 시간 비교',m:'두 영화관 중 토요일 20-24시에 상영회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.',p:'영화관 나란히 비교 · 고른 영화관의 회차를 한 화면에서 비교함',st:'bk_py'},
  {t:'좌석 선택',m:'두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.',p:'좌석이 없을 때 다른 영화관 · 가까운 영화관의 같은 조건 회차를 보여 줌',st:'noadj'},
  {t:'좌석 시야 확인',m:'좌석 시야를 확인하고, 앉을 자리를 하나 골라 주세요.',p:'좌석 시야 미리 보기 · 고른 좌석에서 스크린이 보이는 모습을 봄',st:'people'}];
+// 3차(최종판, 미션 8개, 12-15): 3차 사용성 테스트 사이트 ALLT의 문장 · 시작 화면 그대로, 아래 줄은 같은 사이트의 미션 목표
+var PVT3=[
+ {t:'영화 찾기',m:'‘숀 더 쉽’을 찾아 선택해 주세요.',p:'숀 더 쉽 영화 찾아 예매',st:'home'},
+ {t:'상영 확인',m:'잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.',p:'잠실 근처 영화관 확인',st:'bk_py'},
+ {t:'스페셜관 비교',m:'고른 영화관들의 스페셜관 정보를 확인하고 비교한 뒤, 원하는 영화 시간을 하나 골라 주세요.',p:'몰입하기 좋은 특별관 선택, 이유 말하기',st:'bk_wt'},
+ {t:'상영 시간 비교',m:'영화관 비교 기능을 사용해 두 영화관 중 20-24시 상영 회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.',p:'영화관 비교 후 회차 선택',st:'bk_py'},
+ {t:'좌석 선택',m:'두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.',p:'조건 유지한 채 대안 회차 찾기',st:'noadj'},
+ {t:'좌석 시야 확인',m:'좌석 시야를 확인하고, 앉을 자리를 하나 골라 주세요.',p:'좌석 시야 확인 후 좌석 선택',st:'people'},
+ {t:'스페셜관 골라 예매',m:'‘오디세이’를 스페셜관에서 보려고 합니다. 이 영화를 볼 때 가고 싶은 스페셜관을 골라 예매를 시작해 주세요.',p:'가고 싶은 스페셜관 골라 예매 시작',st:'home'},
+ {t:'데이트 관 고르기',m:'데이트로 둘이 ‘극장판 치이카와’를 봐요. 둘이 조금 더 편하게 볼 수 있을 것 같은 스페셜관을 골라 회차를 선택해 주세요.',p:'둘이 편한 스페셜관 골라 회차 선택',st:'bk_py_chi'}];
 var pvT=PVT,pvSrc=document.querySelector('[data-pv]').getAttribute('data-pv');
 function pvList(){pvPop.querySelector('.pvtl').innerHTML=pvT.map(function(x,i){return '<button class="pvtk" type="button" data-i="'+i+'"><b><i>T'+(i+1)+'</i>'+x.t+'</b><span>'+x.m+'</span><small>'+x.p+'</small></button>';}).join('');}
 pvList();
@@ -1585,7 +1604,7 @@ pvPop.querySelector('.pvtl').addEventListener('click',function(e){var b=e.target
 pvPop.addEventListener('click',function(e){if(!pvBar.contains(e.target))pvMenu(false);});
 function pvLoad(){if(!pvFr.getAttribute('src'))pvGo(-1,true);}
 function pvOpen(){pvLoad();pvMenu(false);ivMark();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
-function ivOpen(b){var pv=b.getAttribute('data-pv');if(pv){if(pv!==pvSrc){pvSrc=pv;pvT=/tobe/.test(pv)?PVT2:PVT;pvList();pvPop.querySelector('.pvw').setAttribute('aria-label',/tobe/.test(pv)?'2차 프로토타입':'As-Is 프로토타입');pvGo(-1,true);}pvOpen();return;}var u=b.getAttribute('data-src');if(ivCur!==u){ivD.iv=0;ivCur=u;ivPend=1;ivLoad(u);}else ivMark();ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
+function ivOpen(b){var pv=b.getAttribute('data-pv');if(pv){if(pv!==pvSrc){pvSrc=pv;pvT=/tobe_fin/.test(pv)?PVT3:(/tobe/.test(pv)?PVT2:PVT);pvList();pvPop.querySelector('.pvw').setAttribute('aria-label',/tobe_fin/.test(pv)?'3차 프로토타입':(/tobe/.test(pv)?'2차 프로토타입':'As-Is 프로토타입'));pvGo(-1,true);}pvOpen();return;}var u=b.getAttribute('data-src');if(ivCur!==u){ivD.iv=0;ivCur=u;ivPend=1;ivLoad(u);}else ivMark();ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
 var ivPush=0,ivD=window.__ivD={iv:0,pv:0},ivGo={iv:0,pv:0},ivCur=ivFr.getAttribute('src');
 /* 팝업 바꿔 열기(PM3 12-15 검수): src를 바꾸면 iframe 이동이 방문 기록에 쌓여, 닫을 때 history.back()이 팝업 기록 대신 iframe을 앞 문서로 되돌림(크롬: 다른 팝업 내용, 사파리: 빈 창) → 기록을 남기지 않고 바꿈 */
 var ivPend=0;ivFr.addEventListener('load',function(){if(ivPend){ivPend=0;if(ivPop.classList.contains('open'))ivMark();}});/* 기록은 iframe 문서가 바뀐 뒤에 쌓음: 먼저 쌓으면 닫을 때 iframe이 앞 문서로 돌아감 */

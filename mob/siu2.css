@@ -17,11 +17,11 @@ html.mob #siu2 .uph:nth-child(1){left:calc(50% - 178px);top:0}
 html.mob #siu2 .uph:nth-child(2){left:calc(50% + 8px);top:44px}
 @media (min-width:600px){html.mob #siu2 .ivl .ttl{font-size:34px}html.mob #siu2 .ivl .ttl br{content:normal}html.mob #siu2 .upw{height:520px}html.mob #siu2 .upw.upw2 .uph{width:230px;height:470px}html.mob #siu2 .uph:nth-child(1){left:calc(50% - 240px)}html.mob #siu2 .uph:nth-child(2){left:calc(50% + 10px)}}
 @media (orientation:landscape) and (max-height:600px){
-html.mob #siu2{flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:20px}
-html.mob #siu2 .ivl{margin:0;flex:1 1 0;min-width:0}
+html.mob #siu2{--ph:min(278px,max(150px,calc(var(--mvh,100vh) - 150px)));flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:20px}
+html.mob #siu2 .ivl{margin:0;flex:1 1 0;min-width:0;align-self:center}
 html.mob #siu2 .ivl .ttl{font-size:22px}
 html.mob #siu2 .ivm{order:3;flex-basis:100%;margin-top:6px}
-html.mob #siu2 .upw{order:2;width:300px;height:300px;margin:0}
-html.mob #siu2 .upw.upw2 .uph{width:136px;height:278px}
-html.mob #siu2 .uph:nth-child(1){left:6px;top:0}html.mob #siu2 .uph:nth-child(2){left:152px;top:22px}}
+html.mob #siu2 .upw{order:2;width:calc(var(--ph)*.98 + 14px);height:calc(var(--ph) + 20px);margin:0}
+html.mob #siu2 .upw.upw2 .uph{width:calc(var(--ph)*.49);height:var(--ph)}
+html.mob #siu2 .uph:nth-child(1){left:0;top:0}html.mob #siu2 .uph:nth-child(2){left:calc(var(--ph)*.49 + 14px);top:20px}}
 #siu2{--mready:1}

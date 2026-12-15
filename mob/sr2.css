@@ -25,7 +25,7 @@ html.mob #sr2 .it td{font-size:15px;padding:8px 4px}
 html.mob #sr2 .it td small,html.mob #sr2 .it td em,html.mob #sr2 .it td em small,html.mob #sr2 .it td.op{font-size:13px}
 @media (min-width:600px){html.mob #sr2 .dh{font-size:22px}html.mob #sr2 .drt,html.mob #sr2 .dph{height:460px}html.mob #sr2 .drt{width:225px}html.mob #sr2 .dcl{width:calc(100vw - 2*var(--mpad) - 225px - 52px);font-size:16px}html.mob #sr2 .it{min-width:0}html.mob #sr2 .dtw{margin-left:0;margin-right:0;padding:0}}
 @media (orientation:landscape) and (max-height:600px){
-html.mob #sr2{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto auto auto 1fr;column-gap:20px;align-content:start}
+html.mob #sr2{display:grid;grid-template-columns:1fr 330px;grid-template-rows:min-content min-content min-content 1fr;column-gap:20px;align-content:start}
 html.mob #sr2 .dkk{grid-column:1;grid-row:1}
 html.mob #sr2 .dh{grid-column:1;grid-row:2;font-size:16px;min-height:0}
 html.mob #sr2 .dib{grid-column:1;grid-row:3;margin-top:10px}

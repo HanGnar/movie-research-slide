@@ -812,6 +812,8 @@ html:has(#sgl.mg:not(.hide)) .stage{background:#000;transition:background-color 
 /* 06 말풍선(12-15 사용자 원고 A–E): 아래 줄 오른쪽에 도출된 문제 한 줄 */
 .qd .qg{flex-wrap:wrap;row-gap:10px}
 .qg .qx{flex-basis:100%;padding-left:38px;font-size:24px;line-height:1.4;color:#0E1A2B;font-weight:600;letter-spacing:-.02em}
+/* 06 → 07(12-15 사용자): 합쳐진 말 상자가 화면 전체로 커지며 흰 바탕이 되고, 그 위로 07 글 · 폰이 올라옴 */
+.sqg{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;z-index:50;background:#F2F4F8;border-radius:36px;box-shadow:0 24px 60px rgba(14,26,43,.08);will-change:left,top,width,height,opacity}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -985,7 +987,7 @@ html:has(#sgl.mg:not(.hide)) .stage{background:#000;transition:background-color 
 <div class="qb" style="--r:-3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>리클라이너관</u>이 편할지, <u>수퍼플렉스관</u>이 나을지 고민돼요</p><div class="qg"><i>E</i>특별관 비교 · 선택<span class="qx">좌석 · 화면 · 음향을 비교해 고르기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div><div class="qmg" aria-hidden="true"><p><span class="qml" style="--d:.42s">사용자가 <b>특별관의 차이</b>를 비교 및</span><span class="qml" style="--d:.52s">인지하지 못한다는 문제를 알 수 있음</span></p></div></div>
 <div class="qk"><span class="qkl" style="--d:2.4s"><span>사용자가 <b>특별관의 차이</b>를 비교 및</span></span><span class="qkl" style="--d:2.55s"><span>인지하지 못한다는 문제를 알 수 있음</span></span></div>
 </div>
-<div class="scene hide ivs" id="siu">
+<div class="scene hide ivs" id="siu"><div class="sqg" aria-hidden="true"></div>
 <div class="card upw upw2"><div class="uph" style="--x:125px;--y:65px;--d:0.15s"><div class="uvs"><video data-lz="app_rec.mp4?v=2" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div><div class="uph" style="--x:545px;--y:185px;--d:0.3s"><div class="uvs"><video data-lz="survey_rec.mp4?v=2" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div></div>
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">1차 사용성 테스트</p>
@@ -1140,6 +1142,14 @@ var GL=(function(){var sc=document.getElementById('sgl');if(!sc)return null;var 
     tm.push(setTimeout(function(){var e=' 1.05s cubic-bezier(.65,0,.35,1)';st.transition='left'+e+',top'+e+',width'+e+',height'+e+',border-radius'+e+',background-color 1.1s .8s cubic-bezier(.45,0,.55,1),border-color .5s,opacity .45s 1.75s ease';
       st.left='340px';st.top='260px';st.width='1240px';st.height='520px';st.borderRadius='3px';st.backgroundColor='#585858';st.borderColor='rgba(0,0,0,0)';st.opacity=0;},430));}
   return {from:from,off:off,fin:fin,on:on,r:null,el:sc};})();
+// 06 → 07: from(r) = 합쳐진 말 상자 자리(r, 1920 기준)에서 이어받아 화면 전체로 커지며 흰색 → 사라짐
+var SG=(function(){var sc=document.getElementById('siu');if(!sc)return null;var g=sc.querySelector('.sqg'),tm=[];
+  function off(){tm.forEach(clearTimeout);tm=[];var st=g.style;st.transition='none';st.opacity=0;}
+  function from(r){off();var st=g.style;st.left=r.x+'px';st.top=r.y+'px';st.width=r.w+'px';st.height=r.h+'px';st.borderRadius=r.rd+'px';st.backgroundColor='#F2F4F8';st.boxShadow='0 24px 60px rgba(14,26,43,.08)';void g.offsetWidth;
+    st.transition='opacity .3s ease';st.opacity=1;
+    tm.push(setTimeout(function(){var e=' .95s cubic-bezier(.65,0,.35,1)';st.transition='left'+e+',top'+e+',width'+e+',height'+e+',border-radius'+e+',background-color .8s .15s cubic-bezier(.45,0,.55,1),box-shadow .6s ease,opacity .45s 1.05s ease';
+      st.left='-240px';st.top='-240px';st.width='2400px';st.height='1560px';st.borderRadius='0px';st.backgroundColor='#fff';st.boxShadow='0 0 0 rgba(14,26,43,0)';st.opacity=0;},360));}
+  return {from:from,off:off,r:null,el:sc};})();
 // 1차 결과 인사이트(D안 1797262498판): k 0–4 인사이트. COLS · ROWS · INS · PH · table · mark는 시안 common.js 그대로, 한 단계 흐름(화면 0.3초 → 어둡게 0.75초 → 상자 · 설명 0.95초부터 0.65초 간격)도 그대로
 // 벤치마킹 장: k 0 개선 방향 셋 → 1 벤치마킹 폰 다섯 대. 방향 이름(.bgt)은 1단계 자리가 원래 자리, 0단계는 가운데 칸 큰 글(.bks) 자리로 옮겨 둔 모습
 var R2=(function(){var sc=document.getElementById('sr2');if(!sc)return null; /* 13 2차 결과(r2_gen.py): #sdi 컨트롤러와 같은 동작 */
@@ -1492,7 +1502,7 @@ function count(card){
 }
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
-function clear(s){if(GL&&s.el===GL.el)GL.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
+function clear(s){if(GL&&s.el===GL.el)GL.off();if(SG&&s.el===SG.el)SG.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
 function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)[].forEach.call(s.el.querySelectorAll('video'),function(v){v.pause();});}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
@@ -1506,6 +1516,7 @@ function play(s,wait){
   if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
   clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);/* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   if(GL&&s.el===GL.el){if(GL.r){var gr=GL.r;GL.r=null;GL.from(gr);}else later(function(){GL.on();},wait);}
+  if(SG&&s.el===SG.el&&SG.r){var sgr=SG.r;SG.r=null;SG.from(sgr);}
   var v=s.el.querySelector('.hvid');if(v){v.pause();try{v.currentTime=0;}catch(e){}}
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
   later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
@@ -1543,6 +1554,7 @@ function sw(n,d){
   stop();if(HA)HA.stop();
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null,gm=false;
   if(GL&&d>0&&cur&&nxt&&cur.el.id==='sdi'&&nxt.el===GL.el){var it=cur.el.querySelector('#dtw .it'),sr=document.getElementById('slide').getBoundingClientRect(),z=sr.width/1920;if(it&&z){var rr=it.getBoundingClientRect();GL.r={x:(rr.left-sr.left)/z,y:(rr.top-sr.top)/z,w:rr.width/z,h:rr.height/z};gm=true;}}
+  var gw=0;if(SG&&QS&&d>0&&cur&&nxt&&cur.el===QS.el&&nxt.el===SG.el&&QS.k>=QS.last){var mb=cur.el.querySelector('.qmg'),sr2=document.getElementById('slide').getBoundingClientRect(),z2=sr2.width/1920;if(mb&&z2){var mr=mb.getBoundingClientRect(),gg=parseFloat(document.getElementById('qd').style.getPropertyValue('--g'))||1;SG.r={x:(mr.left-sr2.left)/z2,y:(mr.top-sr2.top)/z2,w:mr.width/z2,h:mr.height/z2,rd:36*gg};gw=1150;}}
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
   if(cur){sceneOff(cur);later(function(){clear(cur);},420);}
   var toDark=!!(nxt&&nxt.dark),fromDark=!!(cur&&cur.dark);
@@ -1550,7 +1562,7 @@ function sw(n,d){
   else later(function(){root.classList.remove('dark');},380);
   if(n===0){root.classList.remove('lit');}
   else{root.classList.add('lit');
-    if(d>0)play(nxt,cur&&!gm?380:0);else restore(nxt,360);}
+    if(d>0)play(nxt,gw||(cur&&!gm?380:0));else restore(nxt,360);}
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)

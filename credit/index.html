@@ -260,7 +260,11 @@ const CLOSING='같은 영화도, 어디서 보느냐에 따라<br>다른 경험�
 /* ───────── 화면 만들기 ───────── */
 const $=id=>document.getElementById(id);
 let SH=1080;
-const fit=()=>{const R=document.documentElement;let s=Math.min(innerWidth/1920,innerHeight/1080);const mb=s<.6;R.classList.toggle('mb',mb);
+const wantMb=()=>{const q=new URLSearchParams(location.search);if(q.has('desk'))return false;if(q.has('mob'))return true;
+  try{if(parent!==window){const P=parent;return P.MOB?!!P.MOB.on:P.document.documentElement.classList.contains('mob');}}catch(e){}
+  /* 따로 열 때: 손가락 기기(마우스 없음) + 작은 화면. 폭 · 높이는 화면(screen) 기준 — 1920 무대 때문에 창 폭(innerWidth)이 넓게 잡힘 */
+  return matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches&&(screen.width<900||screen.height<500);};
+const fit=()=>{const R=document.documentElement;let s=Math.min(innerWidth/1920,innerHeight/1080);const mb=wantMb();R.classList.toggle('mb',mb);
   if(mb){s=.65;const W=Math.round(innerWidth/s),H=Math.round(innerHeight/s);SH=H;R.style.setProperty('--W',W+'px');R.style.setProperty('--H',H+'px');}
   else{SH=1080;R.style.removeProperty('--W');R.style.removeProperty('--H');}
   R.style.setProperty('--s',s);try{if($('fin'))measure();}catch(e){}};

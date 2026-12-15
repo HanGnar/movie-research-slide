@@ -10,6 +10,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#F1F3F6}
 body{padding:24px;display:flex;flex-direction:column;gap:24px}
+/* 폰 · 좁은 창(900 미만, PM3 12-16 모바일): 화면 폭에 맞추면 글이 4px가 돼 못 읽음 → 장표를 75%(1440px)로 보여 주고 좌우로 밀어 봄 */
+@media screen and (max-width:899px){body{width:1488px;padding:16px 24px}}
 .frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px #E1E4E8;background:#fff;flex-shrink:0}
 .sl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:'Noto Sans KR',sans-serif;color:#000;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 .sl div,.sl p,.sl .v,.sl .sk{position:absolute}

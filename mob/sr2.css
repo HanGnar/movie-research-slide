@@ -1,1 +1,36 @@
 /* #sr2 모바일 배치 — 맡은 세션 PM3. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sr2{--mready:1} */
+/* 폰(PM3 12-16): 머리글 → 미션 시나리오 → 폰(상자 · 설명 오른쪽) → 핵심 인사이트 → 결과 표(가로로 밀어 봄). 단계마다 같은 순서, 단계가 바뀌면 맨 위로 */
+html.mob #sr2{display:flex;flex-direction:column}
+html.mob #sr2 .dlf{display:contents}
+html.mob #sr2 .dkk,html.mob #sr2 .dh,html.mob #sr2 .dib{flex:none}
+html.mob #sr2 .dkk{order:1;font-size:14px}
+html.mob #sr2 .dh{order:2;font-size:18px;line-height:1.45;margin-top:6px;min-height:0}
+html.mob #sr2 .dh .dsl i{margin-right:8px}
+html.mob #sr2 .drt{order:3;position:relative;left:auto;top:auto;width:166px;height:340px;flex:none;margin-top:10px}
+html.mob #sr2 .dph{height:340px}
+html.mob #sr2 .dcl{width:calc(100vw - 2*var(--mpad) - 166px - 52px);font-size:14px;line-height:1.4}
+html.mob #sr2 .dib{order:4;margin-top:18px;padding:14px 16px;min-height:0}
+html.mob #sr2 .dib .lb{font-size:13px}
+html.mob #sr2 .dib h2,html.mob #sr2 .dib h2 .tk{font-size:18px}
+html.mob #sr2 .dib h2 .tk{margin-right:8px}
+html.mob #sr2 .dib .ex{font-size:15px;margin-top:6px}
+html.mob #sr2 .r2g{grid-template-columns:auto auto 1fr;column-gap:10px}
+html.mob #sr2 .r2ob{left:16px;right:16px;top:14px}
+html.mob #sr2 .dtw{order:5;flex:none;margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-left:calc(-1*var(--mpad));margin-right:calc(-1*var(--mpad));padding:0 var(--mpad)}
+html.mob #sr2 .it{min-width:640px;height:auto}
+html.mob #sr2 .it thead th{height:auto}
+html.mob #sr2 .it th,html.mob #sr2 .it th i,html.mob #sr2 .it th:first-child,html.mob #sr2 .it td.rh{font-size:13px}
+html.mob #sr2 .it th:first-child,html.mob #sr2 .it td.rh{padding-left:12px;width:112px}
+html.mob #sr2 .it td{font-size:15px;padding:8px 4px}
+html.mob #sr2 .it td small,html.mob #sr2 .it td em,html.mob #sr2 .it td em small,html.mob #sr2 .it td.op{font-size:13px}
+@media (min-width:600px){html.mob #sr2 .dh{font-size:22px}html.mob #sr2 .drt,html.mob #sr2 .dph{height:460px}html.mob #sr2 .drt{width:225px}html.mob #sr2 .dcl{width:calc(100vw - 2*var(--mpad) - 225px - 52px);font-size:16px}html.mob #sr2 .it{min-width:0}html.mob #sr2 .dtw{margin-left:0;margin-right:0;padding:0}}
+@media (orientation:landscape) and (max-height:600px){
+html.mob #sr2{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto auto auto 1fr;column-gap:20px;align-content:start}
+html.mob #sr2 .dkk{grid-column:1;grid-row:1}
+html.mob #sr2 .dh{grid-column:1;grid-row:2;font-size:16px;min-height:0}
+html.mob #sr2 .dib{grid-column:1;grid-row:3;margin-top:10px}
+html.mob #sr2 .drt{grid-column:2;grid-row:1/5;width:147px;height:300px;margin-top:0;justify-self:start}
+html.mob #sr2 .dph{height:300px}
+html.mob #sr2 .dcl{width:150px;font-size:13px}
+html.mob #sr2 .dtw{grid-column:1/-1;grid-row:5;margin-left:0;margin-right:0;padding:0}}
+#sr2{--mready:1}

@@ -1,1 +1,62 @@
 /* #sbm 모바일 배치 — 맡은 세션 PM3. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sbm{--mready:1} */
+/* 폰(PM3 12-16): 단계마다 그 단계 내용만 한 줄로 쌓음. 데스크톱의 날아가는 배치(1920 좌표)는 쓰지 않고 제자리에서 옅게 나타남.
+   0 개선 방향 카드 셋 세로로 · 1 벤치마킹 화면 다섯(폰 왼쪽 · 설명 오른쪽) · 2–8 개선 화면 한 대씩(묶음 이름 → 폰 → 설명 → 프로토타입 버튼) */
+@keyframes mbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.mob #sbm{display:flex;flex-direction:column;align-items:stretch}
+html.mob #sbm .bmt{position:relative;left:auto;right:auto;top:auto;font-size:22px;line-height:1.4;word-break:keep-all;margin:6px 0 18px;display:none;opacity:1;transform:none}
+html.mob #sbm:not(.k1) .bt0,html.mob #sbm.k1:not(.k2) .bt1,html.mob #sbm.k2 .bt2{display:block;animation:mbin .5s ease both}
+html.mob #sbm .bhd,html.mob #sbm .bnm,html.mob #sbm .bh2{display:none}
+/* 0 개선 방향 카드 */
+html.mob #sbm .bcd{position:relative;left:auto;top:auto;width:auto;height:auto;padding:20px 20px 22px;margin:0 0 12px;flex:none}
+html.mob #sbm.k1 .bcd{display:none}
+html.mob #sbm .bct{visibility:visible;font-size:19px;line-height:1.35;white-space:normal}
+html.mob #sbm .bcb{width:auto}
+html.mob #sbm .bcg{margin-top:6px;font-size:15px}
+html.mob #sbm .bcs{margin-top:16px;padding-top:16px}
+html.mob #sbm .bcs.pb{min-height:0}
+html.mob #sbm .bcs .lb{font-size:13px;margin-bottom:4px}
+html.mob #sbm .bcs .tk{font-size:15px}
+html.mob #sbm .bcs li{font-size:15px}
+html.mob #sbm .bcs li+li{margin-top:4px}
+html.mob #sbm .bcs .rl li{grid-template-columns:48px 1fr}
+/* 1 벤치마킹 화면 다섯 */
+html.mob #sbm .bk1{position:relative;left:auto;right:auto;top:auto;display:none;flex:none}
+html.mob #sbm.k1:not(.k2) .bk1:not(.bk2){display:block}
+html.mob #sbm .bk1:not(.bk2) .pr{display:flex;flex-direction:column;gap:18px}
+html.mob #sbm .bk1:not(.bk2) .pc{flex-direction:row;align-items:center;gap:16px}
+html.mob #sbm .bk1:not(.bk2) .ph{width:118px;flex:none}
+html.mob #sbm .bk1:not(.bk2) .cap{margin-top:0;flex:1 1 0;min-width:0}
+html.mob #sbm .cap h3{font-size:17px;white-space:normal;word-break:keep-all}
+html.mob #sbm .cap h3 i{display:block;margin:0 0 2px;font-size:13px}
+html.mob #sbm .cap ul{margin-top:6px}
+html.mob #sbm .cap li{font-size:14px}
+/* 2–8 개선 화면 한 대씩 */
+html.mob #sbm .b2g,html.mob #sbm .b2c,html.mob #sbm .b2pv{display:none}
+html.mob #sbm.k2 .b2g{display:block;position:relative;left:auto;right:auto;top:auto;height:26px;flex:none;order:1}
+html.mob #sbm .b2g p{font-size:16px;line-height:26px}
+html.mob #sbm .b2g span{font-size:13px;margin-left:10px}
+html.mob #sbm.k2 .bk2{display:block;order:2;margin-top:12px}
+html.mob #sbm .bk2 .pr{width:100%;height:auto}
+html.mob #sbm .bk2 .pr .pc{display:none;position:relative;left:auto;width:min(230px,calc((var(--mvh,100vh) - 352px)*.489));margin:0 auto}
+html.mob #sbm.k2 .bk2 .pr .pc.cur{display:flex;opacity:1;transform:none;animation:mbin .45s ease both}
+html.mob #sbm.k2 .b2c{display:block;position:relative;left:auto;right:auto;top:auto;height:96px;flex:none;order:3;margin-top:16px}
+html.mob #sbm .b2c h2{font-size:19px;margin-bottom:4px}
+html.mob #sbm .b2c p{font-size:15px;word-break:keep-all}
+html.mob #sbm.k2 .b2pv{display:flex;position:relative;left:auto;right:auto;top:auto;order:4;margin-top:6px;flex:none}
+html.mob #sbm .b2pv .ivbtn{font-size:15px;padding:10px 14px 10px 18px}
+@media (min-width:600px){html.mob #sbm .bmt{font-size:28px}html.mob #sbm .bk1:not(.bk2) .ph{width:150px}html.mob #sbm .bk2 .pr .pc{width:min(300px,calc((var(--mvh,100vh) - 340px)*.489))}}
+@media (orientation:landscape) and (max-height:600px){
+html.mob #sbm .bmt{font-size:19px;margin-bottom:12px}
+html.mob #sbm:not(.k1) .bcd{display:block}
+html.mob #sbm .bk1:not(.bk2) .pr{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+html.mob #sbm .bk1:not(.bk2) .ph{width:96px}
+html.mob #sbm.k2{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;column-gap:24px;align-content:start}
+html.mob #sbm.k2 .bt2{grid-column:1/-1}
+html.mob #sbm.k2 .b2g{grid-column:1;grid-row:2;text-align:left}
+html.mob #sbm.k2 .b2g p{text-align:left}
+html.mob #sbm.k2 .bk2{grid-column:2;grid-row:2/5;margin:0}
+html.mob #sbm .bk2 .pr .pc{width:min(150px,calc((var(--mvh,100vh) - 150px)*.489))}
+html.mob #sbm.k2 .b2c{grid-column:1;grid-row:3;margin-top:8px}
+html.mob #sbm.k2 .b2c>div{text-align:left}
+html.mob #sbm.k2 .b2pv{grid-column:1;grid-row:4;justify-content:flex-start}}
+#sbm{--mready:1}

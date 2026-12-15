@@ -1,1 +1,23 @@
 /* #sdd 모바일 배치 — 맡은 세션 PM3. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sdd{--mready:1} */
+/* 폰: 위에서부터 머리글 → 제목 → 버튼 → 산출물 사진 벽(기울기 그대로, 폭에 맞춰 잘라 보여 줌). 오른쪽 흰 번짐(.ivfade · .sdv)은 데스크톱 배치용이라 뺌. 가로 폰은 글 왼쪽 · 사진 벽 오른쪽 (PM3 12-16) */
+html.mob #sdd{display:flex;flex-direction:column}
+html.mob #sdd .ivl{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin-top:auto;padding-top:8px;justify-content:flex-start}
+html.mob #sdd .ivk{font-size:14px;margin-bottom:12px}
+html.mob #sdd .ivl .ttl{font-size:25px;line-height:1.38;letter-spacing:-.03em}
+html.mob #sdd .ivl .ttl{word-break:keep-all}
+html.mob #sdd .ivl .ttl br{content:""}
+html.mob #sdd .ivl .ttl br::after{content:" "}
+html.mob #sdd .ivbs{margin-top:22px;max-width:none}
+html.mob #sdd .ivbtn{font-size:15px;padding:10px 14px 10px 18px;gap:8px}
+html.mob #sdd .ivba svg{width:16px;height:16px}
+html.mob #sdd .ivfade,html.mob #sdd .sdv{display:none}
+html.mob #sdd .ivr3,html.mob #sdd .ivr3.up{position:relative;left:auto;top:auto;flex:none;order:2;width:560px;height:430px;margin:20px 0 auto -70px;gap:12px;transform:rotate(-14deg)}
+html.mob #sdd .ivt{gap:16px}
+html.mob #sdd .ivt figure{border-radius:10px}
+@media (min-width:600px){html.mob #sdd .ivl .ttl{font-size:34px}html.mob #sdd .ivl .ttl br{content:normal}html.mob #sdd .ivr3,html.mob #sdd .ivr3.up{width:900px;height:560px;margin-left:-60px}}
+@media (orientation:landscape) and (max-height:600px){
+html.mob #sdd{flex-direction:row;align-items:center;gap:24px}
+html.mob #sdd .ivl{margin:0;flex:1 1 0;min-width:0}
+html.mob #sdd .ivl .ttl{font-size:24px}
+html.mob #sdd .ivr3,html.mob #sdd .ivr3.up{order:2;width:420px;height:520px;margin:0 -60px 0 0;align-self:center}}
+#sdd{--mready:1}

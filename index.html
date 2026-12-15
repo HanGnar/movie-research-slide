@@ -1243,7 +1243,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
   function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
     '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
-    '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn"><i>0'+(A.indexOf(a)+1)+'</i>'+a.t+'</span></p>'+pv()+cp(a.r[2])+'</div>';}
+    '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn">'+a.t+'</span></p>'+pv()+cp(a.r[2])+'</div>';}
   function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].forEach(function(s){var im=new Image();im.src=src(s.img);});vid(a.r[2].v);});}
   function mount(n,end){var a=A[n],v=vid(a.r[2].v),box=row.querySelector('.fsc[data-v]');clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});box.appendChild(v);
     if(end){var go=function(){try{v.currentTime=Math.max(0,v.duration-.05);}catch(e){}};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});return;}

@@ -1,138 +1,99 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>결론 장 시안 2판</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<style>
+<title>18 결론 시안 3판</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#F9FAFB;overflow:hidden;transition:background .6s}
-html.dk,html.dk body{background:#000}
+html,body{height:100%;background:#F9FAFB;overflow:hidden}
 body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0E1A2B;-webkit-font-smoothing:antialiased;letter-spacing:-0.02em}
-em{font-style:normal}
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.slide{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));overflow:hidden;background:#F9FAFB;transition:background .6s;
-  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--gr:#B5BCC6;--line:#E1E4E8;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
-html.dk .slide{background:#000}
+.slide{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));overflow:hidden;background:#F9FAFB;
+  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
 .tabs{position:absolute;left:24px;top:20px;z-index:20;display:flex;gap:6px}
 .tabs button{font:inherit;font-size:16px;font-weight:500;color:#5B6676;background:#fff;border:1px solid #DDE1E7;border-radius:999px;padding:8px 16px;cursor:pointer}
 .tabs button.on{background:#0E1A2B;color:#fff;border-color:#0E1A2B}
-html.dk .tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.7)}
-html.dk .tabs button.on{background:#fff;color:#0E1A2B;border-color:#fff}
 .hint{position:absolute;right:28px;bottom:22px;z-index:20;font-size:15px;color:#A3ABB7}
-html.dk .hint{color:rgba(255,255,255,.35)}
 .opt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
 .opt.on{opacity:1;visibility:visible;transition:opacity .45s}
-/* 단계 등장: 옅게부터 제 자리에서(퍼짐 · 차오름 없음) */
-.st1,.st2{opacity:0;transition:opacity .35s}
-.opt.k1 .st1,.opt.k2 .st2{opacity:1;transition:opacity .8s var(--io) .15s}
-
-/* 극장(10쪽과 같은 사진 · 조명) */
-.tbg{position:absolute;inset:0;background:#000 url(hook_screen_off.jpg) center/cover no-repeat;filter:brightness(.5);opacity:0;transition:opacity .6s}
-.opt.on .tbg{opacity:1;transform:scale(1.03);transition:opacity 1s var(--io),transform 16s 1s cubic-bezier(.2,0,.2,1)}
-.tlx{position:absolute;inset:0;pointer-events:none}
-.opt.on .tlx{transform:scale(1.03);transition:transform 16s 1s cubic-bezier(.2,0,.2,1)}
-.tlp{position:absolute;background:url(hook_lights.png) no-repeat;background-size:1920px 200px;opacity:0}
-.opt.on .tlp{opacity:.72;transition:opacity .7s var(--ld) var(--io)}
-.tlp::after{content:"";position:absolute;left:-80px;right:-80px;top:-46px;bottom:-46px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,240,.26),rgba(255,250,240,.11) 30%,rgba(255,250,240,.035) 52%,rgba(255,250,240,0) 68%);mix-blend-mode:screen}
-.tbm{position:absolute;inset:0;filter:blur(16px);mix-blend-mode:screen;opacity:0}
-.tbm i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,232,0) 130px,rgba(255,247,232,.85) 164px,rgba(255,247,232,.46) 320px,rgba(255,247,232,.22) 490px,rgba(255,247,232,.08) 620px,rgba(255,247,232,0) 730px)}
-.opt.on .tbm{opacity:1;transition:opacity 1.2s .6s cubic-bezier(.2,0,.2,1)}
-.tgl{position:absolute;left:310px;top:270px;width:1300px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.52),rgba(255,248,236,.2) 45%,rgba(255,248,236,0) 72%);mix-blend-mode:screen;opacity:0}
-.opt.on .tgl{opacity:1;transition:opacity 1.3s .7s cubic-bezier(.2,0,.2,1)}
-.scn{position:absolute;left:340px;top:260px;width:1240px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
-.sk{position:relative;font-size:19px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.5)}
-.sh{margin-top:22px;font-size:52px;font-weight:700;line-height:1.36;letter-spacing:-0.03em;color:#fff;text-shadow:0 0 18px rgba(200,220,255,.3)}
-.opt.on .sk,.opt.on .sh,.opt.on .gq{animation:fin 1.1s var(--io) 1s both}
 @keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* A: 스크린 안 숫자 */
-#a .sh{transition:transform .9s var(--eo)}
-#a:not(.k1) .sh{transform:translateY(56px)}
-#a:not(.k1) .sk{transform:translateY(56px)}
-#a .sk{transition:transform .9s var(--eo)}
-#a .sn{margin-top:52px;display:flex;gap:96px}
-#a .sn div,#b .bn div{display:flex;flex-direction:column;align-items:center}
-#a .sn p,#b .bn p{font-size:18px;font-weight:600;color:rgba(255,255,255,.6)}
-#a .sn strong,#b .bn strong{margin-top:6px;font-size:60px;font-weight:700;line-height:1;letter-spacing:-0.03em;color:#fff;font-variant-numeric:tabular-nums}
-#a .sn small,#b .bn small{margin-top:10px;font-size:17px;font-weight:500;color:rgba(255,255,255,.42)}
-
-/* B: 끝말만 바뀜 */
-#b .sk{display:grid}
-#b .sk span{grid-area:1/1;transition:opacity .35s}
-#b .k1{opacity:0}
-#b.k1 .k0{opacity:0}
-#b.k1 .k1{opacity:1;transition:opacity .8s var(--io) .2s}
-#b .gq{margin-top:26px;font-size:42px;font-weight:500;line-height:1.55;letter-spacing:-0.02em;color:rgba(255,255,255,.8)}
-#b .gq b{font-weight:700;color:#fff;text-shadow:0 0 18px rgba(200,220,255,.35)}
-#b .gl{display:block}
-#b .sw{display:inline-grid;text-align:left}
-#b .sw span{grid-area:1/1;transition:opacity .35s}
-#b .e1{opacity:0;font-weight:700;color:#fff;text-shadow:0 0 22px rgba(200,220,255,.5)}
-#b.k1 .e0{opacity:0}
-#b.k1 .e1{opacity:1;transition:opacity .9s var(--io) .25s}
-#b .bshade{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.72) 55%);opacity:0;transition:opacity .4s}
-#b.k2 .bshade{opacity:1;transition:opacity 1s var(--io)}
-#b .bn{position:absolute;left:0;right:0;top:850px;display:flex;justify-content:center;gap:140px}
-
-/* 밝은 장 머리 */
-.lh{position:absolute;left:80px;top:96px}
+/* 머리 · 제목(덱 값) */
+.lh{position:absolute;left:100px;top:84px}
 .lh.ce{left:0;right:0;text-align:center}
 .lk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
-.lt{margin-top:6px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+.lt{margin-top:6px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000;word-break:keep-all}
 .opt.on .lh{animation:fin .9s var(--io) .1s both}
 
-/* C: 목표 한 줄씩 */
-#c .cl{position:absolute;left:80px;right:80px;top:300px;display:flex;flex-direction:column}
-#c .cr{display:flex;align-items:center;justify-content:space-between;height:220px;border-top:1px solid var(--line)}
-#c .cr:last-child{border-bottom:1px solid var(--line)}
-#c .cg{font-size:48px;font-weight:500;letter-spacing:-0.03em;color:#C3C9D2;transition:color .6s var(--io)}
-#c .cg b{font-weight:700}
-#c .cv{width:420px;text-align:right;opacity:0;transition:opacity .35s}
-#c .cv p{font-size:20px;font-weight:600;color:var(--ink2)}
-#c .cv strong{display:block;margin-top:4px;font-size:72px;font-weight:700;line-height:1;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-#c .cv small{display:block;margin-top:8px;font-size:17px;font-weight:500;color:var(--ink3)}
-#c.k1 .cr[data-k="1"] .cg,#c.k2 .cr[data-k="2"] .cg,#c.k3 .cr[data-k="3"] .cg{color:var(--ink)}
-#c.k1 .cr[data-k="1"] .cv,#c.k2 .cr[data-k="2"] .cv,#c.k3 .cr[data-k="3"] .cv{opacity:1;transition:opacity .8s var(--io) .25s}
-#c .cg b{transition:color .6s}
-#c.k2 .cr[data-k="2"] .cg b{color:var(--bl)}
-
-/* D: 폰 두 대 */
-.ph{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 24px 40px rgba(14,26,43,.16))}
+/* 폰(15쪽과 같은 틀) */
+.ph{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 18px 30px rgba(14,26,43,.13))}
 .ph .scr{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%}
-.ph .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ph .frm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#d .dp{position:absolute;left:0;right:0;top:270px;bottom:50px;display:flex;justify-content:center;align-items:flex-end;gap:80px}
-#d .da,#d .df{display:flex;flex-direction:column;align-items:center}
-#d .dl{font-size:20px;font-weight:600;color:var(--ink3);margin-bottom:16px}
-#d .df .dl{color:var(--ink)}
-#d .da .ph{height:500px}
-#d .df .ph{height:700px}
-#d .da{opacity:0}
-#d.on .da{animation:fin .9s var(--io) .35s both}
-#d .dn{margin-top:22px;text-align:center}
-#d .dn span{display:block;font-size:18px;font-weight:600;color:var(--ink3)}
-#d .dn strong{display:block;margin-top:4px;font-size:44px;font-weight:700;color:var(--gr);font-variant-numeric:tabular-nums}
-#d .dr{display:flex;flex-direction:column;gap:44px;padding-bottom:40px;width:300px}
-#d .dr p{font-size:20px;font-weight:600;color:var(--ink2)}
-#d .dr strong{display:block;margin-top:4px;font-size:64px;font-weight:700;line-height:1;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-#d .dr div:last-child strong{color:var(--bl)}
-#d .dr small{display:block;margin-top:8px;font-size:17px;font-weight:500;color:var(--ink3)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
-</style></head><body><div class="stage"><div class="slide"><div class="tabs"><button type="button">A 스크린 결론</button><button type="button">B 같은 문장, 끝말만</button><button type="button">C 목표 한 줄씩</button><button type="button">D 화면 두 장</button></div><p class="hint">Enter 다음 단계 · ←→ 시안 바꾸기</p>
-<div class="opt dark" id="a" data-last="1"><div class="tbg"></div><div class="tlx">
-<i class="tlp" style="left:290px;top:123px;width:159px;height:61px;background-position:-290px -123px;--ld:.15s"></i><i class="tlp" style="left:881px;top:118px;width:142px;height:64px;background-position:-881px -118px;--ld:.21s"></i><i class="tlp" style="left:1456px;top:116px;width:157px;height:63px;background-position:-1456px -116px;--ld:.27s"></i><i class="tlp" style="left:145px;top:15px;width:187px;height:72px;background-position:-145px -15px;--ld:.18s"></i><i class="tlp" style="left:863px;top:12px;width:162px;height:72px;background-position:-863px -12px;--ld:.24s"></i><i class="tlp" style="left:1556px;top:9px;width:184px;height:72px;background-position:-1556px -9px;--ld:.3s"></i></div>
-<div class="tbm"><i style="clip-path:polygon(330px 162px,410px 162px,900px 680px,560px 680px)"></i><i style="clip-path:polygon(915px 160px,990px 160px,1220px 700px,700px 700px)"></i><i style="clip-path:polygon(1500px 157px,1575px 157px,1360px 680px,1020px 680px)"></i></div><div class="tgl"></div><div class="scn"><p class="sk">프로젝트 목표 달성</p><h1 class="sh">스페셜관의 차이를 인지하고,<br>비교해서 고를 수 있게 됨</h1><div class="sn st1"><div style="--d:0.00s"><p>같은 미션 성공률</p><strong><b data-to="68">68</b>%</strong><small>As-Is 43%</small></div><div style="--d:0.12s"><p>같은 미션 시간</p><strong><b data-to="22">22</b>초</strong><small>As-Is 40초</small></div><div style="--d:0.24s"><p>스페셜관 골라 예매</p><strong><b data-to="100">100</b>%</strong><small>15명 중 15명</small></div></div></div></div><div class="opt dark" id="b" data-last="2"><div class="tbg"></div><div class="tlx">
-<i class="tlp" style="left:290px;top:123px;width:159px;height:61px;background-position:-290px -123px;--ld:.15s"></i><i class="tlp" style="left:881px;top:118px;width:142px;height:64px;background-position:-881px -118px;--ld:.21s"></i><i class="tlp" style="left:1456px;top:116px;width:157px;height:63px;background-position:-1456px -116px;--ld:.27s"></i><i class="tlp" style="left:145px;top:15px;width:187px;height:72px;background-position:-145px -15px;--ld:.18s"></i><i class="tlp" style="left:863px;top:12px;width:162px;height:72px;background-position:-863px -12px;--ld:.24s"></i><i class="tlp" style="left:1556px;top:9px;width:184px;height:72px;background-position:-1556px -9px;--ld:.3s"></i></div>
-<div class="tbm"><i style="clip-path:polygon(330px 162px,410px 162px,900px 680px,560px 680px)"></i><i style="clip-path:polygon(915px 160px,990px 160px,1220px 700px,700px 700px)"></i><i style="clip-path:polygon(1500px 157px,1575px 157px,1360px 680px,1020px 680px)"></i></div><div class="tgl"></div><div class="scn bq"><p class="sk"><span class="k0">프로젝트 목표</span><span class="k1">프로젝트 목표 달성</span></p><p class="gq"><span class="gl">영화 탐색과 예매의 과정에서</span><span class="gl">사용자가 <b>스페셜관의 차이</b>를 인지하고,</span><span class="gl">비교해서 고를 수 있게 <span class="sw"><span class="e0">합니다</span><span class="e1">됐습니다</span></span></span></p></div><div class="bshade"></div><div class="bn st2"><div style="--d:0.00s"><p>같은 미션 성공률</p><strong><b data-to="68">68</b>%</strong><small>As-Is 43%</small></div><div style="--d:0.12s"><p>같은 미션 시간</p><strong><b data-to="22">22</b>초</strong><small>As-Is 40초</small></div><div style="--d:0.24s"><p>스페셜관 골라 예매</p><strong><b data-to="100">100</b>%</strong><small>15명 중 15명</small></div></div></div><div class="opt" id="c" data-last="3"><div class="lh"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">목표 세 부분을 모두 이룸</h1></div><div class="cl"><div class="cr" data-k="1"><p class="cg">영화 탐색과 예매의 과정에서</p><div class="cv"><p>같은 미션 성공률</p><strong><b data-to="68">68</b>%</strong><small>As-Is 43%</small></div></div><div class="cr" data-k="2"><p class="cg">사용자가 <b>스페셜관의 차이</b>를 인지하고,</p><div class="cv"><p>스페셜관 골라 예매</p><strong><b data-to="100">100</b>%</strong><small>15명 중 15명</small></div></div><div class="cr" data-k="3"><p class="cg">비교해서 고를 수 있게</p><div class="cv"><p>데이트 관 고르기</p><strong><b data-to="93">93</b>%</strong><small>15명 중 14명</small></div></div></div></div><div class="opt" id="d" data-last="1"><div class="lh ce"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="dp"><div class="da"><p class="dl">As-Is</p><div class="ph"><div class="scr"><img src="tp/s1.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="dn"><span>같은 미션 성공률</span><strong>43%</strong></p></div><div class="df st1"><p class="dl">최종 개선안</p><div class="ph"><div class="scr"><img src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div></div><div class="dr st1"><div style="--d:0.25s"><p>같은 미션 성공률</p><strong><b data-to="68">68</b>%</strong><small>As-Is 43%</small></div><div style="--d:0.37s"><p>같은 미션 시간</p><strong><b data-to="22">22</b>초</strong><small>As-Is 40초</small></div><div style="--d:0.49s"><p>스페셜관 골라 예매</p><strong><b data-to="100">100</b>%</strong><small>15명 중 15명</small></div></div></div></div>
-</div></div><script>
+
+/* 공통 글: 묶음 이름 · 화면 이름 · 설명 */
+.gn{font-size:26px;font-weight:600;line-height:1.3;color:var(--ink);letter-spacing:-0.02em}
+.pl{height:26px;margin-bottom:12px;font-size:17px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.pf .pl{font-size:18px;font-weight:700;color:var(--bl)}
+.pc{margin-top:16px;font-size:19px;font-weight:500;line-height:1.4;color:var(--ink3);word-break:keep-all}
+.pf .pc{color:var(--ink2);font-weight:600}
+
+/* A */
+#a .ag{position:absolute;left:110px;right:110px;top:246px;display:flex;justify-content:space-between}
+#a .ac{width:540px;opacity:0}
+#a.on .ac{animation:fup .9s var(--eo) calc(.35s + var(--d)) both}
+#a .gn{padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid #E1E4E8}
+#a .pr{display:flex;align-items:flex-end;gap:20px}
+#a .pa{width:236px}
+#a .pf{width:284px}
+#a .pa .ph{transition:filter .8s var(--io),opacity .8s var(--io)}
+#a.k1 .pa .ph{opacity:.55}
+#a .st1{opacity:0;transition:opacity .3s}
+#a.k1 .st1{opacity:1;transition:opacity .8s var(--io) var(--d)}
+
+/* B */
+#b .lh.bl{left:100px;top:96px;width:640px}
+#b .lt{font-size:52px}
+#b .bls{position:absolute;left:100px;top:420px;width:600px;list-style:none}
+#b .bls li{padding:26px 0;border-top:1px solid #E1E4E8;cursor:pointer}
+#b .bls li:last-child{border-bottom:1px solid #E1E4E8}
+#b .bls .gn{color:#C3C9D2;transition:color .4s}
+#b .bls .bc{margin-top:8px;font-size:20px;font-weight:500;line-height:1.4;color:var(--ink2);opacity:0;height:0;overflow:hidden;transition:opacity .4s}
+#b .bls li.cur .gn{color:var(--ink)}
+#b .bls li.cur .bc{opacity:1;height:28px;transition:opacity .6s var(--io) .1s}
+#b.on .bls{animation:fin .9s var(--io) .3s both}
+#b .bp{position:absolute;left:820px;right:100px;top:130px;bottom:60px}
+#b .bpair{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:46px;opacity:0;transition:opacity .3s}
+#b .bpair.cur{opacity:1;transition:opacity .7s var(--io) .2s}
+#b .pa{width:300px}
+#b .pf{width:380px}
+#b .pf .ph{filter:drop-shadow(0 26px 44px rgba(14,26,43,.2))}
+
+/* C */
+#c .cg{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:110px}
+#c .cc{width:312px;opacity:0}
+#c.on .cc{animation:fup .9s var(--eo) .35s both}
+#c.on .cc:nth-child(2){animation-delay:.45s}
+#c.on .cc:nth-child(3){animation-delay:.55s}
+#c .gn{text-align:center;margin-bottom:14px}
+#c .pl,#c .pc{position:relative;text-align:center}
+#c .pc{height:28px;color:var(--ink2);font-weight:600}
+#c .pl span,#c .pc span{position:absolute;left:0;right:0;transition:opacity .3s}
+#c .pl .x1{color:var(--bl);font-weight:700;font-size:18px}
+#c .x1,#c .scr .i1{opacity:0;transition:opacity .3s}
+#c .scr img{transition:opacity .3s}
+#c.k1 .x0,#c.k1 .scr .i0{opacity:0}
+#c.k1 .x1,#c.k1 .scr .i1{opacity:1;transition:opacity .8s var(--io) .3s}
+</style></head><body><div class="stage"><div class="slide"><div class="tabs"><button type="button">A 세 짝 나란히</button><button type="button">B 한 짝씩 크게</button><button type="button">C 같은 자리에서 바꿔 보기</button></div><p class="hint">Enter 다음 단계 · ←→ 시안 바꾸기</p>
+<div class="opt" id="a" data-last="1"><div class="lh ce"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="ag"><div class="ac" style="--d:0.0s"><p class="gn">영화 탐색</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에 스페셜관 정보 없음</p></div><div class="pf st1" style="--d:0.10s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에서 스페셜관 추천 영화 확인</p></div></div></div><div class="ac" style="--d:0.1s"><p class="gn">스페셜관 차이 인지</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">메뉴 안쪽에만 스페셜관 소개</p></div><div class="pf st1" style="--d:0.22s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">관마다 특징 · 차이 확인</p></div></div></div><div class="ac" style="--d:0.2s"><p class="gn">비교해서 선택</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">영화관을 하나씩 골라 확인</p></div><div class="pf st1" style="--d:0.34s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">두 영화관 회차를 나란히 비교</p></div></div></div></div></div><div class="opt" id="b" data-last="2"><div class="lh bl"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><ul class="bls"><li data-i="0"><p class="gn">영화 탐색</p><p class="bc">홈에서 스페셜관 추천 영화 확인</p></li><li data-i="1"><p class="gn">스페셜관 차이 인지</p><p class="bc">관마다 특징 · 차이 확인</p></li><li data-i="2"><p class="gn">비교해서 선택</p><p class="bc">두 영화관 회차를 나란히 비교</p></li></ul><div class="bp"><div class="bpair" data-i="0"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에 스페셜관 정보 없음</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에서 스페셜관 추천 영화 확인</p></div></div><div class="bpair" data-i="1"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">메뉴 안쪽에만 스페셜관 소개</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">관마다 특징 · 차이 확인</p></div></div><div class="bpair" data-i="2"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">영화관을 하나씩 골라 확인</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">두 영화관 회차를 나란히 비교</p></div></div></div></div><div class="opt" id="c" data-last="1"><div class="lh ce"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="cg"><div class="cc"><p class="gn">영화 탐색</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""><img class="i1" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">홈에 스페셜관 정보 없음</span><span class="x1">홈에서 스페셜관 추천 영화 확인</span></p></div><div class="cc"><p class="gn">스페셜관 차이 인지</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""><img class="i1" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">메뉴 안쪽에만 스페셜관 소개</span><span class="x1">관마다 특징 · 차이 확인</span></p></div><div class="cc"><p class="gn">비교해서 선택</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""><img class="i1" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">영화관을 하나씩 골라 확인</span><span class="x1">두 영화관 회차를 나란히 비교</span></p></div></div></div></div></div><script>
 var T=[].slice.call(document.querySelectorAll('.tabs button')),O=[].slice.call(document.querySelectorAll('.opt')),cur=0,k=0,tm=[];
 function eo(t){return 1-Math.pow(1-t,3);}
 function cnt(scope){[].forEach.call(scope,function(el){var to=+el.dataset.to;el.textContent='0';var t0=performance.now()+250;(function f(n){var t=Math.max(0,Math.min(1,(n-t0)/1000));el.textContent=Math.round(to*eo(t));if(t<1)requestAnimationFrame(f);})(performance.now());});}
 function setK(n){var o=O[cur],last=+o.dataset.last;n=Math.max(0,Math.min(last,n));if(n===k&&o.classList.contains('k'+n))return;var up=n>k;k=n;
-  for(var i=1;i<=3;i++)o.classList.toggle('k'+i,o.id==='c'?i===k:i<=k);
-  if(o.id==='c'){for(var j=1;j<=k;j++)o.classList.add('k'+j);}
-  if(up){var sel=o.id==='c'?'.cr[data-k="'+k+'"] [data-to]':(o.id==='b'&&k<2?'':'.st'+k+' [data-to]');if(sel)cnt(o.querySelectorAll(sel));}}
-function show(i){i=(i+O.length)%O.length;O.forEach(function(o,j){o.classList.toggle('on',j===i);o.classList.remove('k1','k2','k3');});T.forEach(function(t,j){t.classList.toggle('on',j===i);});
+  for(var i=1;i<=3;i++)o.classList.toggle('k'+i,i<=k);
+  if(o.id==='b')bset(k);}
+function bset(n){var o=document.getElementById('b');[].forEach.call(o.querySelectorAll('[data-i]'),function(e){e.classList.toggle('cur',+e.dataset.i===n);});}
+[].forEach.call(document.querySelectorAll('#b .bls li'),function(li){li.onclick=function(){if(O[cur].id==='b')setK(+li.dataset.i);};});
+function show(i){i=(i+O.length)%O.length;O.forEach(function(o,j){o.classList.toggle('on',j===i);o.classList.remove('k1','k2','k3');});bset(0);T.forEach(function(t,j){t.classList.toggle('on',j===i);});
   document.documentElement.classList.toggle('dk',O[i].classList.contains('dark'));history.replaceState(null,'','#'+O[i].id);cur=i;k=0;
-  tm.forEach(clearTimeout);tm=[];if(O[i].id==='a'||O[i].id==='d')tm.push(setTimeout(function(){if(cur===i&&k===0)setK(1);},O[i].id==='a'?2600:1300));}
+  tm.forEach(clearTimeout);tm=[];if(O[i].id==='a')tm.push(setTimeout(function(){if(cur===i&&k===0)setK(1);},1800));}
 T.forEach(function(t,j){t.onclick=function(){show(j);t.blur();};});
 addEventListener('keydown',function(e){if(['Enter','ArrowDown',' ','PageDown'].indexOf(e.key)>-1){e.preventDefault();setK(k+1);}else if(['ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();setK(k-1);}
   else if(e.key==='ArrowRight'){show(cur+1);}else if(e.key==='ArrowLeft'){show(cur-1);}});

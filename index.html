@@ -1880,7 +1880,7 @@ var OPG=(function(){var J=36.6,F=36.1,st=2,raf=0,v0=null;
   function on(v,d){if(d<=0||v!==v0||st===2)return false;st=2;v.volume=1;try{if(v.currentTime<J)v.currentTime=J;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});return true;}
   function off(){cancelAnimationFrame(raf);}
   return {arm:arm,done:done,on:on,off:off};})();
-function go(d){
+function go(d){if(window.MRS_PING)MRS_PING(d);   /* 포트폴리오 허기에 지금 장 알림(12-16 HPP4 요청, mob/base.js) */
   if(root.classList.contains('ivopen'))return;
   var cs=step?scenes[step-1]:null;
   if(cs&&cs.op&&OPG.on(cs.op,d))return;
@@ -2079,8 +2079,8 @@ ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
   new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();})();});
 fit();addEventListener('resize',fit);
 /* 모바일 판(12-16 PM4) · 장 안 다른 페이지(iframe)가 부르는 창구: 장 넘김 · 장 이동 · 메뉴 장 목록 */
-window.DECK={go:go,sw:sw,ctGo:ctGo,ddOpen:ddOpen,ddClose:ddClose,step:function(){return step;},N:N,scenes:scenes};
+window.DECK={go:go,sw:sw,ctGo:ctGo,ddOpen:ddOpen,ddClose:ddClose,step:function(){return step;},N:N,scenes:scenes,PG:PG};
 })();
 </script>
-<script src="mob/base.js?v=9"></script><!-- 모바일 판 바탕(12-16 PM4): 폰이면 mob/base.css · mob/<장>.css · mob/<장>.js를 받음. 데스크톱은 아무것도 안 받음 -->
+<script src="mob/base.js?v=10"></script><!-- 모바일 판 바탕(12-16 PM4): 폰이면 mob/base.css · mob/<장>.css · mob/<장>.js를 받음. 데스크톱은 아무것도 안 받음 -->
 </body></html>

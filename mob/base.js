@@ -12,7 +12,7 @@
   function mark(){SC.forEach(function(s){s.classList.toggle('mr',getComputedStyle(s).getPropertyValue('--mready').trim()==='1');});sync();}
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));}
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||9);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||10);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}
@@ -32,4 +32,23 @@
     var D=window.DECK;if(!D)return;if(document.querySelector('.ctn').classList.contains('dd'))D.ddClose();else D.ddOpen(i);},true);
   addEventListener('resize',apply);addEventListener('orientationchange',function(){setTimeout(apply,250);});
   apply();setTimeout(center,300);
+})();
+
+/* 포트폴리오(바깥 창)에 지금 보는 장 알림 — 12-16 사용자 "허기가 내가 웹에서 보는 화면도 설명해주게" · HPP4 요청.
+   장이 바뀔 때 · 장 안 단계가 바뀔 때 · 처음 한 번 · 바깥이 {mrs:'ask'}를 보낼 때 parent.postMessage({mrs:'scene',n,id,title,step,text}).
+   23장 엔딩 크레딧은 참가자 실명이 있어 text 빈 값. 결과 보기 창 글은 넣지 않음(장 글만). 17장은 비교 페이지에서 고른 기능 · 설명을 넣음 */
+(function(){
+  if(window.parent===window)return;
+  var last=null,stp=0,tm=0;
+  function cur(){var D=window.DECK;if(!D)return null;var n=D.step();return n?{n:n,el:D.scenes[n-1].el}:{n:0,el:null};}
+  function txt(c){if(!c.el||c.el.id==='send')return '';var t=c.el.innerText||'';
+    if(c.el.id==='sfn'){try{var d=c.el.querySelector('.fnif').contentDocument,o=d.querySelector('.sc.on');t=(o?'고른 기능: '+o.innerText+'\n':'')+[].map.call(d.querySelectorAll('.side-t'),function(x){return x.innerText;}).join('\n');}catch(e){}}
+    return t.replace(/\s+/g,' ').trim().slice(0,800);}
+  function send(){var c=cur();if(!c)return;var D=window.DECK;
+    try{parent.postMessage({mrs:'scene',n:c.n,id:c.el?c.el.id:'',title:c.n?(D.PG[c.n-1]||''):'',step:stp,text:txt(c)},'*');}catch(e){}}
+  function later(){clearTimeout(tm);tm=setTimeout(send,700);}
+  window.MRS_PING=function(d){var c0=cur();if(!c0)return;var n0=c0.n;setTimeout(function(){var c=cur();if(c.n===n0){stp=Math.max(0,stp+(d>0?1:-1));}else{stp=0;}last=c.n;later();},0);};
+  new MutationObserver(function(){var c=cur();if(c&&c.n!==last){last=c.n;stp=0;later();}}).observe(document.getElementById('slide'),{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('message',function(e){var m=e.data;if(m&&m.ns==='cmpembed'&&m.ev==='run')later();if(m&&m.mrs==='ask')send();});
+  setTimeout(function(){var c=cur();last=c?c.n:null;send();},1200);
 })();

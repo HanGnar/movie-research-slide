@@ -7,11 +7,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;600&display=swap">
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('em');</script>
 <style>
 :root{--w:#F4F1EA;--g1:#A39E94;--g2:#77726A;--g3:#55514B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#F9FAFB;transition:background 1.6s cubic-bezier(.4,0,.2,1)}
 body.dark{background:#050505}
+/* 발표 웹 안(?embed): 첫 화면 없이 검정에서 바로 시작(12-16 사용자 "설명 페이지 빼고 전 장에서 Enter 누르면 나오게") */
+html.em,html.em body{background:#050505}html.em .gate{display:none}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--w);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;cursor:default}
 body.run{cursor:none}
 .serif{font-family:'Noto Serif KR',serif;letter-spacing:-.02em}
@@ -335,6 +338,7 @@ document.fonts.ready.then(measure);
 const EMBED=Q.has('embed');
 addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;
   if(m==='start'){if(!running)start(0);}else if(m==='pause'){running?togglePause():start(0);}else if(m==='restart'){if(running)restart();}else if(m==='reset'){reset();}});
+if(EMBED)parent.postMessage({ec:'ready'},'*');
 if(EMBED)addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();parent.postMessage({ec:'back'},'*');}});
 /* 미리보기: ?silent&t=90 → 소리 없이 90초부터 바로 */
 if(Q.has('silent'))start(+Q.get('t')||0);

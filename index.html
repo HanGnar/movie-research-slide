@@ -209,7 +209,8 @@ html.rtopen #srt .rtd{opacity:1;transform:none;transition:opacity .5s ease .08s,
 #srt .rtdb{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;padding-top:34px;min-height:0}
 #srt .rtx{margin-top:16px;font-size:20px;font-weight:500;line-height:1.75;color:#3B4758;word-break:keep-all}
 /* 23 엔딩 크레딧(#send): 크레딧 화면이 장 전체, 상영 중에는 쪽 메뉴를 숨김 */
-#send .ecf{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block;background:#F9FAFB}
+#send{background:#050505}
+#send .ecf{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block;background:#050505}
 html.ecrun .pgn,html.ecrun .pgb,html.ecrun .ctn{opacity:0!important;pointer-events:none!important;transition:opacity .6s ease}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 .blk{display:flex;flex-direction:column;gap:28px;height:420px}
@@ -1340,7 +1341,7 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 </div>
 <!-- /sfin -->
 
-<!-- ── 23 엔딩 크레딧(#send, PM5 12-16): 엔딩 크레딧 아티팩트(까치기동대) 그대로 credit/index.html을 iframe으로. 첫 화면(밝은 바탕)에서 Enter → 상영 시작(덱이 postMessage 'start'), Space 멈춤 · R 처음부터, 장을 떠나면 'reset'. 음악은 유튜브 zO67eQ57Nmg를 크레딧 안에서 틂(곡 파일은 올리지 않음) ── -->
+<!-- ── 23 엔딩 크레딧(#send, PM5 12-16): 엔딩 크레딧 아티팩트(까치기동대) 그대로 credit/index.html을 iframe으로. 첫 설명 화면 없이 22에서 Enter로 넘어오면 바로 상영(덱이 postMessage 'start'), Space 멈춤 · R 처음부터, 장을 떠나면 'reset'. 음악은 유튜브 zO67eQ57Nmg를 크레딧 안에서 틂(곡 파일은 올리지 않음) ── -->
 <div class="scene hide" id="send"><iframe class="ecf" data-lz="credit/index.html?embed=1" allow="autoplay; fullscreen" title="엔딩 크레딧"></iframe></div>
 <!-- /send -->
 
@@ -1360,7 +1361,7 @@ var EC={el:document.getElementById('send'),run:false,
   post:function(m){var f=this.el&&this.el.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({ec:m},'*');}catch(e){}},
   go:function(){this.run=true;root.classList.add('ecrun');this.post('start');},
   off:function(){if(this.run)this.post('reset');this.run=false;root.classList.remove('ecrun');}};
-addEventListener('message',function(e){if(e.data&&e.data.ec==='back')go(-1);});
+addEventListener('message',function(e){if(!e.data)return;if(e.data.ec==='back')go(-1);else if(e.data.ec==='ready'&&EC.run)EC.post('start');});
 var scenes=[].slice.call(document.querySelectorAll('.scene')).map(function(el){
   return {el:el,cards:[].slice.call(el.querySelectorAll('.card')),dark:el.classList.contains('op')||el.classList.contains('hook')||el.classList.contains('smx'),sm:el.id==='s4',op:el.querySelector('.opv')};});
 var N=scenes.length,step=0,T=[];
@@ -1822,6 +1823,7 @@ function play(s,wait){
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
   later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
   if(s.sm&&SM)later(function(){SM.start();},wait+200);
+  if(EC.el&&s.el===EC.el)later(function(){EC.go();},wait+200);
 }
 // 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
 function restore(s,wait){

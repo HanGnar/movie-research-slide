@@ -1260,16 +1260,16 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 <div class="cntw">
 <table class="cnit"><thead><tr><th>사용성 테스트</th><th>1차</th><th>3차</th></tr></thead><tbody>
 <tr data-k="1"><td class="rh"><i>영화 탐색</i>‘숀 더 쉽’ 찾기 성공률 · 걸린 시간</td><td>76%<em>40초</em></td><td class="f">92%<em>11초</em></td></tr>
-<tr data-k="2"><td class="rh"><i>영화 예매</i>상영 확인 · 회차 · 좌석 선택 평균</td><td>44%<em>38초</em></td><td class="f">79%<em>24초</em></td></tr>
-<tr data-k="3"><td class="rh"><i>스페셜관 비교</i>헛누름 · 체감 쉬움</td><td>26.2회<em>3.5 / 5</em></td><td class="f">1.6회<em>4.5 / 5</em></td></tr>
+<tr data-k="1"><td class="rh"><i>영화 예매</i>상영 확인 · 회차 · 좌석 선택 평균</td><td>44%<em>38초</em></td><td class="f">79%<em>24초</em></td></tr>
+<tr data-k="1"><td class="rh"><i>스페셜관 비교</i>헛누름 · 체감 쉬움</td><td>26.2회<em>3.5 / 5</em></td><td class="f">1.6회<em>4.5 / 5</em></td></tr>
 </tbody></table>
 <table class="cnit cnsv"><thead><tr><th>사후 설문 · 참가자 의견</th></tr></thead><tbody>
-<tr data-k="4"><td class="rh"><i>인지</i>15명 중 7명이 스페셜관별 화면 · 음향 · 좌석 정보를 비교할 수 있었다고 답함<q>스페셜관 각각의 장점 및 특징이 있어서 좋음</q></td></tr>
-<tr data-k="4"><td class="rh"><i>비교</i>15명 중 11명이 스페셜관 정보를 비교해서 관을 고름<q>스페셜관을 클릭하면 바로 하단에 관련 정보를 바로 확인할 수 있게 배치해서 편한 것 같다</q></td></tr>
-<tr data-k="4"><td class="rh"><i>선택</i>비교 정보가 관을 고르는 데 도움이 됐다는 응답 5점 중 4.7점<q>스페셜관 특징이 한줄요약되어있어서 좋음</q></td></tr>
+<tr data-k="2"><td class="rh"><i>인지</i>15명 중 7명이 스페셜관별 화면 · 음향 · 좌석 정보를 비교할 수 있었다고 답함<q>스페셜관 각각의 장점 및 특징이 있어서 좋음</q></td></tr>
+<tr data-k="2"><td class="rh"><i>비교</i>15명 중 11명이 스페셜관 정보를 비교해서 관을 고름<q>스페셜관을 클릭하면 바로 하단에 관련 정보를 바로 확인할 수 있게 배치해서 편한 것 같다</q></td></tr>
+<tr data-k="2"><td class="rh"><i>선택</i>비교 정보가 관을 고르는 데 도움이 됐다는 응답 5점 중 4.7점<q>스페셜관 특징이 한줄요약되어있어서 좋음</q></td></tr>
 </tbody></table>
 </div></div>
-<div class="cnr"><div class="cnph"><div class="cnsc"><img src="fn/home.webp" alt="" data-k="1"><img src="fn/f41.webp" alt="" data-k="2"><img src="fn/f1k.webp" alt="" data-k="3"><img src="fn/f9.webp" alt="" data-k="4">
+<div class="cnr"><div class="cnph"><div class="cnsc"><img src="fn/home.webp" alt="" data-s="0"><img src="fn/f41.webp" alt="" data-s="1"><img src="fn/f1k.webp" alt="" data-s="2"><img src="fn/f9.webp" alt="" data-s="3">
 <svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="cnm"><rect width="390" height="845" fill="#fff"/><rect class="cnr0" x="0" y="0" width="0" height="0" rx="10" fill="#000"/></mask></defs><rect class="cndim" width="390" height="845" mask="url(#cnm)"/><rect class="cnbx cnr0" x="0" y="0" width="0" height="0" rx="10"/></svg>
 </div><img class="cnfr" src="tp/frame.webp" alt=""></div></div>
 </div>
@@ -1383,13 +1383,15 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
   function reset(){sc.classList.add('mvn');k=-1;tA=0;dA=0;tB=0;dB=0;gF=1;fd=false;drag=null;P.forEach(function(p){p.ox=p.oy=0;p.lift=0;p.hov=0;p.el.classList.remove('drag');});q1.classList.remove('on','out');q2.classList.remove('on');draw();void sc.offsetWidth;sc.classList.remove('mvn');}
   return {set:set,reset:reset,get k(){return k;},last:2,el:sc};})();
 // 20 프로젝트 결론(12-16): k 0 표 전체 · 1 영화 탐색 · 2 영화 예매 · 3 스페셜관 비교 · 4 사후 설문(줄 강조 + 폰 화면 상자). from(r) = 19 표 자리(r, 1920 기준)에서 흰 상자로 이어받아 20 표 자리로 줄어든 뒤 표 내용이 나타남
-var CN=(function(){var sc=document.getElementById('scn');if(!sc)return null;var tb=sc.querySelector('.cntw'),scr=sc.querySelector('.cnsc'),g=sc.querySelector('.cng'),k=0,tm=[];
-  var BX={1:[12,104,366,50],2:[8,398,374,350],3:[12,333,366,98],4:[14,596,362,94]};
+var CN=(function(){var sc=document.getElementById('scn');if(!sc)return null;var tb=sc.querySelector('.cntw'),scr=sc.querySelector('.cnsc'),g=sc.querySelector('.cng'),k=0,tm=[],cy=null;
+  /* 12-16 PM2 사용자 '사용성 테스트도 하나하나 찝지 말고 사후 설문처럼 한 번에, 인터랙션 2번 안에': Enter 1 = 사용성 테스트 세 줄 한꺼번에(폰은 세 화면을 2.4초마다 돌아가며 상자 표시) · Enter 2 = 사후 설문 세 줄 */
+  var BX=[[12,104,366,50],[8,398,374,350],[12,333,366,98],[14,596,362,94]];
   function clr(){tm.forEach(clearTimeout);tm=[];}
-  function set(n,instant){k=n;if(instant)sc.classList.add('cnn');
+  function sh(i){[].forEach.call(scr.querySelectorAll('img'),function(im){im.classList.toggle('on',+im.dataset.s===i);});var b=BX[i];[].forEach.call(scr.querySelectorAll('.cnr0'),function(r){r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]);r.setAttribute('height',b[3]);});}
+  function set(n,instant){k=n;if(instant)sc.classList.add('cnn');clearInterval(cy);cy=null;
     tb.classList.toggle('focus',n>0);[].forEach.call(tb.querySelectorAll('tr[data-k]'),function(r){r.classList.toggle('on',+r.dataset.k===n);});
-    [].forEach.call(scr.querySelectorAll('img'),function(im){im.classList.toggle('on',+im.dataset.k===(n||1));});
-    scr.classList.toggle('show',n>0);if(n>0){var b=BX[n];[].forEach.call(scr.querySelectorAll('.cnr0'),function(r){r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]);r.setAttribute('height',b[3]);});}
+    scr.classList.toggle('show',n>0);
+    if(n===2)sh(3);else{var c=0;sh(0);if(n===1)cy=setInterval(function(){if(sc.classList.contains('hide')){clearInterval(cy);cy=null;return;}c=(c+1)%3;sh(c);},2400);}
     if(instant){void sc.offsetWidth;sc.classList.remove('cnn');}}
   function off(){clr();sc.classList.remove('gm');var st=g.style;st.transition='none';st.opacity=0;}
   function from(r){off();sc.classList.add('gm');var sl=document.getElementById('slide'),sr=sl.getBoundingClientRect(),z=sr.width/1920,tr=tb.getBoundingClientRect(),st=g.style;
@@ -1399,7 +1401,7 @@ var CN=(function(){var sc=document.getElementById('scn');if(!sc)return null;var 
     tm.push(setTimeout(function(){sc.classList.remove('gm');},980));
     tm.push(setTimeout(function(){st.transition='opacity .35s ease';st.opacity=0;},1250));}
   set(0,true);
-  return {set:set,from:from,off:off,get k(){return k;},last:4,el:sc,r:null};})();
+  return {set:set,from:from,off:off,get k(){return k;},last:2,el:sc,r:null};})();
 // 10 프로젝트 목표: from(r) = 09 표 자리(r, 1920 기준)에서 흰 상자로 이어받아 스크린(x340–1580 · y260–780)으로 커지고 회색 → 사라짐, 그사이 영화관 사진 · 조명 · 글이 06과 같은 순서로 켜짐
 var GL=(function(){var sc=document.getElementById('sgl');if(!sc)return null;var g=sc.querySelector('.glg'),tm=[];
   function clr(){tm.forEach(clearTimeout);tm=[];}

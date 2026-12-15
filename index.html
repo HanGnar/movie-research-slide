@@ -1055,13 +1055,17 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 html.brief .ctn,html.brief .ctw,html.brief .pgn{display:none!important}
 html.brief #sq>*:not(.bq){display:none!important}
 html.brief #sq .bq{position:absolute;inset:0;display:grid;place-items:center;padding:0 200px}
-html.brief #sq .bq p{margin:0;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-.03em;color:#000;text-align:center;word-break:keep-all}
+html.brief #sq .bq p{margin:0;text-align:center;word-break:keep-all}
+html.brief #sq .bq .bk{font-size:22px;font-weight:600;letter-spacing:-.32px;color:#8c95a3;margin-bottom:14px}   /* 머리말: 20 결론 장 .cnk와 같은 모양 */
+html.brief #sq .bq .bt{font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-.03em;color:#000}
 /* 07 · 17은 원래 들어올 때 한 번에 바뀜 → 짧은 판에서는 앞 장이 옅어지는 동안 옅게부터 나타나게(크기 · 자리는 그대로) */
 html.brief #sq:not(.hide),html.brief #sfn:not(.hide){animation:bfin .7s cubic-bezier(.25,.1,.25,1) .18s both}
-html.brief #sq:not(.hide) .bq p{animation:bfin .9s cubic-bezier(.25,.1,.25,1) .4s both}
+html.brief #sq:not(.hide) .bq .bk{animation:bfin .8s cubic-bezier(.25,.1,.25,1) .35s both}
+html.brief #sq:not(.hide) .bq .bt{animation:bfin .9s cubic-bezier(.25,.1,.25,1) .55s both}
 @keyframes bfin{from{opacity:0}to{opacity:1}}
 html.mob.brief #sq .bq{padding:0 var(--mpad,20px)}
-html.mob.brief #sq .bq p{font-size:24px}
+html.mob.brief #sq .bq .bt{font-size:24px}
+html.mob.brief #sq .bq .bk{font-size:14px;margin-bottom:10px}
 </style></head>
 <body>
 <nav class="ctn" aria-label="카테고리 이동"></nav><nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -1397,7 +1401,7 @@ S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
 var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,8,10,17,18,20];   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
-if(BRIEF){root.classList.add('brief');(function(){var q=document.getElementById('sq');if(q){var b=document.createElement('div');b.className='bq';b.innerHTML='<p>사용자가 특별관의 차이를 비교 및 인지하지 못한다는 문제를 알 수 있음.</p>';q.appendChild(b);}})();}
+if(BRIEF){root.classList.add('brief');(function(){var q=document.getElementById('sq');if(q){var b=document.createElement('div');b.className='bq';b.innerHTML='<div><p class="bk">사용자 리서치 · 소셜 매트릭스 결과</p><p class="bt">사용자가 특별관의 차이를 비교 및 인지하지 못한다는 문제를 알 수 있음.</p></div>';q.appendChild(b);}})();}
 function bNext(s,d){var i;if(d>0){for(i=0;i<BL.length;i++)if(BL[i]>s)return BL[i];return s;}for(i=BL.length-1;i>=0;i--)if(BL[i]<s)return BL[i];return s;}
 /* 23 엔딩 크레딧 조종(PM5 12-16) */
 var EC={el:document.getElementById('send'),run:false,

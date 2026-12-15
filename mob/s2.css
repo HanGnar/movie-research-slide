@@ -1,1 +1,43 @@
-/* #s2 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #s2{--mready:1} */
+/* #s2 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 html.mob #s2 .blk:not(.c3b) .hr:nth-child(1) .hbar{width:160.0px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(2) .hbar{width:70.4px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(3) .hbar{width:64.0px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(4) .hbar{width:25.6px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(5) .hbar{width:12.8px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(6) .hbar{width:12.8px!important}
+html.mob #s2 .c3b .hr:nth-child(1) .hbar{width:165.0px!important}
+html.mob #s2 .c3b .hr:nth-child(2) .hbar{width:72.2px!important}
+html.mob #s2 .c3b .hr:nth-child(3) .hbar{width:85.9px!important}
+#s2{--mready:1} */
+/* 카드 장: 제목 → 카드 셋 세로로 쌓음, 그래프는 폰 폭에 맞게 줄이고 글은 13px 이상 */
+html.mob #s2 .wrap{position:static;inset:auto;max-width:560px;margin:0 auto;padding:6px 0 0;display:flex;flex-direction:column;justify-content:flex-start;gap:20px}
+html.mob #s2 .ttl{font-size:24px;line-height:1.38;word-break:keep-all}
+html.mob #s2 .cards{grid-template-columns:1fr;gap:12px}
+html.mob #s2 .card{padding:24px 18px 22px;border-radius:16px;transform:translateY(40px)}
+html.mob #s2 .card.up{transform:none}
+html.mob #s2 .card h3{font-size:18px;word-break:keep-all}
+html.mob #s2 .body{margin-top:18px}
+html.mob #s2 .cap{font-size:15px;text-align:center;word-break:keep-all}
+html.mob #s2 .blk{height:auto;gap:16px;width:100%}
+/* 1 꺾은선: 그림은 폭에 맞추고 글은 그림 단위를 키워 13px 이상 */
+html.mob #s2 .c4 svg{width:100%;height:auto;overflow:visible}
+html.mob #s2 .c4 .chip text{font-size:21px}
+html.mob #s2 .c4 .note{font-size:21px}
+html.mob #s2 .c4 .yr{font-size:21px}
+/* 2·3 가로 막대(막대 길이 비율 그대로) */
+html.mob #s2 .hb{gap:10px;padding-bottom:0}
+html.mob #s2 .hl{width:86px;font-size:14px}
+html.mob #s2 .hv{margin-left:10px;width:auto;font-size:15px}
+html.mob #s2 .hbar{height:24px}
+html.mob #s2 .c3b .hl{width:86px;font-size:15px}
+html.mob #s2 .c3b .hv{font-size:17px}
+html.mob #s2 .c3b .hbar{height:40px}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(1) .hbar{width:160.0px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(2) .hbar{width:70.4px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(3) .hbar{width:64.0px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(4) .hbar{width:25.6px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(5) .hbar{width:12.8px!important}
+html.mob #s2 .blk:not(.c3b) .hr:nth-child(6) .hbar{width:12.8px!important}
+html.mob #s2 .c3b .hr:nth-child(1) .hbar{width:165.0px!important}
+html.mob #s2 .c3b .hr:nth-child(2) .hbar{width:72.2px!important}
+html.mob #s2 .c3b .hr:nth-child(3) .hbar{width:85.9px!important}
+#s2{--mready:1}

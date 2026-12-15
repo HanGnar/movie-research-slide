@@ -1,1 +1,21 @@
 /* #siv 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #siv{--mready:1} */
+/* 사용자 리서치: 글(머리 · 제목 · 버튼 · 날짜)을 위에 쌓고, 사진 벽은 아래에서 기울어져 흐름. 사진 벽 폭은 고정 px(돌려도 사진 자리 그대로) */
+html.mob #siv{overflow:hidden}
+html.mob #siv .ivr{left:-150px;top:auto;bottom:calc(-430px + max(0px,(100% - 844px)*.6));width:900px;height:900px;gap:12px}
+html.mob #siv .ivt img{border-radius:12px}
+html.mob #siv .ivfade{top:0;bottom:0;background:linear-gradient(180deg,#fff 0,#fff 44%,rgba(255,255,255,.85) 52%,rgba(255,255,255,0) 66%)}
+html.mob #siv .ivl{position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:560px;padding-top:12px;justify-content:flex-start}
+html.mob #siv .ivk{font-size:14px;margin-bottom:12px}
+html.mob #siv .ivl .ttl{font-size:24px;line-height:1.4;word-break:keep-all}
+html.mob #siv .ivbs{margin-top:24px;flex-direction:column;align-items:flex-start;gap:8px}
+html.mob #siv .ivbtn{font-size:15px;padding:10px 14px 10px 18px;gap:8px}
+html.mob #siv .ivm{position:relative;left:auto;bottom:auto;margin-top:18px;font-size:13px;gap:10px;flex-wrap:wrap}
+@media (min-aspect-ratio:1/1){
+  html.mob #siv .ivr{left:46%;top:-300px;bottom:auto}
+  html.mob #siv .ivfade{background:linear-gradient(90deg,#fff 0,#fff 44%,rgba(255,255,255,.85) 52%,rgba(255,255,255,0) 66%)}
+  html.mob #siv .ivl{max-width:48%;padding-top:0}
+  html.mob #siv .ivl .ttl{font-size:20px}
+  html.mob #siv .ivbs{margin-top:14px;flex-direction:row;flex-wrap:wrap}
+  html.mob #siv .ivm{margin-top:12px}
+}
+#siv{--mready:1}

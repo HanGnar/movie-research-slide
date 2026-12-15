@@ -83,6 +83,54 @@ html,body{background:#F1F3F6}
 .ut th.num{text-align:center}
 .ms tbody tr{height:69.6px}
 .ut td.lg{border-bottom:0}
+/* 폰 · 가로 폰: 장 축소를 끄고 장마다 위에서 아래로 쌓음(데스크톱은 이 블록을 받지 않음) */
+@media (max-width:700px),(max-height:500px) and (max-width:950px){
+.wrap{padding:16px 0 32px}
+.frame{width:auto!important;height:auto!important;margin:0 12px;overflow:visible;border-radius:12px}
+.frame+.frame{margin-top:32px}
+.slide{position:static;width:auto;height:auto;transform:none!important;padding:20px 16px 24px;border-radius:12px}
+.hd{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:1.4}
+.hd span{position:static}
+h2{position:static;width:auto;font-size:22px;line-height:1.4;margin-top:14px}
+.desc{position:static;width:auto;font-size:15px;margin-top:10px}
+.card{position:static;width:auto;height:auto;margin-top:18px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card table{height:auto;table-layout:auto}
+.card col{width:auto!important}
+.card tbody tr,.ms tbody tr,.m tbody tr,.cr tbody tr{height:auto!important}
+th,td{font-size:15px;padding:12px 14px}
+th{height:auto;font-size:14px;padding-top:10px;padding-bottom:10px}
+th:first-child,td:first-child{padding-left:16px} th:last-child,td:last-child{padding-right:16px}
+.cr td{padding-top:14px;padding-bottom:14px}
+.ms td.grp{padding-top:12px}
+.ms tr>td:first-child:not(.grp){padding-left:14px}
+.m th.num,.m td.num{padding:10px}
+.nb{font-size:13px;margin-right:8px}
+small,.kv em{font-size:15px}
+.ut table{min-width:620px}
+.ms table{min-width:760px}
+.cr table{min-width:960px}
+.card:not(.ms):not(.cr):not(.m):not(.t3) table{min-width:900px}
+.m table{min-width:960px}
+.t3 table{min-width:900px}
+.br{min-width:150px;gap:12px}
+.br b{width:44px}
+.dl{grid-template-columns:auto 1fr}
+.bx{position:static!important;width:auto!important;height:auto!important;margin-top:16px}
+.bh{height:auto;min-height:44px;padding:10px 16px;font-size:14px}
+.bb{padding:14px 16px 16px;font-size:15px}
+.lab{margin-top:16px}
+.dl2{grid-template-columns:max-content 1fr;column-gap:12px}
+.dl3{grid-template-columns:max-content 1fr;column-gap:12px}
+.b3{height:auto}
+.b3 span{font-size:15px;padding:12px 8px;text-align:center}
+.tk{padding-top:14px}.tk p+p{margin-top:6px}.tk .nb{flex:none;width:auto;margin-right:10px;line-height:inherit}
+.sc{flex-direction:column}
+.scl{width:auto;padding:16px;font-size:15px;border-right:0;border-bottom:1px solid #EEF0F3}
+.scl .lab{margin-top:16px}
+.scr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}
+.scr img{width:100%;height:auto}
+}
+@media (max-height:500px) and (max-width:950px){.scr{grid-template-columns:repeat(6,1fr)}}
 </style></head>
 <body><div class="wrap"><div class="frame"><section class="slide">
 <div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">1차 사용성 테스트 및 아이트래킹</span></div>
@@ -185,7 +233,7 @@ html,body{background:#F1F3F6}
 <tbody><tr><td class="c1"><span class="nb">01</span>영화 찾기</td><td class="num"><b>78%</b></td><td class="kc"><span class="kv"><em>시간</em>39초</span><span class="kv"><em>누른 횟수</em>28.5번 · 최단 4번</span><span class="kv"><em>체감 쉬움</em>2.4 / 5</span><span class="kv"><em>의견</em>검색 못 찾음 8명</span></td><td class="c4">성공률은 높지만 검색을 찾지 못해 영화 목록을 넘기며 찾음 · 성공해도 불편함</td></tr><tr><td class="c1"><span class="nb">02</span>상영 확인</td><td class="num"><b>11%</b></td><td class="kc"><span class="kv"><em>시간</em>53초</span><span class="kv"><em>멈춤</em>1인 2.4회 · 미션 중 최다</span><span class="kv"><em>실패</em>19명 중 13명</span><span class="kv"><em>포기 사유</em>영화관 위치 모름 7명</span></td><td class="c4">지역 이름만으로는 가까운 영화관을 판단하지 못함</td></tr><tr><td class="c1"><span class="nb">03</span>스페셜관 비교</td><td class="num"><b>11%</b></td><td class="kc"><span class="kv"><em>되돌림</em>1인 2.6회 · 미션 중 최다</span><span class="kv"><em>헛누름</em>1인 25회 · 미션 중 최다</span><span class="kv"><em>실패</em>19명 중 16명</span><span class="kv"><em>포기 사유</em>차이 비교 어려움 4명</span></td><td class="c4">스페셜관 정보가 예매 화면에 없어 찾지 못하고, 찾아도 관끼리 비교할 수 없음</td></tr><tr><td class="c1"><span class="nb">04</span>상영 시간 비교</td><td class="num"><b>84%</b></td><td class="kc"><span class="kv"><em>시간</em>19초</span><span class="kv"><em>누른 횟수</em>6번 · 최단 4번</span><span class="kv"><em>체감 쉬움</em>3.8 / 5</span><span class="kv"><em>의견</em>번갈아 보기 편함 3명</span></td><td class="c4">시간표를 번갈아 보는 방식은 익숙해 지금 방식을 유지해도 됨</td></tr><tr><td class="c1"><span class="nb">05</span>좌석 선택</td><td class="num"><b>35%</b></td><td class="kc"><span class="kv"><em>헛누름</em>1인 9.4회 · 좌석 배치도 141회</span><span class="kv"><em>실패</em>20명 중 9명</span><span class="kv"><em>체감 쉬움</em>끝낸 사람 4.5 / 5</span><span class="kv"><em>포기 사유</em>대안 찾는 법 모름 2명</span></td><td class="c4">자리가 없을 때 조건을 유지한 채 다른 영화관 · 회차로 옮기는 방법이 드러나지 않음</td></tr></tbody>
 </table></div>
 </section></div></div><script>
-(function(){function fit(){var s=(document.documentElement.clientWidth-64)/1920;document.documentElement.style.setProperty('--s',s);[].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform='scale('+s+')';});}
+(function(){var M=matchMedia('(max-width:700px),(max-height:500px) and (max-width:950px)');function fit(){var s=(document.documentElement.clientWidth-64)/1920;document.documentElement.style.setProperty('--s',s);[].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform=M.matches?'':'scale('+s+')';});}
 if(/embed/.test(location.search))addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});
 fit();addEventListener('resize',fit);})();
 </script></body></html>

@@ -74,6 +74,37 @@ html,body{background:#F1F3F6}
 .wvs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .wvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wt .lead{margin-bottom:4px}
+/* 폰 · 가로 폰: 장 축소를 끄고 장마다 위에서 아래로 쌓음(데스크톱은 이 블록을 받지 않음) */
+@media (max-width:700px),(max-height:500px) and (max-width:950px){
+.tabs{gap:8px;padding:12px;flex-wrap:wrap}
+.ivbtn{min-height:42px;padding:9px 16px;font-size:15px}
+.pane{padding:4px 0 32px}
+.frame{width:auto!important;height:auto!important;margin:0 12px;overflow:visible;border-radius:12px}
+.frame+.frame{margin-top:32px}
+.slide{position:static;width:auto;height:auto;transform:none!important;padding:20px 16px 24px;border-radius:12px}
+.hd{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:1.4}
+.hd span{position:static}
+h2{position:static;width:auto;font-size:22px;line-height:1.4;margin-top:14px}
+.desc{position:static;width:auto;font-size:15px;margin-top:10px}
+.card{position:static;width:auto;height:auto;margin-top:18px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card table{height:auto;table-layout:auto}
+.card col{width:auto!important}
+.card tbody tr,.ms tbody tr,.cr tbody tr{height:auto!important}
+th,td{font-size:15px;padding:12px 14px}
+th{height:auto;font-size:14px;padding-top:10px;padding-bottom:10px}
+th:first-child,td:first-child{padding-left:16px} th:last-child,td:last-child{padding-right:16px}
+.cr td{padding-top:14px;padding-bottom:14px}
+.ms td.grp{padding-top:12px}
+.ms tr>td:first-child:not(.grp){padding-left:14px}
+.nb{font-size:13px;margin-right:8px}
+small{font-size:15px}
+.ms table{min-width:760px}
+.cr table{min-width:960px}
+.wt table{min-width:660px}
+.wt td{padding-top:20px;padding-bottom:16px}
+.wph{width:180px;height:368px;margin-bottom:16px}
+.dl{grid-template-columns:auto 1fr}
+}
 </style></head>
 <body><div class="tabs"><button class="ivbtn on" type="button" data-i="0">웹 테스트 제작</button><button class="ivbtn" type="button" data-i="1">성공 기준</button><button class="ivbtn" type="button" data-i="2">측정 항목</button></div><div class="pane on"><div class="frame"><section class="slide">
 <div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">웹 테스트 제작</span></div>
@@ -102,8 +133,9 @@ html,body{background:#F1F3F6}
 </section></div></div><script>
 (function(){
 var bs=[].slice.call(document.querySelectorAll('.tabs .ivbtn')),ps=[].slice.call(document.querySelectorAll('.pane'));
+var M=matchMedia('(max-width:700px),(max-height:500px) and (max-width:950px)');
 function fit(){var w=document.documentElement.clientWidth-80,h=document.documentElement.clientHeight-112;var s=Math.min(w/1920,h/1080);document.documentElement.style.setProperty('--s',s);
-  [].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform='scale('+s+')';});}
+  [].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform=M.matches?'':'scale('+s+')';});}
 function vid(){ps.forEach(function(p){[].forEach.call(p.querySelectorAll('video'),function(v){if(p.classList.contains('on')){var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});});}
 function show(i){bs.forEach(function(b,j){b.classList.toggle('on',i===j);});ps.forEach(function(p,j){p.classList.toggle('on',i===j);});scrollTo(0,0);vid();}
 bs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});

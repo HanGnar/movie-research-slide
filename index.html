@@ -173,7 +173,7 @@ html.dark,html.dark body,.dark .slide{background:#000}
 #smv .mvq{top:502px;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 #smv .mvq.on{opacity:1;transform:none}
 #smv .mvq.out{opacity:0;transform:translateY(-24px);transition-duration:.45s,.55s}
-#smv .mq2.on{transition-delay:.55s}
+#smv .mq2.on{transition-delay:.25s}
 #smv.mvn .mvq{transition:none!important}
 
 .hook{overflow:hidden}
@@ -1228,7 +1228,7 @@ var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var d
     if(instant){void sc.offsetWidth;sc.classList.remove('qnt');}}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH);addEventListener('resize',fitH);fitH();
   return {set:set,fit:fitH,get k(){return k;},last:bs.length,el:sc};})();
-// 02 영화관 질문(12-16): k 0 질문 · 1 포스터가 가운데에 쌓였다 화면 전체로 퍼짐 · 2 포스터가 가운데를 비우고 두 번째 질문. 곡선 · 수치는 포폴 발표 웹 장면 2(사진 흩뿌리기)와 같음. 마우스: 시차 · 화면 기울기 · 포스터 들기 · 끌어 옮기기
+// 02 영화관 질문(12-16): 들어오면 포스터가 가운데에 쌓였다 화면 전체로 퍼짐 → Enter 포스터가 가운데를 비우고 첫 질문 → Enter 두 번째 질문으로 바뀜. 곡선 · 수치는 포폴 발표 웹 장면 2(사진 흩뿌리기)와 같음. 마우스: 시차 · 화면 기울기 · 포스터 들기 · 끌어 옮기기
 var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var tl=sc.querySelector('.mvt'),q1=sc.querySelector('.mq1'),q2=sc.querySelector('.mq2'),sl=document.getElementById('slide');
   var W=170,H=252,CX=960,CY=540,NP=28,seed=20261216;function rn(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   function seg(t,a,b){return t<=a?0:t>=b?1:(t-a)/(b-a);}function lerp(a,b,t){return a+(b-a)*t;}function eo3(t){return 1-Math.pow(1-t,3);}
@@ -1236,13 +1236,13 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
   // 자리(12-16 사용자 "우측으로 쏠린 느낌 없이 가운데 느낌"): 후보 40곳 중 가장 먼 곳을 고르는 배치를 6,000판 만들어, 화면 9칸 · 좌우 · 상하마다 포스터가 덮는 넓이가 가장 고른 판을 고정(칸마다 51–57%). [x, y, 기울기]
   var LAY=[[1375,860,-10.1],[1736,341,8.9],[877,165,4.4],[769,698,6.9],[365,779,9.7],[331,194,-4.6],[1165,571,-9.8],[1041,941,7.9],[1821,733,7.0],[217,475,5.7],[1249,237,6.7],[619,438,-4.2],[585,925,10.8],[1576,545,10.5],[818,912,-4.0],[1659,943,-8.2],[201,934,-10.1],[1544,133,5.8],[1050,373,-10.1],[587,206,-8.4],[128,662,-10.0],[1797,176,6.3],[1332,399,5.3],[122,206,10.0],[1501,708,-7.0],[632,592,-4.6],[743,325,8.8],[1109,793,5.0]],pts=LAY.map(function(v){return {x:v[0],y:v[1],r:v[2]};});
   var P=pts.map(function(pt,i){var el=document.createElement('div');el.className='mvp';var im=new Image();im.decoding='async';im.alt='';im.src='mv/p'+(i<10?'0':'')+i+'.jpg?v=2';el.appendChild(im);tl.insertBefore(el,q1);
-    var rot=pt.r,dx=pt.x-CX,dy=pt.y-CY,r=Math.hypot(dx/680,dy/240)||.01,k=Math.sqrt(r*r+1)/r;
+    var rot=pt.r,dx=pt.x-CX,dy=pt.y-CY,r=Math.hypot(dx/800,dy/240)||.01,k=Math.sqrt(r*r+1)/r;
     return {el:el,x:pt.x,y:pt.y,rot:rot,qx:CX+dx*k,qy:CY+dy*k,qr:rot+(rot>0?3:-3)/(r+.5),r0:(rn()-.5)*20,jx:(rn()-.5)*24,jy:(rn()-.5)*16,cv:(i%2?1:-1)*(.5+rn()*.5),d:[8,18,32][i%3],stack:i*.026,dist:Math.hypot(dx,dy),lift:0,hov:0,ox:0,oy:0,z:i};});
   P.slice().sort(function(a,b){return a.dist-b.dist;}).forEach(function(p,j){p.delay=j*.028;});
   var SPL=.24,TA=NP*.026+SPL+1.35,TB=27*.028+1.4,k=-1,tA=0,dA=0,tB=0,dB=0,gF=1,fd=false,last=0,mx=0,my=0,smx=0,smy=0,bx=-1e4,by=-1e4,drag=null,top=NP;
   function toS(e){var r=sl.getBoundingClientRect(),z=r.width/1920;return [(e.clientX-r.left)/z,(e.clientY-r.top)/z];}
   addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;var b=toS(e);bx=b[0];by=b[1];if(drag){drag.p.ox=drag.o0[0]+bx-drag.b0[0];drag.p.oy=drag.o0[1]+by-drag.b0[1];}});
-  P.forEach(function(p){p.el.addEventListener('pointerdown',function(e){if(k<1||e.pointerType==='touch')return;e.stopPropagation();var b=toS(e);drag={p:p,b0:b,o0:[p.ox,p.oy]};p.el.classList.add('drag');p.z=++top;p.el.setPointerCapture(e.pointerId);});
+  P.forEach(function(p){p.el.addEventListener('pointerdown',function(e){if(k<0||e.pointerType==='touch')return;e.stopPropagation();var b=toS(e);drag={p:p,b0:b,o0:[p.ox,p.oy]};p.el.classList.add('drag');p.z=++top;p.el.setPointerCapture(e.pointerId);});
     p.el.addEventListener('pointerup',function(){if(drag&&drag.p===p){p.el.classList.remove('drag');drag=null;}});});
   function draw(){var u=tA;
     P.forEach(function(p){var q=u-p.stack,a1=eo3(seg(q,0,.3)),o=eo3(seg(q,0,.12)),a=CRIT(u-p.stack-SPL,5.6),b=CRIT(tB-p.delay,6.5);
@@ -1252,7 +1252,7 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
       p.el.style.opacity=(o*gF).toFixed(3);p.el.style.setProperty('--lift',p.lift.toFixed(3));p.el.style.zIndex=p.lift>.02?500+p.z:p.z;
       p.el.style.transform='translate('+(x-W/2).toFixed(1)+'px,'+(y-H/2).toFixed(1)+'px) rotate('+rt.toFixed(2)+'deg) scale('+s.toFixed(4)+')';});
     // 커서 아래 포스터: 다 멈춘 뒤에만, 기울어진 모양 기준 맨 위 한 장
-    var still=k>=1&&tA>=TA&&dB===0&&!drag&&!fd,hv=null;
+    var still=k>=0&&tA>=TA&&dB===0&&!drag&&!fd,hv=null;
     if(still)P.forEach(function(p){var c=Math.cos(-p.hr*Math.PI/180),sn=Math.sin(-p.hr*Math.PI/180),dx=bx-p.hx,dy=by-p.hy,lx=dx*c-dy*sn,ly=dx*sn+dy*c;if(Math.abs(lx)<W/2&&Math.abs(ly)<H/2&&(!hv||p.z>hv.z))hv=p;});
     P.forEach(function(p){p.hov=p===hv?1:0;});
     tl.style.transform='perspective(1600px) rotateX('+(-smy*4).toFixed(3)+'deg) rotateY('+(smx*4).toFixed(3)+'deg)';}
@@ -1264,12 +1264,12 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
       draw();}
     requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
-  function set(n,instant){var was=k;k=n;
-    if(instant){sc.classList.add('mvn');fd=false;gF=1;dA=n>=1?1:0;tA=n>=1?TA:0;tB=n>=2?TB:0;dB=0;}
-    else if(n===0){if(was>=1){fd=true;dA=0;}dB=0;tB=0;}
-    else if(n===1){fd=false;gF=1;if(was<1){tA=0;P.forEach(function(p){p.ox=p.oy=0;});}dA=1;dB=tB>0?-1:0;}
-    else{fd=false;gF=1;dA=1;dB=1;}
-    q1.classList.toggle('on',n===0);q1.classList.toggle('out',n>=1);q2.classList.toggle('on',n>=2);
+  // 12-16 사용자 "포스터 먼저 흩뿌려지고 Enter에 첫 질문, 한 번 더 Enter에 다음 질문으로 바뀌게": k 0 포스터 흩뿌림(글 없음) · 1 포스터가 비켜 서고 첫 질문 · 2 첫 질문이 위로 빠지고 두 번째 질문
+  function set(n,instant){var was=k;k=n;fd=false;gF=1;
+    if(instant){sc.classList.add('mvn');dA=1;tA=TA;tB=n>=1?TB:0;dB=0;}
+    else{if(was<0){tA=0;P.forEach(function(p){p.ox=p.oy=0;});}dA=1;dB=n>=1?(tB<TB?1:0):(tB>0?-1:0);}
+    q1.style.transitionDelay=instant?'':(n===1&&was<1?'.55s':n===1?'.2s':'');
+    q1.classList.toggle('on',n===1);q1.classList.toggle('out',n>=2);q2.classList.toggle('on',n>=2);
     if(instant){draw();void sc.offsetWidth;sc.classList.remove('mvn');}}
   function reset(){sc.classList.add('mvn');k=-1;tA=0;dA=0;tB=0;dB=0;gF=1;fd=false;drag=null;P.forEach(function(p){p.ox=p.oy=0;p.lift=0;p.hov=0;p.el.classList.remove('drag');});q1.classList.remove('on','out');q2.classList.remove('on');draw();void sc.offsetWidth;sc.classList.remove('mvn');}
   return {set:set,reset:reset,get k(){return k;},last:2,el:sc};})();

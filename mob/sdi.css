@@ -1,1 +1,25 @@
 /* #sdi 모바일 배치 — 맡은 세션 PM2. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sdi{--mready:1} */
+/* 09 1차 결과 특이사항(PM2 12-16): 이름 · 미션 → 특이사항 상자 → 폰(문제 지점 설명은 폰 오른쪽) → 항목별 결과 표(옆으로 밀어 봄). 단계가 바뀌면 장 맨 위로(sdi.js) */
+html.mob #sdi.mr{display:flex;flex-direction:column}
+html.mob #sdi .dlf{position:static;width:auto;height:auto;display:contents}
+html.mob #sdi .dkk{order:0;font-size:13px;padding-top:8px}
+html.mob #sdi .dh{order:1;font-size:16px;line-height:1.5;min-height:3em;margin-top:4px}
+html.mob #sdi .dlf>*,html.mob #sdi .drt{flex:none}
+html.mob #sdi .dh .dsl i{margin-right:8px}
+html.mob #sdi .dib{order:2;margin-top:12px;padding:14px 16px}
+html.mob #sdi .dib h2{font-size:18px;line-height:1.4}
+html.mob #sdi .dib h2 .tk{margin-right:8px}
+html.mob #sdi .dib .ex{font-size:15px;line-height:1.5;margin-top:6px}
+html.mob #sdi .drt{order:3;position:relative;left:auto;top:auto;width:fit-content;height:auto;margin-top:18px;flex:none}
+html.mob #sdi .dph{height:min(350px,calc(var(--mvh,100vh) - 140px));min-height:260px}
+
+html.mob #sdi .dcl{font-size:14px;line-height:1.4;text-wrap:wrap}
+html.mob #sdi .dtw{order:4;margin:20px calc(-1*var(--mpad)) 0;padding:0 var(--mpad) 4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;flex:none}
+html.mob #sdi .dtw::-webkit-scrollbar{display:none}
+html.mob #sdi .it{width:640px}
+html.mob #sdi .it th,html.mob #sdi .it td{padding:10px 4px;font-size:13px}
+html.mob #sdi .it th i{font-size:13px}
+html.mob #sdi .it th:first-child,html.mob #sdi .it td.rh{padding-left:12px;width:132px}
+html.mob #sdi .it td small{font-size:13px}
+html.mob #sdi .it td.op{font-size:13px;white-space:normal;word-break:keep-all}
+#sdi{--mready:1}

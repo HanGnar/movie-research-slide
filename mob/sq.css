@@ -1,1 +1,19 @@
 /* #sq 모바일 배치 — 맡은 세션 PM2. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sq{--mready:1} */
+/* 06 현장에서 들은 말(PM2 12-16): 말풍선 묶음을 폰 폭으로, 한 화면에 다 들어가 장 안 스크롤 없음. 쌓일 때 커지는 배율(--g)은 폰에서 안 씀(폭 넘침) */
+html.mob #sq.mr{overflow:hidden}
+html.mob #sq .qd{width:calc(100vw - 2*var(--mpad));max-width:520px;top:calc(50% + 30px);transform:translate(-50%,-50%)}
+html.mob #sq .qd .qi{padding:22px 22px 18px;border-radius:22px}
+html.mob #sq .qd .qm{width:22px;height:17px;margin-bottom:12px}
+html.mob #sq .qd .qi p{font-size:20px;line-height:1.5}
+html.mob #sq .qd .qg{flex-wrap:wrap;white-space:normal;gap:6px 8px;margin-top:16px;padding-top:12px;font-size:13px}
+html.mob #sq .qg i{width:22px;height:22px;font-size:13px}
+html.mob #sq .qg .qx{flex-basis:100%;margin-left:0;padding-left:0;font-size:15px;white-space:normal;word-break:keep-all}
+html.mob #sq .qg .qx::before{display:none}
+html.mob #sq .qd .qt{left:34px;bottom:-13px;width:22px;height:16px}
+html.mob #sq .qd .qb.ev .qt{left:auto;right:34px}
+html.mob #sq .qmg{padding:24px 20px;border-radius:22px}
+html.mob #sq .qmg p{font-size:20px}
+html.mob #sq .qml{display:inline}
+html.mob #sq .qml+.qml::before{content:" "}
+@media (max-height:500px){html.mob #sq .qd{top:calc(50% + 40px);max-width:600px}html.mob #sq .qd .qi p{font-size:17px}html.mob #sq .qd .qi{padding:16px 20px 14px}html.mob #sq .qd .qm{display:none}html.mob #sq .qd .qg{margin-top:10px;padding-top:8px}}
+#sq{--mready:1}

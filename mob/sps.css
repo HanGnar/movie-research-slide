@@ -1,1 +1,16 @@
 /* #sps 모바일 배치 — 맡은 세션 PM2. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sps{--mready:1} */
+/* 08 과업별 화면 문제(PM2 12-16): 제목 → 버튼 → 폰 다섯 대는 옆으로 밀어 보는 줄(한 대씩 멈춤), 폰 아래 과업 이름 · 문제 */
+html.mob #sps.mr{display:block}
+html.mob #sps .pst{width:auto;text-align:left;font-size:22px;line-height:1.36;padding-top:8px;word-break:keep-all}
+html.mob #sps .psb{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:16px}
+html.mob #sps .psb .ivbtn{font-size:15px;padding:11px 16px 11px 18px;justify-content:space-between}
+html.mob #sps .pr{width:auto;margin:22px calc(-1*var(--mpad)) 0;padding:0 var(--mpad) 6px;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--mpad);scrollbar-width:none;overscroll-behavior-x:contain;justify-content:flex-start}
+html.mob #sps .pr::-webkit-scrollbar{display:none}
+html.mob #sps .pc{flex:none;width:min(230px,62vw);scroll-snap-align:start}
+html.mob #sps .ph{width:100%}
+html.mob #sps .cap{margin-top:14px}
+html.mob #sps .cap h3{font-size:18px}
+html.mob #sps .cap ul{margin-top:6px}
+html.mob #sps .cap li{font-size:15px;word-break:keep-all}
+@media (max-height:500px){html.mob #sps .pc{width:150px}}
+#sps{--mready:1}

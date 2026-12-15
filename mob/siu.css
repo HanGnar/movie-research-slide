@@ -1,1 +1,25 @@
 /* #siu 모바일 배치 — 맡은 세션 PM2. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #siu{--mready:1} */
+/* 07 1차 사용성 테스트(PM2 12-16): 위에서부터 이름 · 제목 → 폰 두 대 → 버튼 → 참가자 줄. 06에서 넘어올 때 화면을 덮는 상자(.sqg)는 1920 좌표라 폰에서는 안 씀 */
+html.mob #siu.mr{display:flex;flex-direction:column}
+html.mob #siu.mr>*,html.mob #siu .ivl>*{flex:none}
+html.mob #siu .sqg{display:none}
+html.mob #siu .ivl{position:static;width:auto;display:block;order:1;padding-top:8px}
+html.mob #siu .ivk{font-size:13px;margin-bottom:10px}
+html.mob #siu .ivl .ttl{font-size:24px;line-height:1.36}
+html.mob #siu .ivl .ttl{font-size:23px}
+html.mob #siu .upw{position:relative!important;left:auto;top:auto;width:100%;height:auto;aspect-ratio:auto;order:2;margin:20px 0 0;flex:none;min-height:0}
+html.mob #siu .upw{height:min(340px,calc(var(--mvh,100vh) - 300px));min-height:240px}
+html.mob #siu .upw .uph,html.mob #siu .upw.upw2 .uph{width:auto;height:calc(100% - 18px);aspect-ratio:370/757;left:auto;top:0}
+html.mob #siu .upw .uph:nth-child(1){right:calc(50% + 6px)}
+html.mob #siu .upw .uph:nth-child(2){left:calc(50% + 6px);top:18px}
+html.mob #siu .ivm{order:4;position:static;margin-top:14px;font-size:13px;gap:10px;flex-wrap:wrap}
+html.mob #siu .ivl .ivbs{order:3}
+html.mob #siu .ivbs{margin-top:18px;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+html.mob #siu .ivbtn{font-size:15px;padding:11px 16px 11px 18px;justify-content:space-between}
+html.mob #siu .ivba svg{width:16px;height:16px}
+/* 버튼을 폰 아래로: .ivl을 풀어(contents) 버튼 묶음이 장의 세로 줄에 직접 들어가게 */
+html.mob #siu .ivl{display:contents}
+html.mob #siu .ivk{order:0;padding-top:8px}
+html.mob #siu .ivl .ttl{order:1}
+@media (max-height:500px){html.mob #siu .upw{height:300px}}
+#siu{--mready:1}

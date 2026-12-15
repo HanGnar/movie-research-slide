@@ -653,50 +653,46 @@ html.tall .ivs{overflow:hidden}
 /* siu3 */.uvs.u3e{background:#F1F3F6}
 /* siu3 버튼 4개(12-15): 글자 꺾임 없이, 넘치면 다음 줄 */#siu3 .ivbs{flex-wrap:wrap}#siu3 .ivbtn{white-space:nowrap;flex:none}
 
-/* 15 최종 개선안 화면 변화(#sfn, PM4 12-15, 시안 A안): 항목마다 1차 · 2차 · 3차 화면을 한 번에, 3차는 흰 카드로 묶어 크게 */
+/* 15 최종 개선안 화면 변화(#sfn, PM4 12-15 2판): 카드 없앰. 폰이 1차 → 2차 → 3차로 커지며 한 바닥선에 섬, 1 · 2차는 어둡게 + 바뀐 곳 상자, 3차는 밝은 화면 그대로 + 굵은 상자 */
 #sfn .fnt{position:absolute;left:60px;right:60px;top:66px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em}
 #sfn .fntb{position:absolute;left:0;right:0;top:142px;display:flex;justify-content:center;gap:30px}
 #sfn .fntb button{border:0;background:none;font:inherit;font-size:21px;font-weight:600;color:#B4BBC6;cursor:pointer;letter-spacing:-0.02em;transition:color .35s ease}
 #sfn .fntb button i{font-style:normal;font-size:15px;font-weight:500;margin-right:7px}
 #sfn .fntb button.cur{color:#0E1A2B}
 #sfn .fntb button.cur i{color:#2F6BFF}
-#sfn .fnr{position:absolute;left:0;right:0;top:206px;display:flex;justify-content:center;align-items:flex-start;gap:44px}
-#sfn .fnc{width:248px;margin-top:76px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1)}
-#sfn .fnc+.fnc{transition-delay:.08s}
-#sfn .fnl{font-size:17px;font-weight:600;color:#8C95A3;margin-bottom:12px;letter-spacing:-0.01em}
-#sfn .fnk{width:700px;margin-left:28px;padding:26px 34px 22px;background:#fff;border:1.5px solid rgba(47,107,255,.32);border-radius:24px;box-shadow:0 24px 60px rgba(47,107,255,.10),0 2px 8px rgba(14,26,43,.04);opacity:0;transform:translateY(32px);transition:opacity .6s ease .28s,transform 1s cubic-bezier(.16,1,.3,1) .28s}
-#sfn .fnk .fnl{color:#2F6BFF;margin-bottom:6px}
-#sfn .fnh{font-size:30px;font-weight:700;line-height:1.3;color:#0E1A2B;letter-spacing:-0.03em;word-break:keep-all}
-#sfn .fnps{margin-top:20px;display:flex;justify-content:center;gap:30px}
-#sfn .fnp{width:284px}
-#sfn .fnp+.fnp{opacity:0;transform:translateY(16px);transition:opacity .5s ease .7s,transform .9s cubic-bezier(.16,1,.3,1) .7s}
-#sfn .fnr.up .fnc,#sfn .fnr.up .fnk,#sfn .fnr.up .fnp+.fnp{opacity:1;transform:none}
-#sfn .fnr.gone>*{opacity:0!important;transform:none!important;transition:opacity .28s ease!important}
-#sfn .fph{position:relative;width:100%;aspect-ratio:1350/2760;filter:drop-shadow(0 12px 22px rgba(14,26,43,.14))}
+#sfn .fnr{position:absolute;left:0;right:0;top:196px;height:846px;display:flex;justify-content:center;align-items:flex-end}
+#sfn .fnc{width:248px;margin-right:56px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+#sfn .fnc+.fnc{margin-right:120px;transition-delay:.08s}
+#sfn .fnf{position:relative;display:flex;gap:40px}
+#sfn .fnf::before{content:'';position:absolute;left:-90px;right:-90px;top:60px;bottom:40px;background:radial-gradient(closest-side,rgba(47,107,255,.10),rgba(47,107,255,0));opacity:0;transition:opacity 1.2s ease .5s;pointer-events:none}
+#sfn .fnr.up .fnf::before{opacity:1}
+#sfn .fnp{width:300px;opacity:0;transform:translateY(32px);transition:opacity .6s ease .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s}
+#sfn .fnf.two .fnp{width:280px}
+#sfn .fnp+.fnp{transition-delay:.42s}
+#sfn .fnr.up .fnc,#sfn .fnr.up .fnp{opacity:1;transform:none}
+#sfn .fnr.gone .fnc,#sfn .fnr.gone .fnp{opacity:0!important;transform:none!important;transition:opacity .28s ease!important}
+#sfn .fnl{height:28px;font-size:16px;font-weight:600;color:#8C95A3;margin-bottom:12px;letter-spacing:-0.01em;white-space:nowrap}
+#sfn .fnp .fnl{font-size:19px;font-weight:700;color:#2F6BFF}
+#sfn .fnp+.fnp .fnl{visibility:hidden}
+#sfn .fph{position:relative;width:100%;aspect-ratio:1350/2760;filter:drop-shadow(0 12px 22px rgba(14,26,43,.12))}
+#sfn .fnp .fph{filter:drop-shadow(0 26px 44px rgba(14,26,43,.22))}
 #sfn .fsc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%;isolation:isolate}
 #sfn .fsc img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sfn .fsc svg{position:absolute;inset:0;width:100%;height:100%}
 #sfn .ffr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#sfn .fdm{fill:rgba(10,16,26,.42);opacity:0;transition:opacity .6s ease}
+#sfn .fdm{fill:rgba(10,16,26,.36);opacity:0;transition:opacity .6s ease}
 #sfn .fbx{fill:none;stroke:#2F6BFF;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s ease}
+#sfn .fhl{fill:none;stroke:rgba(47,107,255,.22);stroke-width:9;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s ease}
+#sfn .fnp .fbx{stroke-width:3}
 #sfn .fnr.up .fdm{opacity:1;transition-delay:.55s}
-#sfn .fnr.up .fbx{opacity:1;transition-delay:calc(.8s + var(--i)*.1s)}
-#sfn .fnr.up .fnk .fdm{transition-delay:.95s}
-#sfn .fnr.up .fnk .fbx{transition-delay:calc(1.2s + var(--i)*.1s)}
-#sfn .fnr.up .fnk .fnp+.fnp .fdm{transition-delay:1.3s}
-#sfn .fnr.up .fnk .fnp+.fnp .fbx{transition-delay:calc(1.55s + var(--i)*.1s)}
-#sfn .fcp{margin-top:18px}
-#sfn .fcp h3{font-size:21px;font-weight:700;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em;word-break:keep-all}
-#sfn .fcp li{list-style:none;margin-top:5px;font-size:17px;line-height:1.45;color:#3B4758;word-break:keep-all}
-#sfn .fnc .fcp h3{color:#3B4758}
-#sfn .fnc .fcp li{color:#8C95A3}
-#sfn .fnk .fcp h3{font-size:22px}
-#sfn .fnk .fcp li{font-size:18px}
-#sfn .fnps.one .fnp{width:auto;display:flex;align-items:center;gap:44px}
-#sfn .fnps.one .fph{width:284px;flex:none}
-#sfn .fnps.one .fcp{margin-top:0;width:300px}
-#sfn .fnps.one .fcp h3{font-size:26px}
-#sfn .fnps.one .fcp li{font-size:19px;margin-top:8px}
+#sfn .fnr.up .fbx,#sfn .fnr.up .fhl{opacity:1;transition-delay:calc(.75s + var(--i)*.1s)}
+#sfn .fnr.up .fnp .fbx,#sfn .fnr.up .fnp .fhl{transition-delay:calc(1.05s + var(--i)*.12s)}
+#sfn .fnr.up .fnp+.fnp .fbx,#sfn .fnr.up .fnp+.fnp .fhl{transition-delay:calc(1.3s + var(--i)*.12s)}
+#sfn .fcp{margin-top:20px;height:92px}
+#sfn .fcp h3{font-size:20px;font-weight:600;line-height:1.3;color:#3B4758;letter-spacing:-0.02em;word-break:keep-all}
+#sfn .fcp li{list-style:none;margin-top:5px;font-size:16px;line-height:1.45;color:#8C95A3;word-break:keep-all}
+#sfn .fnp .fcp h3{font-size:24px;font-weight:700;color:#0E1A2B}
+#sfn .fnp .fcp li{font-size:18px;color:#3B4758}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -939,7 +935,7 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- /siu3 -->
 
-<!-- ── 15 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 롯데시네마_웹발표_최종개선안_시안 A안. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴) ── -->
+<!-- ── 15 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 A안 2판. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴), 3차는 크고 밝게 ── -->
 <div class="scene hide" id="sfn">
 <h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
 <nav class="fntb" aria-label="항목"></nav>
@@ -1098,13 +1094,13 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   ];
   var row=sc.querySelector('.fnr'),tb=sc.querySelector('.fntb'),k=-1,tm=0,pre=false,uid=0;
   tb.innerHTML=A.map(function(a,i){return '<button type="button"><i>0'+(i+1)+'</i>'+a.t+'</button>';}).join('');
-  function ph(s){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
+  function ph(s,fin){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
     function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="'+rx+'"'+x+'/>';}
-    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs><rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>'+s.b.map(function(r,i){return rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
+    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs>'+(fin?'':'<rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>')+s.b.map(function(r,i){return (fin?rc(r,' class="fhl" style="--i:'+i+'"'):'')+rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
   function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
   function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
     '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
-    '<div class="fnk"><p class="fnl">3차 · 최종 개선안</p><p class="fnh">'+a.h+'</p><div class="fnps'+(a.r[2].length<2?' one':'')+'">'+a.r[2].map(function(s){return '<div class="fnp">'+ph(s)+cp(s)+'</div>';}).join('')+'</div></div>';}
+    '<div class="fnf'+(a.r[2].length>1?' two':'')+'">'+a.r[2].map(function(x){return '<div class="fnp"><p class="fnl">3차 · 최종 개선안</p>'+ph(x,1)+cp(x)+'</div>';}).join('')+'</div>';}
   function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].concat(a.r[2]).forEach(function(s){var im=new Image();im.src=src(s.img);});});}
   function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
   function set(n,instant){preload();clearTimeout(tm);k=n;tabs();

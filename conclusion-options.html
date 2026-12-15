@@ -1,11 +1,12 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>18 결론 시안 3판</title><style>
+<title>18 결론 시안 4판</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#F9FAFB;overflow:hidden}
 body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0E1A2B;-webkit-font-smoothing:antialiased;letter-spacing:-0.02em}
+em{font-style:normal}
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 .slide{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));overflow:hidden;background:#F9FAFB;
-  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
+  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--gr:#C3C9D2;--line:#E1E4E8;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
 .tabs{position:absolute;left:24px;top:20px;z-index:20;display:flex;gap:6px}
 .tabs button{font:inherit;font-size:16px;font-weight:500;color:#5B6676;background:#fff;border:1px solid #DDE1E7;border-radius:999px;padding:8px 16px;cursor:pointer}
 .tabs button.on{background:#0E1A2B;color:#fff;border-color:#0E1A2B}
@@ -13,87 +14,118 @@ body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',s
 .opt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
 .opt.on{opacity:1;visibility:visible;transition:opacity .45s}
 @keyframes fin{from{opacity:0}to{opacity:1}}
-@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-/* 머리 · 제목(덱 값) */
-.lh{position:absolute;left:100px;top:84px}
-.lh.ce{left:0;right:0;text-align:center}
-.lk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
-.lt{margin-top:6px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000;word-break:keep-all}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .opt.on .lh{animation:fin .9s var(--io) .1s both}
 
-/* 폰(15쪽과 같은 틀) */
-.ph{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 18px 30px rgba(14,26,43,.13))}
-.ph .scr{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%}
-.ph .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.ph .frm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-
-/* 공통 글: 묶음 이름 · 화면 이름 · 설명 */
-.gn{font-size:26px;font-weight:600;line-height:1.3;color:var(--ink);letter-spacing:-0.02em}
-.pl{height:26px;margin-bottom:12px;font-size:17px;font-weight:600;color:var(--ink3);white-space:nowrap}
-.pf .pl{font-size:18px;font-weight:700;color:var(--bl)}
-.pc{margin-top:16px;font-size:19px;font-weight:500;line-height:1.4;color:var(--ink3);word-break:keep-all}
-.pf .pc{color:var(--ink2);font-weight:600}
+/* 글자 위계(세 시안 같은 값) */
+.lh{position:absolute;left:100px;top:84px}
+.lk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
+.lt{margin-top:6px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+.gn{font-size:24px;font-weight:600;color:var(--ink)}
+.mn{font-size:20px;font-weight:600;line-height:1.35;color:var(--ink2)}
+.ms{margin-top:4px;font-size:17px;font-weight:500;color:var(--ink3)}
+.ma{font-size:18px;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums}
+.bn{display:block;font-size:64px;font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.bn em{font-size:30px;font-weight:600;margin-left:3px;letter-spacing:0}
+.st{opacity:0;transition:opacity .3s}
+.opt.k1 .st{opacity:1;transition:opacity .8s var(--io) .2s}
 
 /* A */
-#a .ag{position:absolute;left:110px;right:110px;top:246px;display:flex;justify-content:space-between}
-#a .ac{width:540px;opacity:0}
-#a.on .ac{animation:fup .9s var(--eo) calc(.35s + var(--d)) both}
-#a .gn{padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid #E1E4E8}
-#a .pr{display:flex;align-items:flex-end;gap:20px}
-#a .pa{width:236px}
-#a .pf{width:284px}
-#a .pa .ph{transition:filter .8s var(--io),opacity .8s var(--io)}
-#a.k1 .pa .ph{opacity:.55}
-#a .st1{opacity:0;transition:opacity .3s}
-#a.k1 .st1{opacity:1;transition:opacity .8s var(--io) var(--d)}
+#a .am{position:absolute;left:100px;top:310px;width:620px}
+#a .amr{display:flex;justify-content:space-between;align-items:flex-end;padding:28px 0;border-top:1px solid var(--line);opacity:0}
+#a .amr:last-child{border-bottom:1px solid var(--line)}
+#a.on .amr{animation:fup .8s var(--eo) calc(.3s + var(--d)) both}
+#a .amv{text-align:right}
+#a .amv .ma{margin-top:8px}
+#a .ad{position:absolute;left:840px;right:100px;top:310px;bottom:110px}
+#a .adh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+.lg{font-size:17px;font-weight:500;color:var(--ink3);display:flex;align-items:center}
+.lg i{width:12px;height:12px;border-radius:50%;margin:0 8px 0 22px}
+.lg .g0{background:var(--gr)}.lg .g1{background:var(--bl)}
+#a .ax{position:relative;margin-left:220px;margin-right:96px;height:22px;font-size:15px;color:#A3ABB7}
+#a .ax span{position:absolute;transform:translateX(-50%)}
+#a .dr{display:flex;align-items:center;height:74px;opacity:0}
+#a.on .dr{animation:fin .7s var(--io) calc(.4s + var(--d)) both}
+#a .dn{width:220px;flex:none;font-size:20px;font-weight:600;color:var(--ink2)}
+#a .dt{position:relative;flex:1;margin-right:96px;height:100%;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+#a .dt i{position:absolute;top:50%}
+#a .d0,#a .d1{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;box-shadow:0 0 0 3px #F9FAFB}
+#a .d0{left:var(--a);background:var(--gr)}
+#a .d1{left:var(--a);background:var(--bl);opacity:0;transition:left .2s,opacity .2s}
+#a .dl{left:var(--a);width:0;height:4px;margin-top:-2px;background:#BFD0FF;border-radius:2px;transition:width .2s}
+#a.k1 .d1{left:var(--b);opacity:1;transition:left 1.1s var(--eo) calc(.1s + var(--d)),opacity .3s calc(.1s + var(--d))}
+#a.k1 .dl{width:calc(var(--b) - var(--a));transition:width 1.1s var(--eo) calc(.1s + var(--d))}
+#a .v0,#a .v1,#a .vs{position:absolute;top:50%;font-size:17px;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+#a .v0{left:var(--a);transform:translate(calc(-100% - 16px),-50%)}
+#a .v1{left:var(--b);transform:translate(18px,-50%);font-size:20px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .2s}
+#a.k1 .v1{opacity:1;transition:opacity .5s calc(.9s + var(--d))}
+#a .nw .d1{left:var(--b)}
+#a .nw .v1{left:auto;right:0;transform:translateY(-50%);text-align:right}
+#a .nw .v1{right:0}
+#a .nw .vs{left:var(--b);transform:translate(calc(-100% - 18px),-50%);opacity:0}
+#a.k1 .nw .vs{opacity:1;transition:opacity .5s calc(.9s + var(--d))}
+#a .nw .v1{left:var(--b);right:auto;transform:translate(18px,-50%)}
+#a .dsec{margin:22px 0 4px;padding-top:22px;border-top:1px solid var(--line);font-size:17px;font-weight:600;color:var(--ink3)}
 
 /* B */
-#b .lh.bl{left:100px;top:96px;width:640px}
-#b .lt{font-size:52px}
-#b .bls{position:absolute;left:100px;top:420px;width:600px;list-style:none}
-#b .bls li{padding:26px 0;border-top:1px solid #E1E4E8;cursor:pointer}
-#b .bls li:last-child{border-bottom:1px solid #E1E4E8}
-#b .bls .gn{color:#C3C9D2;transition:color .4s}
-#b .bls .bc{margin-top:8px;font-size:20px;font-weight:500;line-height:1.4;color:var(--ink2);opacity:0;height:0;overflow:hidden;transition:opacity .4s}
-#b .bls li.cur .gn{color:var(--ink)}
-#b .bls li.cur .bc{opacity:1;height:28px;transition:opacity .6s var(--io) .1s}
-#b.on .bls{animation:fin .9s var(--io) .3s both}
-#b .bp{position:absolute;left:820px;right:100px;top:130px;bottom:60px}
-#b .bpair{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:46px;opacity:0;transition:opacity .3s}
-#b .bpair.cur{opacity:1;transition:opacity .7s var(--io) .2s}
-#b .pa{width:300px}
-#b .pf{width:380px}
-#b .pf .ph{filter:drop-shadow(0 26px 44px rgba(14,26,43,.2))}
+#b .bg{position:absolute;left:100px;right:100px;top:290px;display:flex;justify-content:space-between}
+#b .bc{width:400px;opacity:0}
+#b.on .bc{animation:fup .8s var(--eo) calc(.3s + var(--d)) both}
+#b .bv{display:flex;align-items:baseline;gap:16px;margin:22px 0 10px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+#b .sl{display:block;width:100%;height:auto;overflow:visible;margin-top:10px}
+#b .sx{stroke:var(--line);stroke-width:1.5}
+#b .ml line{stroke:#D5DAE1;stroke-width:2}
+#b .ml circle{fill:#D5DAE1}
+#b .ml:hover line{stroke:var(--ink3)}
+#b .av line{stroke:var(--bl);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s}
+#b .av .c0{fill:var(--ink3)}
+#b .av .c1{fill:var(--bl);opacity:0;transition:opacity .2s}
+#b .av text{font-size:22px;font-weight:700;font-family:inherit;font-variant-numeric:tabular-nums}
+#b .t0{fill:var(--ink3)}
+#b .t1{fill:var(--ink);opacity:0;transition:opacity .2s}
+#b.k1 .av line{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--eo) calc(.1s + var(--d))}
+#b.k1 .c1,#b.k1 .t1{opacity:1;transition:opacity .4s calc(.9s + var(--d))}
+#b .ml{opacity:0;transition:opacity .2s}
+#b.k1 .ml{opacity:1;transition:opacity .6s var(--io) calc(.5s + var(--d))}
+#b .bx{display:flex;justify-content:space-between;margin:12px 0 0;padding:0 0;font-size:16px;font-weight:600;color:var(--ink3)}
+#b .bx span:last-child{color:var(--bl)}
 
 /* C */
-#c .cg{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:110px}
-#c .cc{width:312px;opacity:0}
-#c.on .cc{animation:fup .9s var(--eo) .35s both}
-#c.on .cc:nth-child(2){animation-delay:.45s}
-#c.on .cc:nth-child(3){animation-delay:.55s}
-#c .gn{text-align:center;margin-bottom:14px}
-#c .pl,#c .pc{position:relative;text-align:center}
-#c .pc{height:28px;color:var(--ink2);font-weight:600}
-#c .pl span,#c .pc span{position:absolute;left:0;right:0;transition:opacity .3s}
-#c .pl .x1{color:var(--bl);font-weight:700;font-size:18px}
-#c .x1,#c .scr .i1{opacity:0;transition:opacity .3s}
-#c .scr img{transition:opacity .3s}
-#c.k1 .x0,#c.k1 .scr .i0{opacity:0}
-#c.k1 .x1,#c.k1 .scr .i1{opacity:1;transition:opacity .8s var(--io) .3s}
-</style></head><body><div class="stage"><div class="slide"><div class="tabs"><button type="button">A 세 짝 나란히</button><button type="button">B 한 짝씩 크게</button><button type="button">C 같은 자리에서 바꿔 보기</button></div><p class="hint">Enter 다음 단계 · ←→ 시안 바꾸기</p>
-<div class="opt" id="a" data-last="1"><div class="lh ce"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="ag"><div class="ac" style="--d:0.0s"><p class="gn">영화 탐색</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에 스페셜관 정보 없음</p></div><div class="pf st1" style="--d:0.10s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에서 스페셜관 추천 영화 확인</p></div></div></div><div class="ac" style="--d:0.1s"><p class="gn">스페셜관 차이 인지</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">메뉴 안쪽에만 스페셜관 소개</p></div><div class="pf st1" style="--d:0.22s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">관마다 특징 · 차이 확인</p></div></div></div><div class="ac" style="--d:0.2s"><p class="gn">비교해서 선택</p><div class="pr"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">영화관을 하나씩 골라 확인</p></div><div class="pf st1" style="--d:0.34s"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">두 영화관 회차를 나란히 비교</p></div></div></div></div></div><div class="opt" id="b" data-last="2"><div class="lh bl"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><ul class="bls"><li data-i="0"><p class="gn">영화 탐색</p><p class="bc">홈에서 스페셜관 추천 영화 확인</p></li><li data-i="1"><p class="gn">스페셜관 차이 인지</p><p class="bc">관마다 특징 · 차이 확인</p></li><li data-i="2"><p class="gn">비교해서 선택</p><p class="bc">두 영화관 회차를 나란히 비교</p></li></ul><div class="bp"><div class="bpair" data-i="0"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에 스페셜관 정보 없음</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">홈에서 스페셜관 추천 영화 확인</p></div></div><div class="bpair" data-i="1"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">메뉴 안쪽에만 스페셜관 소개</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">관마다 특징 · 차이 확인</p></div></div><div class="bpair" data-i="2"><div class="pa"><p class="pl">As-Is</p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">영화관을 하나씩 골라 확인</p></div><div class="pf"><p class="pl">최종 개선안</p><div class="ph"><div class="scr"><img class="i0" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc">두 영화관 회차를 나란히 비교</p></div></div></div></div><div class="opt" id="c" data-last="1"><div class="lh ce"><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="cg"><div class="cc"><p class="gn">영화 탐색</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s1.jpg" alt=""><img class="i1" src="fn/f8.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">홈에 스페셜관 정보 없음</span><span class="x1">홈에서 스페셜관 추천 영화 확인</span></p></div><div class="cc"><p class="gn">스페셜관 차이 인지</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s3m.jpg" alt=""><img class="i1" src="fn/f9.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">메뉴 안쪽에만 스페셜관 소개</span><span class="x1">관마다 특징 · 차이 확인</span></p></div><div class="cc"><p class="gn">비교해서 선택</p><p class="pl"><span class="x0">As-Is</span><span class="x1">최종 개선안</span></p><div class="ph"><div class="scr"><img class="i0" src="tp/s2.jpg" alt=""><img class="i1" src="fn/f41.webp" alt=""></div><img class="frm" src="tp/frame.webp" alt=""></div><p class="pc"><span class="x0">영화관을 하나씩 골라 확인</span><span class="x1">두 영화관 회차를 나란히 비교</span></p></div></div></div></div></div><script>
+#c .ch{position:absolute;left:100px;top:290px;width:700px}
+#c .hn{display:block;margin-top:18px;font-size:200px;font-weight:700;line-height:.9;letter-spacing:-0.05em;color:var(--bl);font-variant-numeric:tabular-nums}
+#c .hn em{font-size:84px;font-weight:600;margin-left:6px;letter-spacing:0}
+#c .hb{margin-top:46px}
+.hbr{display:flex;align-items:center;height:34px;font-variant-numeric:tabular-nums}
+.hbr span{width:120px;flex:none;font-size:17px;font-weight:600;color:var(--ink3)}
+.hbr i{display:block;height:12px;width:0;border-radius:0 4px 4px 0;background:var(--gr);transition:width .2s}
+.hbr.f i{background:var(--bl)}
+.hbr b{margin-left:14px;font-size:18px;font-weight:600;color:var(--ink3)}
+.hbr.f b{color:var(--ink);font-weight:700}
+.opt.on .hbr i{width:calc(var(--w) * .8);transition:width 1.1s var(--eo) .5s}
+.opt.on .hbr.f i{transition-delay:.7s}
+#c .cs{position:absolute;left:920px;right:100px;top:300px}
+#c .csr{display:flex;align-items:center;padding:30px 0;border-top:1px solid var(--line);opacity:0}
+#c.on .csr{animation:fup .8s var(--eo) calc(.4s + var(--d)) both}
+#c .csr .aml{width:260px;flex:none}
+#c .csb{flex:1}
+#c .csb .hbr i{max-width:85%}
+#c .cn{position:absolute;left:100px;right:100px;top:800px;padding-top:30px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:0;opacity:0}
+#c.on .cn{animation:fin .8s var(--io) .8s both}
+#c .cn .gn{width:820px;flex:none;font-size:20px;font-weight:600;color:var(--ink2)}
+#c .cnr{flex:1;display:flex;align-items:baseline;gap:16px}
+#c .cnr .mn{flex:none}
+#c .cs .csr:last-child{border-bottom:1px solid var(--line)}
+#c .sm{font-size:44px}.sm em{font-size:22px}
+</style></head><body><div class="stage"><div class="slide"><div class="tabs"><button type="button">A 지표 넷 + 미션별 성공률</button><button type="button">B 지표 넷, 기울기 그래프</button><button type="button">C 큰 숫자 하나 + 받침</button></div><p class="hint">Enter 다음 단계 · ←→ 시안 바꾸기</p>
+<div class="opt" id="a" data-last="1"><div class="lh "><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="am"><div class="amr" style="--d:0.10s"><div class="aml"><p class="mn">같은 미션 성공률</p><p class="ms">미션 5개 평균</p></div><div class="amv"><strong class="bn"><b data-to="68" data-dec="0">68</b><em>%</em></strong><p class="ma">As-Is 43%</p></div></div><div class="amr" style="--d:0.18s"><div class="aml"><p class="mn">같은 미션 시간</p><p class="ms">미션 5개 평균</p></div><div class="amv"><strong class="bn"><b data-to="22" data-dec="0">22</b><em>초</em></strong><p class="ma">As-Is 40초</p></div></div><div class="amr" style="--d:0.26s"><div class="aml"><p class="mn">헛누름</p><p class="ms">미션 5개 평균</p></div><div class="amv"><strong class="bn"><b data-to="2.2" data-dec="1">2.2</b><em>회</em></strong><p class="ma">As-Is 9.3회</p></div></div><div class="amr" style="--d:0.34s"><div class="aml"><p class="mn">체감 쉬움</p><p class="ms">5점 만점 평균</p></div><div class="amv"><strong class="bn"><b data-to="4.3" data-dec="1">4.3</b><em>점</em></strong><p class="ma">As-Is 3.5점</p></div></div></div><div class="ad"><div class="adh"><p class="gn">미션별 성공률</p><p class="lg"><i class="g0"></i>As-Is<i class="g1"></i>최종 개선안</p></div><div class="ax"><span style="left:0%">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div><div class="dr" style="--a:76%;--b:92%;--d:0.15s" title="영화 찾기 · As-Is 76% → 최종 개선안 92%"><p class="dn">영화 찾기</p><div class="dt"><i class="dl"></i><i class="d0"></i><i class="d1"></i><span class="v0">76%</span><span class="v1">92%</span></div></div><div class="dr" style="--a:11%;--b:64%;--d:0.22s" title="상영 확인 · As-Is 11% → 최종 개선안 64%"><p class="dn">상영 확인</p><div class="dt"><i class="dl"></i><i class="d0"></i><i class="d1"></i><span class="v0">11%</span><span class="v1">64%</span></div></div><div class="dr" style="--a:6%;--b:14%;--d:0.29s" title="스페셜관 비교 · As-Is 6% → 최종 개선안 14%"><p class="dn">스페셜관 비교</p><div class="dt"><i class="dl"></i><i class="d0"></i><i class="d1"></i><span class="v0">6%</span><span class="v1">14%</span></div></div><div class="dr" style="--a:83%;--b:93%;--d:0.36s" title="상영 시간 비교 · As-Is 83% → 최종 개선안 93%"><p class="dn">상영 시간 비교</p><div class="dt"><i class="dl"></i><i class="d0"></i><i class="d1"></i><span class="v0">83%</span><span class="v1">93%</span></div></div><div class="dr" style="--a:37%;--b:79%;--d:0.43s" title="좌석 선택 · As-Is 37% → 최종 개선안 79%"><p class="dn">좌석 선택</p><div class="dt"><i class="dl"></i><i class="d0"></i><i class="d1"></i><span class="v0">37%</span><span class="v1">79%</span></div></div><p class="dsec">3차에 새로 넣은 미션</p><div class="dr nw" style="--a:100%;--b:100%;--d:0.60s" title="스페셜관 골라 예매 · 최종 개선안 100% (15명 중 15명)"><p class="dn">스페셜관 골라 예매</p><div class="dt"><i class="d1"></i><span class="v1">100%</span><span class="vs">15명 중 15명</span></div></div><div class="dr nw" style="--a:93%;--b:93%;--d:0.67s" title="데이트 관 고르기 · 최종 개선안 93% (15명 중 14명)"><p class="dn">데이트 관 고르기</p><div class="dt"><i class="d1"></i><span class="v1">93%</span><span class="vs">15명 중 14명</span></div></div></div></div><div class="opt" id="b" data-last="1"><div class="lh "><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="bg"><div class="bc" style="--d:0.15s"><p class="mn">같은 미션 성공률</p><p class="ms">미션 5개 평균</p><div class="bv"><strong class="bn"><b data-to="68" data-dec="0">68</b><em>%</em></strong><p class="ma">As-Is 43%</p></div><svg viewBox="-60 0 420 440" class="sl"><line class="sx" x1="0" y1="10" x2="0" y2="430"/><line class="sx" x1="300" y1="10" x2="300" y2="430"/><g class="ml"><title>영화 찾기 · As-Is 76% → 최종 개선안 92%</title><line x1="0" y1="116.0" x2="300" y2="52.0"/><circle cx="0" cy="116.0" r="4"/><circle cx="300" cy="52.0" r="4"/></g><g class="ml"><title>상영 확인 · As-Is 11% → 최종 개선안 64%</title><line x1="0" y1="376.0" x2="300" y2="164.0"/><circle cx="0" cy="376.0" r="4"/><circle cx="300" cy="164.0" r="4"/></g><g class="ml"><title>스페셜관 비교 · As-Is 6% → 최종 개선안 14%</title><line x1="0" y1="396.0" x2="300" y2="364.0"/><circle cx="0" cy="396.0" r="4"/><circle cx="300" cy="364.0" r="4"/></g><g class="ml"><title>상영 시간 비교 · As-Is 83% → 최종 개선안 93%</title><line x1="0" y1="88.0" x2="300" y2="48.0"/><circle cx="0" cy="88.0" r="4"/><circle cx="300" cy="48.0" r="4"/></g><g class="ml"><title>좌석 선택 · As-Is 37% → 최종 개선안 79%</title><line x1="0" y1="272.0" x2="300" y2="104.0"/><circle cx="0" cy="272.0" r="4"/><circle cx="300" cy="104.0" r="4"/></g><g class="av"><title>평균 · As-Is 43% → 최종 개선안 68%</title><line x1="0" y1="248.0" x2="300" y2="148.0" pathLength="1"/><circle class="c0" cx="0" cy="248.0" r="7"/><circle class="c1" cx="300" cy="148.0" r="8"/><text class="t0" x="-16" y="255.0" text-anchor="end">43</text><text class="t1" x="316" y="155.0">68</text></g></svg><p class="bx"><span>As-Is</span><span>최종 개선안</span></p></div><div class="bc" style="--d:0.23s"><p class="mn">같은 미션 시간</p><p class="ms">미션 5개 평균 · 낮을수록 좋음</p><div class="bv"><strong class="bn"><b data-to="22" data-dec="0">22</b><em>초</em></strong><p class="ma">As-Is 40초</p></div><svg viewBox="-60 0 420 440" class="sl"><line class="sx" x1="0" y1="10" x2="0" y2="430"/><line class="sx" x1="300" y1="10" x2="300" y2="430"/><g class="ml"><title>영화 찾기 · As-Is 40초 → 최종 개선안 11초</title><line x1="0" y1="153.3" x2="300" y2="346.7"/><circle cx="0" cy="153.3" r="4"/><circle cx="300" cy="346.7" r="4"/></g><g class="ml"><title>상영 확인 · As-Is 53초 → 최종 개선안 30초</title><line x1="0" y1="66.7" x2="300" y2="220.0"/><circle cx="0" cy="66.7" r="4"/><circle cx="300" cy="220.0" r="4"/></g><g class="ml"><title>스페셜관 비교 · As-Is 48초 → 최종 개선안 28초</title><line x1="0" y1="100.0" x2="300" y2="233.3"/><circle cx="0" cy="100.0" r="4"/><circle cx="300" cy="233.3" r="4"/></g><g class="ml"><title>상영 시간 비교 · As-Is 19초 → 최종 개선안 21초</title><line x1="0" y1="293.3" x2="300" y2="280.0"/><circle cx="0" cy="293.3" r="4"/><circle cx="300" cy="280.0" r="4"/></g><g class="ml"><title>좌석 선택 · As-Is 41초 → 최종 개선안 21초</title><line x1="0" y1="146.7" x2="300" y2="280.0"/><circle cx="0" cy="146.7" r="4"/><circle cx="300" cy="280.0" r="4"/></g><g class="av"><title>평균 · As-Is 40초 → 최종 개선안 22초</title><line x1="0" y1="153.3" x2="300" y2="273.3" pathLength="1"/><circle class="c0" cx="0" cy="153.3" r="7"/><circle class="c1" cx="300" cy="273.3" r="8"/><text class="t0" x="-16" y="160.3" text-anchor="end">40</text><text class="t1" x="316" y="280.3">22</text></g></svg><p class="bx"><span>As-Is</span><span>최종 개선안</span></p></div><div class="bc" style="--d:0.31s"><p class="mn">헛누름</p><p class="ms">미션 5개 평균 · 낮을수록 좋음</p><div class="bv"><strong class="bn"><b data-to="2.2" data-dec="1">2.2</b><em>회</em></strong><p class="ma">As-Is 9.3회</p></div><svg viewBox="-60 0 420 440" class="sl"><line class="sx" x1="0" y1="10" x2="0" y2="430"/><line class="sx" x1="300" y1="10" x2="300" y2="430"/><g class="ml"><title>영화 찾기 · As-Is 5.6회 → 최종 개선안 2.2회</title><line x1="0" y1="345.3" x2="300" y2="390.7"/><circle cx="0" cy="345.3" r="4"/><circle cx="300" cy="390.7" r="4"/></g><g class="ml"><title>상영 확인 · As-Is 2.8회 → 최종 개선안 1.5회</title><line x1="0" y1="382.7" x2="300" y2="400.0"/><circle cx="0" cy="382.7" r="4"/><circle cx="300" cy="400.0" r="4"/></g><g class="ml"><title>스페셜관 비교 · As-Is 26.2회 → 최종 개선안 1.6회</title><line x1="0" y1="70.7" x2="300" y2="398.7"/><circle cx="0" cy="70.7" r="4"/><circle cx="300" cy="398.7" r="4"/></g><g class="ml"><title>상영 시간 비교 · As-Is 2.4회 → 최종 개선안 1.6회</title><line x1="0" y1="388.0" x2="300" y2="398.7"/><circle cx="0" cy="388.0" r="4"/><circle cx="300" cy="398.7" r="4"/></g><g class="ml"><title>좌석 선택 · As-Is 9.7회 → 최종 개선안 3.9회</title><line x1="0" y1="290.7" x2="300" y2="368.0"/><circle cx="0" cy="290.7" r="4"/><circle cx="300" cy="368.0" r="4"/></g><g class="av"><title>평균 · As-Is 9.3회 → 최종 개선안 2.2회</title><line x1="0" y1="296.0" x2="300" y2="390.7" pathLength="1"/><circle class="c0" cx="0" cy="296.0" r="7"/><circle class="c1" cx="300" cy="390.7" r="8"/><text class="t0" x="-16" y="303.0" text-anchor="end">9.3</text><text class="t1" x="316" y="397.7">2.2</text></g></svg><p class="bx"><span>As-Is</span><span>최종 개선안</span></p></div><div class="bc" style="--d:0.39s"><p class="mn">체감 쉬움</p><p class="ms">5점 만점 평균</p><div class="bv"><strong class="bn"><b data-to="4.3" data-dec="1">4.3</b><em>점</em></strong><p class="ma">As-Is 3.5점</p></div><svg viewBox="-60 0 420 440" class="sl"><line class="sx" x1="0" y1="10" x2="0" y2="430"/><line class="sx" x1="300" y1="10" x2="300" y2="430"/><g class="ml"><title>영화 찾기 · As-Is 2.4점 → 최종 개선안 4.5점</title><line x1="0" y1="228.0" x2="300" y2="60.0"/><circle cx="0" cy="228.0" r="4"/><circle cx="300" cy="60.0" r="4"/></g><g class="ml"><title>상영 확인 · As-Is 2.8점 → 최종 개선안 3.9점</title><line x1="0" y1="196.0" x2="300" y2="108.0"/><circle cx="0" cy="196.0" r="4"/><circle cx="300" cy="108.0" r="4"/></g><g class="ml"><title>스페셜관 비교 · As-Is 3.5점 → 최종 개선안 4.5점</title><line x1="0" y1="140.0" x2="300" y2="60.0"/><circle cx="0" cy="140.0" r="4"/><circle cx="300" cy="60.0" r="4"/></g><g class="ml"><title>상영 시간 비교 · As-Is 4.0점 → 최종 개선안 4.3점</title><line x1="0" y1="100.0" x2="300" y2="76.0"/><circle cx="0" cy="100.0" r="4"/><circle cx="300" cy="76.0" r="4"/></g><g class="ml"><title>좌석 선택 · As-Is 4.6점 → 최종 개선안 4.2점</title><line x1="0" y1="52.0" x2="300" y2="84.0"/><circle cx="0" cy="52.0" r="4"/><circle cx="300" cy="84.0" r="4"/></g><g class="av"><title>평균 · As-Is 3.5점 → 최종 개선안 4.3점</title><line x1="0" y1="140.0" x2="300" y2="76.0" pathLength="1"/><circle class="c0" cx="0" cy="140.0" r="7"/><circle class="c1" cx="300" cy="76.0" r="8"/><text class="t0" x="-16" y="147.0" text-anchor="end">3.5</text><text class="t1" x="316" y="83.0">4.3</text></g></svg><p class="bx"><span>As-Is</span><span>최종 개선안</span></p></div></div></div><div class="opt" id="c" data-last="1"><div class="lh "><p class="lk">프로젝트 목표 달성</p><h1 class="lt">스페셜관의 차이를 인지하고, 비교해서 고를 수 있게 됨</h1></div><div class="ch"><p class="mn">같은 미션 성공률</p><p class="ms">미션 5개 평균</p><strong class="hn"><b data-to="68" data-dec="0">68</b><em>%</em></strong><div class="hb"><div class="hbr"><span>As-Is</span><i style="--w:43%"></i><b>43%</b></div><div class="hbr f"><span>최종 개선안</span><i style="--w:68%"></i><b>68%</b></div></div></div><div class="cs"><div class="csr" style="--d:0.20s"><div class="aml"><p class="mn">같은 미션 시간</p><p class="ms">미션 5개 평균</p></div><div class="csb"><div class="hbr"><i style="--w:66.7%"></i><b>40초</b></div><div class="hbr f"><i style="--w:36.7%"></i><b>22초</b></div></div></div><div class="csr" style="--d:0.28s"><div class="aml"><p class="mn">헛누름</p><p class="ms">미션 5개 평균</p></div><div class="csb"><div class="hbr"><i style="--w:31.0%"></i><b>9.3회</b></div><div class="hbr f"><i style="--w:7.3%"></i><b>2.2회</b></div></div></div><div class="csr" style="--d:0.36s"><div class="aml"><p class="mn">체감 쉬움</p><p class="ms">5점 만점 평균</p></div><div class="csb"><div class="hbr"><i style="--w:70.0%"></i><b>3.5점</b></div><div class="hbr f"><i style="--w:86.0%"></i><b>4.3점</b></div></div></div></div><div class="cn"><p class="gn">3차에 새로 넣은 미션</p><div class="cnr"><p class="mn">스페셜관 골라 예매</p><strong class="bn sm"><b data-to="100" data-dec="0">100</b><em>%</em></strong><p class="ma">15명 중 15명</p></div><div class="cnr"><p class="mn">데이트 관 고르기</p><strong class="bn sm"><b data-to="93" data-dec="0">93</b><em>%</em></strong><p class="ma">15명 중 14명</p></div></div></div></div></div><script>
 var T=[].slice.call(document.querySelectorAll('.tabs button')),O=[].slice.call(document.querySelectorAll('.opt')),cur=0,k=0,tm=[];
 function eo(t){return 1-Math.pow(1-t,3);}
-function cnt(scope){[].forEach.call(scope,function(el){var to=+el.dataset.to;el.textContent='0';var t0=performance.now()+250;(function f(n){var t=Math.max(0,Math.min(1,(n-t0)/1000));el.textContent=Math.round(to*eo(t));if(t<1)requestAnimationFrame(f);})(performance.now());});}
+function cnt(scope){[].forEach.call(scope,function(el){var to=+el.dataset.to,dd=+(el.dataset.dec||0);el.textContent=(0).toFixed(dd);var t0=performance.now()+400;(function f(n){var t=Math.max(0,Math.min(1,(n-t0)/1100));el.textContent=(to*eo(t)).toFixed(dd);if(t<1)requestAnimationFrame(f);})(performance.now());});}
 function setK(n){var o=O[cur],last=+o.dataset.last;n=Math.max(0,Math.min(last,n));if(n===k&&o.classList.contains('k'+n))return;var up=n>k;k=n;
-  for(var i=1;i<=3;i++)o.classList.toggle('k'+i,i<=k);
-  if(o.id==='b')bset(k);}
-function bset(n){var o=document.getElementById('b');[].forEach.call(o.querySelectorAll('[data-i]'),function(e){e.classList.toggle('cur',+e.dataset.i===n);});}
-[].forEach.call(document.querySelectorAll('#b .bls li'),function(li){li.onclick=function(){if(O[cur].id==='b')setK(+li.dataset.i);};});
-function show(i){i=(i+O.length)%O.length;O.forEach(function(o,j){o.classList.toggle('on',j===i);o.classList.remove('k1','k2','k3');});bset(0);T.forEach(function(t,j){t.classList.toggle('on',j===i);});
+  for(var i=1;i<=3;i++)o.classList.toggle('k'+i,i<=k);}
+function show(i){i=(i+O.length)%O.length;O.forEach(function(o,j){o.classList.toggle('on',j===i);o.classList.remove('k1','k2','k3');});T.forEach(function(t,j){t.classList.toggle('on',j===i);});
   document.documentElement.classList.toggle('dk',O[i].classList.contains('dark'));history.replaceState(null,'','#'+O[i].id);cur=i;k=0;
-  tm.forEach(clearTimeout);tm=[];if(O[i].id==='a')tm.push(setTimeout(function(){if(cur===i&&k===0)setK(1);},1800));}
+  tm.forEach(clearTimeout);tm=[];cnt(O[i].querySelectorAll('[data-to]'));if(O[i].id!=='c')tm.push(setTimeout(function(){if(cur===i&&k===0)setK(1);},1300));}
 T.forEach(function(t,j){t.onclick=function(){show(j);t.blur();};});
 addEventListener('keydown',function(e){if(['Enter','ArrowDown',' ','PageDown'].indexOf(e.key)>-1){e.preventDefault();setK(k+1);}else if(['ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();setK(k-1);}
   else if(e.key==='ArrowRight'){show(cur+1);}else if(e.key==='ArrowLeft'){show(cur-1);}});

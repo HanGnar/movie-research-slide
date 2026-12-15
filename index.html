@@ -830,9 +830,18 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 #sdi .dh .dsl i{font-style:normal;color:var(--ink3);margin-right:12px}
 #sdi .dh{transition:opacity .35s ease,transform 1s cubic-bezier(.16,1,.3,1)}
 #sdi .dh.swp{opacity:0;transition:opacity .2s ease}
+/* 첫 화면 안내(12-15 사용자 "포폴 발표 웹처럼 엔터 눌러서 넘기라는 안내"): hjm-presentation HG-WEBGUIDE와 같은 글 · 모양, 처음(아직 아무 장도 안 연 때)에만 보이고 넘기면 옅게 사라짐 */
+.guide{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:0 24px;opacity:0;transition:opacity .35s ease;pointer-events:none}
+html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9s ease both}
+@keyframes guideIn{from{opacity:0}to{opacity:1}}
+.guide p{margin:0;font-size:clamp(22px,2.5vw,36px);line-height:1.3;font-weight:300;letter-spacing:-.03em;color:#0E1A2B}
+.guide small{font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:-.01em;color:#5B6676}
+.guide .m{display:none}
+@media (hover:none) and (pointer:coarse){.guide .d{display:none}.guide .m{display:inline}}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
+<div class="guide" aria-hidden="true"><p><span class="d">Enter 키를 누르거나 스크롤하면 넘어가요</span><span class="m">화면을 위로 밀면 넘어가요</span></p><small><span class="d">뒤로 가려면 위로 스크롤하세요</span><span class="m">뒤로 가려면 아래로 미세요</span></small></div>
 <div class="stage"><div class="slide" id="slide">
 
 <!-- ── 0 오프닝 영상 ── -->

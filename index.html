@@ -890,7 +890,7 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 <div class="stage"><div class="slide" id="slide">
 
 <!-- ── 0 오프닝 영상 ── -->
-<div class="scene hide op" id="sop"><video class="opv" src="opening.mp4?v=3" poster="opening_poster.jpg?v=2" playsinline preload="auto"></video></div>
+<div class="scene hide op" id="sop"><video class="opv" src="opening.mp4?v=4" poster="opening_poster.jpg?v=2" playsinline preload="auto"></video></div>
 
 <!-- ── 1 영화 산업 리서치 ── -->
 <div class="scene hide" id="s1">
@@ -1654,8 +1654,8 @@ function restore(s,wait){
   if(s.sm&&SM)SM.jump(4);
   later(function(){s.el.classList.remove('hide');},wait);
 }
-/* 01 오프닝(PM4 12-15, 사용자 '마블 나오고 Enter 눌러야 뉴스'): 인트로 끝 검은 화면(37.6초)에서 소리를 줄이며 멈춤 → Enter로 뉴스(37.87초~) 재생. 인트로 중 Enter는 뉴스로 건너뜀, 뉴스 중 Enter는 다음 장 */
-var OPG=(function(){var J=37.6,F=37.1,st=2,raf=0,v0=null;
+/* 01 오프닝(PM4 12-15, 사용자 '마블 나오고 Enter 눌러야 뉴스'): 인트로 끝 검은 화면(36.6초)에서 소리를 줄이며 멈춤 → Enter로 뉴스(36.9초~) 재생. 12-15 PM3: 사용자 '맨 앞 검정 1초 줄여' → 영상 앞 1초를 잘라 J · F를 1초씩 당김. 인트로 중 Enter는 뉴스로 건너뜀, 뉴스 중 Enter는 다음 장 */
+var OPG=(function(){var J=36.6,F=36.1,st=2,raf=0,v0=null;
   function loop(){if(!v0)return;if(st===0&&!v0.paused){var t=v0.currentTime;if(t>=F)v0.volume=Math.max(0,Math.min(1,1-(t-F)/(J-F)));if(t>=J){v0.pause();st=1;v0.volume=1;}}raf=requestAnimationFrame(loop);}
   function arm(v){v0=v;st=0;v.volume=1;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
   function done(v){v0=v;st=2;v.volume=1;cancelAnimationFrame(raf);}

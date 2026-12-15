@@ -496,11 +496,11 @@ html.dark .ctn:not(.show){background:rgba(44,44,48,.62);box-shadow:0 6px 18px rg
 .ctn.show{top:14px;height:52px;border-radius:26px;transition:top .7s cubic-bezier(.32,.72,0,1),width .7s cubic-bezier(.32,.72,0,1),height .7s cubic-bezier(.32,.72,0,1),border-radius .7s cubic-bezier(.32,.72,0,1),opacity .4s ease,background .6s,box-shadow .6s}   /* 12-16 사용자 "펼쳐질 때 위 벽에 붙이지 말고 알약으로 내려오게" */
 .ctn.show::before,.ctn.show::after{opacity:0;transition:opacity .15s ease}
 .ctc{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
-.ctr{position:absolute;left:50%;top:10px;transform:translateX(-50%) scale(.92);transform-origin:50% 0;display:flex;gap:2px;white-space:nowrap;opacity:0;filter:blur(0);transition:opacity .2s ease,transform .45s cubic-bezier(.32,.72,0,1)}
+.ctn .ctr{position:absolute;left:50%;top:10px;transform:translateX(-50%) scale(.92);transform-origin:50% 0;display:flex;gap:2px;white-space:nowrap;opacity:0;filter:blur(0);transition:opacity .2s ease,transform .45s cubic-bezier(.32,.72,0,1)}
 .ctn.show .ctr{opacity:1;transform:translateX(-50%);transition:opacity .4s ease .12s,transform .6s cubic-bezier(.32,.72,0,1) .04s}
-.ctr button{position:relative;z-index:1;flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#5B6675;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .3s ease,background .3s ease}
-.ctr button:hover{color:#0E1A2B;background:rgba(255,255,255,.45)}
-.ctr button.cur{color:#0E1A2B}
+.ctn .ctr button{position:relative;z-index:1;flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#5B6675;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .3s ease,background .3s ease}
+.ctn .ctr button:hover{color:#0E1A2B;background:rgba(255,255,255,.45)}
+.ctn .ctr button.cur{color:#0E1A2B}
 .cti{position:absolute;left:0;top:0;height:32px;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06);opacity:0;z-index:0;pointer-events:none;transition:left .6s cubic-bezier(.32,.72,0,1),width .6s cubic-bezier(.32,.72,0,1),opacity .3s,background .6s}
 .cts{position:absolute;left:18px;right:18px;top:52px;height:1px;background:rgba(14,26,43,.07);opacity:0;transition:opacity .3s ease}
 .ctn.dd .cts{opacity:1;transition:opacity .4s ease .1s}
@@ -514,9 +514,9 @@ html.dark .ctn:not(.show){background:rgba(44,44,48,.62);box-shadow:0 6px 18px rg
 .ctl button.cur b{color:#0E1A2B}
 .ctw{position:fixed;left:0;right:0;top:0;height:26px;z-index:49}
 html.dark .ctn{background:rgba(28,28,30,.42);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.10)}
-html.dark .ctr button,html.dark .ctl button{color:rgba(255,255,255,.66)}
-html.dark .ctr button:hover,html.dark .ctl button:hover{color:#fff;background:rgba(255,255,255,.08)}
-html.dark .ctr button.cur,html.dark .ctl button.cur,html.dark .ctl button.cur b{color:#fff}
+html.dark .ctn .ctr button,html.dark .ctl button{color:rgba(255,255,255,.66)}
+html.dark .ctn .ctr button:hover,html.dark .ctl button:hover{color:#fff;background:rgba(255,255,255,.08)}
+html.dark .ctn .ctr button.cur,html.dark .ctl button.cur,html.dark .ctl button.cur b{color:#fff}
 html.dark .cti,html.dark .ctl button.cur{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 html.dark .cts{background:rgba(255,255,255,.12)}
 html.onop .ctn:not(.show){opacity:0}

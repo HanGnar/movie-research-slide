@@ -1442,11 +1442,11 @@ S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});
 <script>
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
-var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,11,24,25,8,10,17,18,20];   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
+var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,11,8,10,17,18,20,24,25];   /* 12-16 사용자 '목표 다음에 나오는 AI활용은 맨 마지막에' */   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
 if(BRIEF){root.classList.add('brief');(function(){   /* 24 · 25: 짧은 판에만 있는 문장 장(맨 뒤에 붙여 원래 1~23장 번호는 그대로), 사용자 12-16 '이거 다음에 AI를 활용한 방식으로 사용성 테스트를 … 모았다랑 … 프로토타입까지 제작해보았다로' */
   var last=document.getElementById('send');
   function ph(v,x,y,d){return '<div class="uph" style="--x:'+x+'px;--y:'+y+'px;--d:'+d+'s"><div class="uvs"><video data-bz="'+v+'" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div>';}
-  var BX=[['사용성 테스트 방식','AI를 활용해 사용성 테스트를<br>링크로 만들고, 1차부터 3차까지의<br>데이터를 모음',ph('ut_link.mp4',125,65,.15)+ph('brief/results_rec.mp4?v=1',545,185,.3),'참가자 · 결과 웹','사용성 테스트 링크 · 1 · 2 · 3차 결과 웹(폰 화면)'],
+  var BX=[['사용성 테스트 방식','AI를 활용해 사용성 테스트를<br>링크로 만들고, 1차부터 3차까지의<br>데이터를 모음',ph('ut_link.mp4',125,65,.15)+ph('brief/results_rec.mp4?v=2',545,185,.3),'참가자 · 결과 웹','사용성 테스트 링크 · 1 · 2 · 3차 결과 웹(폰 화면)'],
           ['프로토타입 제작','이 데이터를 화면 설계에서 멈추지 않고,<br>롯데시네마 디자인 시스템을 스킬화하여<br>실제 작동하는 프로토타입까지 제작함',ph('brief/proto_rec.mp4?v=1',335,120,.15),'To-Be 프로토타입','AI가 기능을 차례로 조작한 화면']];
   BX.forEach(function(x,i){var d=document.createElement('div');d.className='scene hide ivs bsc';d.id='sb'+(i+1);d.style.setProperty('--mready','1');
     d.innerHTML='<div class="card upw upw2">'+x[2]+'</div><div class="ivl"><p class="ivk fx" style="--d:.05s">'+x[0]+'</p><h1 class="ttl">'+x[1]+'</h1></div><p class="ivm fx" style="--d:.5s"><b>'+x[3]+'</b>'+x[4]+'</p>';

@@ -645,6 +645,51 @@ html.tall .ivs{overflow:hidden}
 #sr2 .dib{box-sizing:border-box;min-height:159px}
 /* /sr2 */
 /* siu3 */.uvs.u3e{background:#F1F3F6}
+
+/* 15 최종 개선안 화면 변화(#sfn, PM4 12-15, 시안 A안): 항목마다 1차 · 2차 · 3차 화면을 한 번에, 3차는 흰 카드로 묶어 크게 */
+#sfn .fnt{position:absolute;left:60px;right:60px;top:66px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em}
+#sfn .fntb{position:absolute;left:0;right:0;top:142px;display:flex;justify-content:center;gap:30px}
+#sfn .fntb button{border:0;background:none;font:inherit;font-size:21px;font-weight:600;color:#B4BBC6;cursor:pointer;letter-spacing:-0.02em;transition:color .35s ease}
+#sfn .fntb button i{font-style:normal;font-size:15px;font-weight:500;margin-right:7px}
+#sfn .fntb button.cur{color:#0E1A2B}
+#sfn .fntb button.cur i{color:#2F6BFF}
+#sfn .fnr{position:absolute;left:0;right:0;top:206px;display:flex;justify-content:center;align-items:flex-start;gap:44px}
+#sfn .fnc{width:248px;margin-top:76px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+#sfn .fnc+.fnc{transition-delay:.08s}
+#sfn .fnl{font-size:17px;font-weight:600;color:#8C95A3;margin-bottom:12px;letter-spacing:-0.01em}
+#sfn .fnk{width:700px;margin-left:28px;padding:26px 34px 22px;background:#fff;border:1.5px solid rgba(47,107,255,.32);border-radius:24px;box-shadow:0 24px 60px rgba(47,107,255,.10),0 2px 8px rgba(14,26,43,.04);opacity:0;transform:translateY(32px);transition:opacity .6s ease .28s,transform 1s cubic-bezier(.16,1,.3,1) .28s}
+#sfn .fnk .fnl{color:#2F6BFF;margin-bottom:6px}
+#sfn .fnh{font-size:30px;font-weight:700;line-height:1.3;color:#0E1A2B;letter-spacing:-0.03em;word-break:keep-all}
+#sfn .fnps{margin-top:20px;display:flex;justify-content:center;gap:30px}
+#sfn .fnp{width:284px}
+#sfn .fnp+.fnp{opacity:0;transform:translateY(16px);transition:opacity .5s ease .7s,transform .9s cubic-bezier(.16,1,.3,1) .7s}
+#sfn .fnr.up .fnc,#sfn .fnr.up .fnk,#sfn .fnr.up .fnp+.fnp{opacity:1;transform:none}
+#sfn .fnr.gone>*{opacity:0!important;transform:none!important;transition:opacity .28s ease!important}
+#sfn .fph{position:relative;width:100%;aspect-ratio:1350/2760;filter:drop-shadow(0 12px 22px rgba(14,26,43,.14))}
+#sfn .fsc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%;isolation:isolate}
+#sfn .fsc img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sfn .fsc svg{position:absolute;inset:0;width:100%;height:100%}
+#sfn .ffr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sfn .fdm{fill:rgba(10,16,26,.42);opacity:0;transition:opacity .6s ease}
+#sfn .fbx{fill:none;stroke:#2F6BFF;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s ease}
+#sfn .fnr.up .fdm{opacity:1;transition-delay:.55s}
+#sfn .fnr.up .fbx{opacity:1;transition-delay:calc(.8s + var(--i)*.1s)}
+#sfn .fnr.up .fnk .fdm{transition-delay:.95s}
+#sfn .fnr.up .fnk .fbx{transition-delay:calc(1.2s + var(--i)*.1s)}
+#sfn .fnr.up .fnk .fnp+.fnp .fdm{transition-delay:1.3s}
+#sfn .fnr.up .fnk .fnp+.fnp .fbx{transition-delay:calc(1.55s + var(--i)*.1s)}
+#sfn .fcp{margin-top:18px}
+#sfn .fcp h3{font-size:21px;font-weight:700;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em;word-break:keep-all}
+#sfn .fcp li{list-style:none;margin-top:5px;font-size:17px;line-height:1.45;color:#3B4758;word-break:keep-all}
+#sfn .fnc .fcp h3{color:#3B4758}
+#sfn .fnc .fcp li{color:#8C95A3}
+#sfn .fnk .fcp h3{font-size:22px}
+#sfn .fnk .fcp li{font-size:18px}
+#sfn .fnps.one .fnp{width:auto;display:flex;align-items:center;gap:44px}
+#sfn .fnps.one .fph{width:284px;flex:none}
+#sfn .fnps.one .fcp{margin-top:0;width:300px}
+#sfn .fnps.one .fcp h3{font-size:26px}
+#sfn .fnps.one .fcp li{font-size:19px;margin-top:8px}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -887,6 +932,14 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- /siu3 -->
 
+<!-- ── 15 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 롯데시네마_웹발표_최종개선안_시안 A안. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴) ── -->
+<div class="scene hide" id="sfn">
+<h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
+<nav class="fntb" aria-label="항목"></nav>
+<div class="fnr"></div>
+</div>
+<!-- /sfn -->
+
 <div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
 </div></div>
@@ -1003,6 +1056,60 @@ function two(v,o){return cell(v)+(o?'<em>1차 '+cell(o)+'</em>':'');}
   function reset(){tms.forEach(clearTimeout);tms=[];k=-1;lastP=null;scr.classList.remove('show');ov.innerHTML='';co.innerHTML='';mark(null);lb.textContent='';ib.innerHTML='';screen(INS[0].ph,INS[0],1,true);}
   reset();
   return {set:set,reset:reset,get k(){return k;},last:INS.length-1,el:sc};})();
+// 15 최종 개선안 화면 변화: k 0–5 항목. 화면 1차 = tp/(기존 앱), 2차 = di/tb/(1차 링크 평가 To-Be), 3차 = fn/(최종 개선안, 3차 평가 장표 캡처). 상자 = 그림 원래 크기 기준
+var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
+  var SRC={s1:'tp/s1.jpg',s2:'tp/s2.jpg',s3m:'tp/s3m.jpg',s5:'tp/s5.jpg',d4_content:'di/tb/d4_content.png',h3_cmp:'di/tb/h3_cmp.png',a3_cmp:'di/tb/a3_cmp.png',i2_pop:'di/tb/i2_pop.png',b2_view:'di/tb/b2_view.png',f1_pt_sp:'di/tb/f1_pt_sp.png'};
+  function src(n){return SRC[n]||('fn/'+n+'.webp');}
+  var A=[
+   {t:'영화 찾기',h:'검색이 홈 맨 위로 올라옴',r:[
+    {img:'s1',b:[[276,58,100,36]],h:'검색 아이콘 없음',l:['영화 목록을 넘기며 찾음']},
+    {img:'d4_content',b:[[18,232,826,100]],h:'검색 화면 추가',l:['영화 · 콘텐츠 · 이벤트를 한 번에 찾음']},
+    [{img:'home',b:[[18,232,826,100],[14,446,846,64]],h:'홈 맨 위 검색창',l:['들어오자마자 바로 검색','관람 목적별로 영화 거르기']}]]},
+   {t:'영화관 비교',h:'비교 기능 이름을 ‘영화관 비교하기’로',r:[
+    {img:'s2',b:[[14,160,110,46],[12,450,180,36]],h:'영화관 칸을 열어야 바뀜',l:['‘잠실’ 없이 ‘월드타워’로만 표시']},
+    {img:'h3_cmp',b:[[650,458,172,46],[16,890,828,820]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
+    [{img:'f1k',b:[[606,466,236,58]],h:'‘영화관 비교하기’ 버튼',l:['날짜 바로 위, 이름으로 기능을 알 수 있음']},
+     {img:'f41',b:[[650,466,190,58],[16,896,828,820]],h:'비교 중엔 ‘비교 끝내기’',l:['날짜 · 영화는 그대로 두고 두 열 비교']}]]},
+   {t:'스페셜관 비교',h:'관 설명을 회차 고르는 자리로',r:[
+    {img:'s3m',b:[[278,218,104,72]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
+    {img:'a3_cmp',b:[[14,784,770,62],[14,890,830,700]],h:'예매 화면 안 비교표',l:['화면 · 사운드 · 좌석 · 요금을 표로']},
+    [{img:'f1k',b:[[18,744,826,64],[18,846,826,132]],h:'관을 고르면 관 카드',l:['사진과 한 줄 설명을 회차 위에 표시']},
+     {img:'f9',b:[[0,268,860,540],[20,1318,820,180],[20,1700,820,98]],h:'관 설명 화면',l:['화면 · 소리 · 좌석 차이를 영상으로','‘이 관 회차 보기’로 예매로 돌아감']}]]},
+   {t:'대안 찾기',h:'고른 회차를 고정하고 조건으로 거름',r:[
+    {img:'s5',b:[[10,552,372,244]],h:'다른 회차로 넘어갈 방법 없음',l:['자리가 없으면 처음부터 다시 고름']},
+    {img:'i2_pop',b:[[14,280,830,94],[14,640,580,292]],h:'같은 조건으로 다른 영화관',l:['가까운 영화관 순으로 회차 표시']},
+    [{img:'f5o',b:[[34,358,796,170],[34,650,524,82]],h:'지금 고른 회차를 위에 고정',l:['관 종류 · 앞뒤 1시간으로 거르기','회차마다 시간 차이 표시']}]]},
+   {t:'좌석 시야',h:'관 모델로 360° 둘러보기',r:[
+    {img:'s5',b:[[36,304,322,96]],h:'좌석 위치만 보임',l:['앉았을 때의 시야는 알 수 없음']},
+    {img:'b2_view',b:[[0,222,860,598],[16,876,828,214]],h:'좌석 시야 화면 추가',l:['좌석끼리 시야 비교']},
+    [{img:'f7b',b:[[0,222,860,598],[714,666,112,128]],h:'끌어서 360° 둘러보기',l:['앞 열 · 뒤 열로 한 줄씩 옮기며 비교']}]]},
+   {t:'스페셜관 추천',h:'홈에서 영화에 맞는 관을 먼저 제안',r:[
+    {img:'s1',b:[[8,498,378,190]],h:'인기 순위만 보임',l:['스페셜관 제안 없음']},
+    {img:'f1_pt_sp',b:[[0,246,860,66],[16,344,832,58]],h:'스페셜관 상영 영화 모아 보기',l:['영화 찾기의 스페셜관 탭']},
+    [{img:'f8',b:[[18,360,626,694]],h:'‘스페셜관에서 보면 더 좋은 영화’',l:['관람평 · 영화 정보로 고른 이유 한 줄']},
+     {img:'f8r',b:[[20,658,820,244],[20,974,840,672],[40,1700,780,98]],h:'추천 이유 화면',l:['어느 관이 좋은지 먼저 · 달라지는 장면','추천한 관으로 바로 예매']}]]}
+  ];
+  var row=sc.querySelector('.fnr'),tb=sc.querySelector('.fntb'),k=-1,tm=0,pre=false,uid=0;
+  tb.innerHTML=A.map(function(a,i){return '<button type="button"><i>0'+(i+1)+'</i>'+a.t+'</button>';}).join('');
+  function ph(s){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
+    function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="'+rx+'"'+x+'/>';}
+    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs><rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>'+s.b.map(function(r,i){return rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
+  function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
+  function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
+    '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
+    '<div class="fnk"><p class="fnl">3차 · 최종 개선안</p><p class="fnh">'+a.h+'</p><div class="fnps'+(a.r[2].length<2?' one':'')+'">'+a.r[2].map(function(s){return '<div class="fnp">'+ph(s)+cp(s)+'</div>';}).join('')+'</div></div>';}
+  function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].concat(a.r[2]).forEach(function(s){var im=new Image();im.src=src(s.img);});});}
+  function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
+  function set(n,instant){preload();clearTimeout(tm);k=n;tabs();
+    if(instant||!row.innerHTML){row.classList.remove('gone','up');row.innerHTML=html(A[n]);
+      if(instant){row.classList.add('reset');row.classList.add('up');void row.offsetWidth;row.classList.remove('reset');}
+      else{void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});}
+      return;}
+    row.classList.add('gone');
+    tm=setTimeout(function(){row.classList.remove('up','gone');row.innerHTML=html(A[n]);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
+  function reset(){clearTimeout(tm);k=-1;row.innerHTML='';row.classList.remove('up','gone');tabs();preload();}
+  [].forEach.call(tb.children,function(b,i){b.addEventListener('click',function(e){e.stopPropagation();if(i!==k)set(i);});});
+  return {set:set,reset:reset,get k(){return k;},last:A.length-1,el:sc};})();
 var BM=(function(){var sc=document.getElementById('sbm');if(!sc)return null;var k=0;
   var pcs=[].slice.call(sc.querySelectorAll('.bk2 .pc')),lb=[].slice.call(sc.querySelectorAll('.b2g p,.b2c>div')),bt;
   function car(f){pcs.forEach(function(c,i){var d=i-f,ad=Math.abs(d);c.style.setProperty('--tx',(d*300+(d?(d>0?90:-90):0))+'px');c.style.setProperty('--sc',d?.74:1);c.style.setProperty('--op',ad>2?0:(d?(ad>1?.3:.55):1));c.style.setProperty('--ad',ad);c.classList.toggle('cur',d===0);});
@@ -1173,6 +1280,7 @@ function clear(s){if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySel
 function sceneOff(s){s.el.classList.add('hide');}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
+  if(FN&&s.el===FN.el){FN.reset();later(function(){FN.set(0);},wait+250);}
   if(R2&&s.el===R2.el){R2.reset();later(function(){R2.set(0);},wait+250);var re2=s.el;re2.classList.add('pnt','pre');void re2.offsetWidth;re2.classList.remove('pnt');later(function(){re2.classList.remove('pre');},wait+80);}
   if(BM&&s.el===BM.el){var be=s.el;be.classList.add('pnt','pre','bin');later(function(){be.classList.remove('bin');},wait+1600);BM.set(0,true);be.classList.add('pnt');void be.offsetWidth;be.classList.remove('pnt');later(function(){be.classList.remove('pre');},wait+80);}
   if(DI&&s.el===DI.el){DI.reset();later(function(){DI.set(0);},wait+250);var de=s.el;de.classList.add('pnt','pre');void de.offsetWidth;de.classList.remove('pnt');later(function(){de.classList.remove('pre');},wait+80);}
@@ -1187,6 +1295,7 @@ function play(s,wait){
 }
 // 뒤로: 앞 장은 다 그려진 모습으로 옅게 나타남
 function restore(s,wait){
+  if(FN&&s.el===FN.el){FN.set(FN.last,true);}
   if(R2&&s.el===R2.el){s.el.classList.remove('pre');R2.set(R2.last,true);}
   if(BM&&s.el===BM.el){s.el.classList.remove('pre','bin');BM.set(BM.last,true);}
   if(DI&&s.el===DI.el){s.el.classList.remove('pre');DI.set(DI.last,true);}
@@ -1205,6 +1314,7 @@ function go(d){
   if(cs&&BM&&cs.el===BM.el){if(d>0&&BM.k<BM.last){BM.set(BM.k+1);return;}if(d<0&&BM.k>0){BM.set(BM.k-1);return;}}
   if(cs&&R2&&cs.el===R2.el){if(d>0&&R2.k<R2.last){R2.set(R2.k+1);return;}if(d<0&&R2.k>0){R2.set(R2.k-1);return;}}
   if(cs&&DI&&cs.el===DI.el){if(d>0&&DI.k<DI.last){DI.set(DI.k+1);return;}if(d<0&&DI.k>0){DI.set(DI.k-1);return;}}
+  if(cs&&FN&&cs.el===FN.el){if(d>0&&FN.k<FN.last){FN.set(FN.k+1);return;}if(d<0&&FN.k>0){FN.set(FN.k-1);return;}}
   if(cs&&QS&&cs.el===QS.el){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}
   var n=clamp(step+d,0,N);if(n===step)return;sw(n,d);
 }
@@ -1222,7 +1332,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','3차 사용성 테스트'];
+var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','3차 사용성 테스트','최종 개선안 화면 변화'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));

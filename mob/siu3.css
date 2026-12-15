@@ -1,1 +1,15 @@
 /* #siu3 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #siu3{--mready:1} */
+/* 폰: 머리말 → 제목 → 버튼 → 폰 두 대(나란히) → 참가자 줄. 폰은 기울기 없이 제자리에서 옅게 */
+html.mob #siu3{display:flex;flex-direction:column}
+html.mob #siu3 .ivl{position:static;order:1;width:auto;display:block;padding-top:14px}
+html.mob #siu3 .ivk{font-size:13px;margin-bottom:10px}
+html.mob #siu3 .ivl .ttl{font-size:24px;line-height:1.38;transform:none}
+html.mob #siu3 .ivbs{margin-top:20px;gap:8px}
+html.mob #siu3 .ivbtn{font-size:14px;padding:10px 14px 10px 16px;gap:6px;white-space:normal;flex:0 1 auto}
+html.mob #siu3 .ivba svg{width:14px;height:14px}
+html.mob #siu3 .upw{position:relative!important;order:2;left:auto;top:auto;width:100%;height:auto;display:flex!important;flex-direction:row;justify-content:center;align-items:flex-start;gap:16px;margin-top:28px;flex:none}
+html.mob #siu3 .upw .uph,html.mob #siu3 .upw.up .uph{position:relative;left:auto;top:auto;width:min(44vw,170px);height:auto;aspect-ratio:370/757;transform:none}
+html.mob #siu3 .upw .uph:nth-child(2){margin-top:24px}
+html.mob #siu3 .ivm{position:static;order:3;margin-top:22px;font-size:13px;gap:10px;flex-wrap:wrap}
+@media (orientation:landscape){html.mob #siu3 .upw .uph{width:150px}}
+#siu3{--mready:1}

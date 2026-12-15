@@ -1,1 +1,19 @@
 /* #sr3 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sr3{--mready:1} */
+/* 폰: 머리말 → 제목 → 표(가로로 밀어 봄, 첫 칸 고정) → 폰 화면 */
+html.mob #sr3 .dlf{position:static;width:auto;height:auto;display:block;padding-top:14px}
+html.mob #sr3 .dkk{font-size:13px}
+html.mob #sr3 .r3t{margin:6px 0 0;font-size:24px;line-height:1.38;word-break:keep-all}
+html.mob #sr3 .dtw{margin:18px calc(-1 * var(--mpad)) 0;padding:0 var(--mpad);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+html.mob #sr3 .dtw::-webkit-scrollbar{display:none}
+html.mob #sr3 .dtw{display:block}
+html.mob #sr3 .it{width:820px;min-width:820px;flex:none;table-layout:fixed;overflow:visible}
+html.mob #sr3 .it th,html.mob #sr3 .it td{padding:10px 6px;font-size:14px}
+html.mob #sr3 .it th i{font-size:13px}
+html.mob #sr3 .it td small,html.mob #sr3 .it td em{font-size:13px}
+html.mob #sr3 .it td.op{font-size:13px;white-space:normal}
+html.mob #sr3 .it th:first-child,html.mob #sr3 .it td.rh{position:sticky;left:0;z-index:1;width:88px;padding-left:12px;background:#fff}
+html.mob #sr3 .it th:first-child{background:#F3F5F8}
+html.mob #sr3 .drt{position:static;width:auto;height:auto;display:flex;justify-content:center;margin-top:24px}
+html.mob #sr3 .dph{height:auto;width:min(60vw,240px)}
+@media (orientation:landscape){html.mob #sr3 .dph{width:180px}}
+#sr3{--mready:1}

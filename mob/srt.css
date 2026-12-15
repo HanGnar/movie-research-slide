@@ -1,1 +1,26 @@
 /* #srt 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #srt{--mready:1} */
+/* 폰: 머리말 → 제목 → 전체 보기 버튼 → 말풍선 셋(세로로) → 까치 옷 단체 사진. 꼬리는 마지막 말풍선만(사진을 가리킴). 전체 보기 창은 화면 가득 */
+html.mob #srt .rth{position:static;padding-top:14px;font-size:24px;line-height:1.38}
+html.mob #srt .rtk{font-size:13px;margin-bottom:8px}
+html.mob #srt .rtbw{position:static;display:flex;margin-top:16px;transform:none}
+html.mob #srt .rtbw .rtb{flex:none}
+html.mob #srt .rtb{font-size:14px;padding:10px 14px 10px 16px;gap:6px}
+html.mob #srt .rtb .ivba svg{width:14px;height:14px}
+html.mob #srt .rtqs{position:static;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+html.mob #srt .rtq{padding:20px 20px 22px;border-radius:20px;transform:translateY(16px)}
+html.mob #srt .rtq.up{transform:none}
+html.mob #srt .rtl{font-size:13px}
+html.mob #srt .rt1{margin-top:10px;font-size:18px;line-height:1.42}
+html.mob #srt .rt2{margin-top:8px;font-size:15px;line-height:1.55}
+html.mob #srt .rtq .rtt{display:none}
+html.mob #srt .rtq:last-child .rtt{display:block;left:calc(50% - 13px);right:auto}
+html.mob #srt .rtm{position:relative;left:auto;bottom:auto;width:min(100%,420px);margin:20px auto 0;transform:translateY(30px)}
+html.mob #srt .rtm.up{transform:none}
+html.mob #srt .rtpop{position:fixed;z-index:300}
+html.mob #srt .rtd{width:calc(100vw - 24px);max-height:calc(var(--mvh,100vh) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 26px;border-radius:20px}
+html.mob #srt .rtdh{padding-bottom:16px}
+html.mob #srt .rtdh p{font-size:20px}
+html.mob #srt .rtx0{width:40px;height:40px}
+html.mob #srt .rtdb{grid-template-columns:1fr;gap:24px;padding-top:20px}
+html.mob #srt .rtx{margin-top:10px;font-size:15px;line-height:1.7}
+#srt{--mready:1}

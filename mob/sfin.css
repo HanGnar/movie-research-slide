@@ -1,1 +1,7 @@
 /* #sfin 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #sfin{--mready:1} */
+/* 폰: 사진은 화면 가득(가운데 기준 자름), 글 두 줄은 가운데. 긴 둘째 줄은 폰 폭에서 줄바꿈 */
+html.mob #sfin{overflow:hidden}
+html.mob #sfin .sfi{object-position:50% 50%}
+html.mob #sfin .hk{padding:0 24px;font-size:22px;line-height:1.5;word-break:keep-all}
+@media (orientation:landscape){html.mob #sfin .hk{font-size:24px}}
+#sfin{--mready:1}

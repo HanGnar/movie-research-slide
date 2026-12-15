@@ -1,1 +1,23 @@
-/* #scn 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #scn{--mready:1} */
+/* #scn 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 html.mob #scn .cng{display:none!important}
+html.mob #scn.gm .cntw{opacity:1;transition:opacity .6s ease}
+#scn{--mready:1} */
+/* 폰: 머리말 → 제목 → 사용성 테스트 표 → 사후 설문 표 → 폰 화면. 표 첫 칸은 이름 위 · 설명 아래로 쌓음. 19 표에서 날아오는 흰 상자는 1920 좌표 기준이라 폰에서는 숨기고 표가 제자리에서 보임 */
+html.mob #scn .cnl{position:static;width:auto;height:auto;display:block;padding-top:14px}
+html.mob #scn .cnk{font-size:13px}
+html.mob #scn .cnt{margin-top:6px;font-size:24px;line-height:1.38;word-break:keep-all}
+html.mob #scn .cntw{margin-top:18px;gap:12px}
+html.mob #scn .cnit th,html.mob #scn .cnit td{padding:10px 8px;font-size:16px;line-height:1.3}
+html.mob #scn .cnit th{font-size:13px;padding:10px 8px}
+html.mob #scn .cnit th:first-child{width:52%;padding-left:12px}
+html.mob #scn .cnit td.rh{padding-left:12px;font-size:13px;font-weight:500;color:var(--ink2);white-space:normal;line-height:1.4}
+html.mob #scn .cnit td.rh i{display:block;width:auto;margin-bottom:2px;font-size:15px;font-weight:700;color:var(--ink)}
+html.mob #scn .cnit td em{font-size:13px}
+html.mob #scn .cnit.cnsv td.rh{padding-left:12px;font-size:14px}
+html.mob #scn .cnit.cnsv td.rh i{position:static;transform:none}
+html.mob #scn .cnit.cnsv td.rh q{font-size:13px}
+html.mob #scn .cnr{position:static;width:auto;height:auto;display:flex;justify-content:center;margin-top:24px}
+html.mob #scn .cnph{height:auto;width:min(60vw,240px)}
+@media (orientation:landscape){html.mob #scn .cnph{width:180px}}
+html.mob #scn .cng{display:none!important}
+html.mob #scn.gm .cntw{opacity:1;transition:opacity .6s ease}
+#scn{--mready:1}

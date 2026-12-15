@@ -1,8 +1,1 @@
-/* #smv 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 html.mob #smv .mvq .mvnb{display:inline-block;white-space:nowrap}
-#smv{--mready:1} */
-/* 영화관 질문: 포스터 판(1920×1080)을 통째로 줄여 가운데 두고, 포스터 자리만 폰 화면 비율에 맞게 펼침(mob/smv.js). 질문은 폰 글 크기로 가운데 */
-html.mob #smv{padding:0;overflow:hidden}
-html.mob #smv .mvt{inset:auto;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;scale:var(--mvs,.46)}
-html.mob #smv .mvq{top:540px;left:50%;width:calc(300px / var(--mvs,.46));margin-left:calc(-150px / var(--mvs,.46));translate:0 -50%;font-size:calc(22px / var(--mvs,.46));line-height:1.45;word-break:keep-all}
-html.mob #smv .mvq .mvnb{display:inline-block;white-space:nowrap}
-#smv{--mready:1}
+/* #smv 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #smv{--mready:1} */

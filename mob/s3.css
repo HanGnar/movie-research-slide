@@ -1,8 +1,1 @@
 /* #s3 모바일 배치 — 맡은 세션 PM. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #s3{--mready:1} */
-/* 훅: 영상 · 사진은 화면을 덮고(가장자리는 잘림), 영사기 빛은 화면 가운데 위 기준, 문장만 폰 크기 */
-html.mob #s3{padding:0;overflow:hidden}
-html.mob #s3 .hglow{left:50%;top:21%;width:620px;height:620px;margin:-310px 0 0 -310px}
-html.mob #s3 .hbeam::after{width:900px;height:360px;margin:-180px 0 0 -450px}
-html.mob #s3 .hk{padding:var(--mtop) 24px var(--mbot);font-size:22px;line-height:1.5;word-break:keep-all}
-html.mob #s3 .hkl{padding:0 .1em .08em}
-#s3{--mready:1}

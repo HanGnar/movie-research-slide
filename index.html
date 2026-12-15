@@ -893,7 +893,7 @@ html.tall .ivs{overflow:hidden}
 <div class="ivl">
 <p class="ivk fx" style="--d:.05s">개선안 설계</p>
 <h1 class="ttl">1차 결과에서 확인한 문제를 바탕으로<br>요구사항을 정의하고<br>개선안을 설계했습니다</h1>
-<div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="ds.html?embed&v=4" data-dl="ds.pdf" data-fn="1차 개선안 설계.pdf" data-t="1차 개선안 설계" data-m="요구사항정의서 · 밸류 프로포지션 · 벤치마킹 · 기능정의서 · 정보구조도 · 플로우차트">1차 개선안 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+<div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="ds.html?embed&v=4" data-dl="ds.pdf" data-fn="1차 개선안 설계.pdf" data-t="1차 개선안 설계" data-m="요구사항정의서 · 밸류 프로포지션 · 벤치마킹 · 기능정의서 · 정보구조도 · 플로우차트">1차 개선안 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 </div>
 </div>
 <!-- ── 11 벤치마킹(개선안 설계 다음): 첫 화면은 개선 방향 셋을 카드 한 장씩(1차에서 막힌 곳 · 방향 · 요구사항, 12-15 PM3 A안 · 글자 44/30/22/18), Enter → 방향 이름이 위로 올라가 묶음 머리가 되고 그 아래 벤치마킹한 앱의 실제 화면(과업별 화면 문제와 같은 폰 · 상자 · 설명) ── -->
@@ -1044,8 +1044,8 @@ function two(v,o){return cell(v)+(o?'<em>1차 '+cell(o)+'</em>':'');}
   function set(n,instant){var dir=n>=k?1:-1;k=n;tms.forEach(clearTimeout);tms=[];var x=INS[n],P=x.ph;
     mark(x);
     ib.innerHTML='<h2 class="go">'+(x.tk?'<span class="tk">'+x.tk+'</span>':'')+x.t+'</h2><p class="ex go" style="animation-delay:.12s">'+x.e+'</p>';
-    if(!P){/* 정리: 표시를 거두고 화면 전체를 옅게 가라앉힘 */[].forEach.call(co.querySelectorAll('g,.dcl'),function(e){e.classList.remove('in');});ov.innerHTML='<rect class="dim" width="390" height="845"/>';if(instant){scr.classList.add('show');}else{scr.classList.remove('show');tms.push(setTimeout(function(){scr.classList.add('show');},60));}
-      if(instant){var Q=lastP||INS[n-1].ph;sc.classList.add('pnt');screen(Q,INS[n-1],1,true);void sc.offsetWidth;sc.classList.remove('pnt');}return;}
+    if(!P){/* 정리: 표시를 거두고 화면 전체를 옅게 가라앉힘 */[].forEach.call(scr.querySelectorAll('.dly'),function(l){if(l!==cur)l.remove();});var bs2=scr.querySelectorAll('.dsb');for(var bi=0;bi<bs2.length-1;bi++)bs2[bi].remove();if(cur){cur.classList.remove('mv');cur.style.transform='';cur.style.filter='';cur.style.boxShadow='';}[].forEach.call(co.querySelectorAll('g,.dcl'),function(e){e.classList.remove('in');});ov.innerHTML='<rect class="dim" width="390" height="845"/>';if(instant){scr.classList.add('show');}else{scr.classList.remove('show');tms.push(setTimeout(function(){scr.classList.add('show');},60));}
+      if(instant){var Q=INS[n-1].ph;sc.classList.add('pnt');screen(Q,INS[n-1],1,true);void sc.offsetWidth;sc.classList.remove('pnt');}return;}
     lastP=P;
     if(instant){sc.classList.add('pnt');screen(P,x,dir,true);marks(P);scr.classList.add('show');P.r.forEach(function(r,j){pin(j,true);});void sc.offsetWidth;sc.classList.remove('pnt');return;}
     scr.classList.remove('show');[].forEach.call(co.querySelectorAll('g,.dcl'),function(e){e.classList.remove('in');});
@@ -1281,14 +1281,14 @@ function clear(s){if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySel
 function sceneOff(s){s.el.classList.add('hide');}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
-  if(FN&&s.el===FN.el){FN.reset();later(function(){FN.set(0);},wait+250);}
-  if(R2&&s.el===R2.el){R2.reset();later(function(){R2.set(0);},wait+250);var re2=s.el;re2.classList.add('pnt','pre');void re2.offsetWidth;re2.classList.remove('pnt');later(function(){re2.classList.remove('pre');},wait+80);}
+  if(FN&&s.el===FN.el){FN.reset();later(function(){if(FN.k<0)FN.set(0);},wait+250);}
+  if(R2&&s.el===R2.el){R2.reset();later(function(){if(R2.k<0)R2.set(0);},wait+250);var re2=s.el;re2.classList.add('pnt','pre');void re2.offsetWidth;re2.classList.remove('pnt');later(function(){re2.classList.remove('pre');},wait+80);}
   if(BM&&s.el===BM.el){var be=s.el;be.classList.add('pnt','pre','bin');later(function(){be.classList.remove('bin');},wait+1600);BM.set(0,true);be.classList.add('pnt');void be.offsetWidth;be.classList.remove('pnt');later(function(){be.classList.remove('pre');},wait+80);}
-  if(DI&&s.el===DI.el){DI.reset();later(function(){DI.set(0);},wait+250);var de=s.el;de.classList.add('pnt','pre');void de.offsetWidth;de.classList.remove('pnt');later(function(){de.classList.remove('pre');},wait+80);}
+  if(DI&&s.el===DI.el){DI.reset();later(function(){if(DI.k<0)DI.set(0);},wait+250);var de=s.el;de.classList.add('pnt','pre');void de.offsetWidth;de.classList.remove('pnt');later(function(){de.classList.remove('pre');},wait+80);}
   if(s.el.id==='s3'&&HA)HA.start((wait+60)/1000);
   if(s.el.id==='sps'){var pe=s.el;pe.classList.add('pnt','pre');void pe.offsetWidth;pe.classList.remove('pnt');later(function(){pe.classList.remove('pre');},wait+80);}
   if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
-  clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){QS.set(0);},wait+120);}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
+  clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);/* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   var v=s.el.querySelector('.hvid');if(v){v.pause();try{v.currentTime=0;}catch(e){}}
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
   later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
@@ -1401,14 +1401,17 @@ pvPop.querySelector('.pvtl').addEventListener('click',function(e){var b=e.target
 pvPop.addEventListener('click',function(e){if(!pvBar.contains(e.target))pvMenu(false);});
 function pvLoad(){if(!pvFr.getAttribute('src'))pvGo(-1,true);}
 function pvOpen(){pvLoad();pvMenu(false);ivMark();root.classList.add('ivopen');pvPop.classList.add('open');pvPop.setAttribute('aria-hidden','false');}
-function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}ivMark();var u=b.getAttribute('data-src');if(ivFr.getAttribute('src')!==u){ivD.iv=0;ivFr.setAttribute('src',u);}ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
-var ivPush=0,ivD=window.__ivD={iv:0,pv:0},ivGo={iv:0,pv:0};
+function ivOpen(b){if(b.getAttribute('data-pv')){pvOpen();return;}var u=b.getAttribute('data-src');if(ivCur!==u){ivD.iv=0;ivCur=u;ivPend=1;ivLoad(u);}else ivMark();ivPop.querySelector('.ivpt').textContent=b.getAttribute('data-t');ivPop.querySelector('.ivpm').textContent=b.getAttribute('data-m');var dl=ivPop.querySelector('.ivdl');dl.style.display=b.getAttribute('data-dl')?'':'none';dl.setAttribute('href',b.getAttribute('data-dl')||'#');dl.setAttribute('download',b.getAttribute('data-fn')||'');root.classList.add('ivopen');ivPop.classList.add('open');ivPop.setAttribute('aria-hidden','false');}
+var ivPush=0,ivD=window.__ivD={iv:0,pv:0},ivGo={iv:0,pv:0},ivCur=ivFr.getAttribute('src');
+/* 팝업 바꿔 열기(PM3 12-15 검수): src를 바꾸면 iframe 이동이 방문 기록에 쌓여, 닫을 때 history.back()이 팝업 기록 대신 iframe을 앞 문서로 되돌림(크롬: 다른 팝업 내용, 사파리: 빈 창) → 기록을 남기지 않고 바꿈 */
+var ivPend=0;ivFr.addEventListener('load',function(){if(ivPend){ivPend=0;if(ivPop.classList.contains('open'))ivMark();}});/* 기록은 iframe 문서가 바뀐 뒤에 쌓음: 먼저 쌓으면 닫을 때 iframe이 앞 문서로 돌아감 */
+function ivLoad(u){try{var w=ivFr.contentWindow;if(ivFr.getAttribute('src')&&w&&w.location&&w.location.href!=='about:blank'){w.location.replace(new URL(u,location.href).href);return;}}catch(e){}ivFr.setAttribute('src',u);}
 function ivTrack(fr,k){fr.addEventListener('load',function(){if(ivGo[k]){ivGo[k]=0;ivD[k]=Math.max(1,ivD[k]-1);}else ivD[k]++;});}
 ivTrack(ivFr,'iv');ivTrack(pvFr,'pv');
 function ivBack(fr,k){if(ivD[k]>1){try{ivGo[k]=1;fr.contentWindow.history.back();return;}catch(e){ivGo[k]=0;}}ivClose();}
 function ivMark(){try{history.pushState({iv:1},'');ivPush=1;}catch(e){}}
 function ivClose(){if(ivPush&&history.state&&history.state.iv){ivPush=0;try{history.back();}catch(e){}}ivHide();}
-function ivHide(){root.classList.remove('ivopen');pvMenu(false);pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
+function ivHide(){ivPend=0;root.classList.remove('ivopen');pvMenu(false);pvPop.classList.remove('open');pvPop.setAttribute('aria-hidden','true');ivPop.classList.remove('open');ivPop.setAttribute('aria-hidden','true');if(document.activeElement)document.activeElement.blur();}
 addEventListener('message',function(e){if(e.data==='ivclose')ivClose();});
 addEventListener('popstate',function(){if(root.classList.contains('ivopen')){ivPush=0;ivHide();}});
 [].forEach.call(document.querySelectorAll('button.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();ivOpen(b);});});[].forEach.call(document.querySelectorAll('a.ivbtn'),function(b){b.addEventListener('click',function(e){e.stopPropagation();});});

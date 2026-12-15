@@ -797,7 +797,7 @@ html:has(#sq.mg:not(.hide)) .stage{background:#fff}
 .qmg p{text-align:center;font-size:40px;line-height:1.5;font-weight:500;letter-spacing:-.03em;color:#3B4758;word-break:keep-all}
 .qmg b{font-weight:700;color:#0E1A2B}
 .qml{display:block;opacity:0;transform:translateY(14px);transition:opacity .2s,transform .2s}
-.mg .qmg{opacity:1;transition:opacity .35s .3s ease}
+.mg .qmg{opacity:1;transition:opacity 0s .45s}
 .mg .qml{opacity:1;transform:none;transition:opacity .5s var(--d) ease,transform .7s var(--d) cubic-bezier(.16,1,.3,1)}
 .qnt .qmg,.qnt .qml{transition:none!important}
 /* 10 프로젝트 목표(#sgl): 06의 스크린 장면 그대로(.qbg · .qlx · .qk), 09 표가 커져 스크린이 됨 */
@@ -821,6 +821,9 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 .qg .qx{flex-basis:100%;padding-left:38px;font-size:24px;line-height:1.4;color:#0E1A2B;font-weight:600;letter-spacing:-.02em}
 /* 06 → 07(12-15 사용자): 합쳐진 말 상자가 화면 전체로 커지며 흰 바탕이 되고, 그 위로 07 글 · 폰이 올라옴 */
 .sqg{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;z-index:50;background:#F2F4F8;border-radius:36px;box-shadow:0 24px 60px rgba(14,26,43,.08);will-change:left,top,width,height,opacity}
+/* 합칠 때 잔상 없애기(12-15): 뒤 상자는 바로 감추고 맨 앞 상자만 위로 올라가 글이 빠진 뒤, 같은 모양의 결론 상자로 한 번에 바뀜(그림자 겹침 없음) */
+.mg .qb{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity 0s .46s,filter .45s}
+.mg .qb.mbk{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .16s ease,filter .2s}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -991,7 +994,7 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 <div class="qb ev" style="--r:3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>듄</u> 보려면 무슨 관에서 봐야 하죠?</p><div class="qg"><i>B</i>특별관 탐색<span class="qx">보고 싶은 영화에 맞는 특별관을 찾기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
 <div class="qb" style="--r:-3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>광음</u>이라는 옵션, 사운드가 빵빵하다는 뜻일까요?</p><div class="qg"><i>C</i>상영관 정보 인지<span class="qx">관 이름만으로 관람 경험을 알기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
 <div class="qb ev" style="--r:3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>돌비 애트모스 vs 광음시네마</u>, 차이가 뭘까요?</p><div class="qg"><i>D</i>특별관 차이 이해<span class="qx">기술 차이가 관람에 주는 영향을 알기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div>
-<div class="qb" style="--r:-3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>리클라이너관</u>이 편할지, <u>수퍼플렉스관</u>이 나을지 고민돼요</p><div class="qg"><i>E</i>특별관 비교 · 선택<span class="qx">좌석 · 화면 · 음향을 비교해 고르기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div><div class="qmg" aria-hidden="true"><p><span class="qml" style="--d:.42s">사용자가 <b>특별관의 차이</b>를 비교 및</span><span class="qml" style="--d:.52s">인지하지 못한다는 문제를 알 수 있음</span></p></div></div>
+<div class="qb" style="--r:-3deg"><div class="qi"><svg class="qm" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 18V10.5C0 4.6 3.4 1 9 0l1 2.4C6.7 3.4 5.4 5.3 5.2 8H10v10H0Zm14 0V10.5C14 4.6 17.4 1 23 0l1 2.4c-3.3 1-4.6 2.9-4.8 5.6H24v10H14Z"/></svg><p><u>리클라이너관</u>이 편할지, <u>수퍼플렉스관</u>이 나을지 고민돼요</p><div class="qg"><i>E</i>특별관 비교 · 선택<span class="qx">좌석 · 화면 · 음향을 비교해 고르기 어려움</span></div><svg class="qt" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 0H30C21 3 16 10 11 22C9 12 4 5 0 0Z"/></svg></div></div><div class="qmg" aria-hidden="true"><p><span class="qml" style="--d:.5s">사용자가 <b>특별관의 차이</b>를 비교 및</span><span class="qml" style="--d:.6s">인지하지 못한다는 문제를 알 수 있음</span></p></div></div>
 <div class="qk"><span class="qkl" style="--d:2.4s"><span>사용자가 <b>특별관의 차이</b>를 비교 및</span></span><span class="qkl" style="--d:2.55s"><span>인지하지 못한다는 문제를 알 수 있음</span></span></div>
 </div>
 <div class="scene hide ivs" id="siu"><div class="sqg" aria-hidden="true"></div>
@@ -1131,7 +1134,7 @@ var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var d
     if(mg!==was||instant)morph(mg,instant);sc.classList.toggle('mg',mg);
     var UP=Math.min(bs.length-1,3)*26;dk.style.setProperty('--up',UP+'px');
     bs.forEach(function(b,i){var d=(mg?bs.length-1:k)-i,st=b.style;
-      if(mg){st.transform='translateY('+(-UP)+'px) scale(1)';st.opacity=0;st.filter='';st.zIndex=i;b.classList.add('cov');b.classList.remove('top');return;}
+      if(mg){st.transform='translateY('+(-UP)+'px) scale(1)';st.opacity=0;st.filter='';st.zIndex=i;b.classList.add('cov');b.classList.remove('top');b.classList.toggle('mbk',i!==bs.length-1);return;}b.classList.remove('mbk');
       if(d<0){st.transform='translateY(720px) rotate(var(--r))';st.opacity=0;st.filter='';}
       else{var m=Math.min(d,3);st.transform='translateY('+(-m*26)+'px) scale('+(1-m*.045)+')';st.opacity=d>3?0:1;st.filter='brightness('+(1-m*.025)+')';}
       st.zIndex=i;b.classList.toggle('cov',d>=1);b.classList.toggle('top',d===0);});

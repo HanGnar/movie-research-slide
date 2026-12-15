@@ -293,10 +293,13 @@ window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('yt',{width:220,heigh
     onError:()=>{try{yt.loadVideoById({videoId:YT_ID,startSeconds:clock()});}catch(e){}}}});};
 (function(){if(silent)return;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);})();
 setInterval(()=>{if(running&&!paused&&!waiting&&ytPlaying()){const p=yt.getCurrentTime(),c=clock();if(p<187&&Math.abs(p-c)>.25){pcOff=p;pc0=performance.now();}}},2000);
-/* 소리 지킴이(12-16 사용자 '음악 안 나옴'): 상영 중인데 곡이 멈춰 있거나 음소거면 0.8초마다 다시 틀고 음소거를 풂. 키 · 클릭 때도 다시 시도 */
-function kick(){if(!(running&&!paused&&ytReady&&!silent))return;try{if(yt.isMuted())yt.unMute();if(yt.getVolume()<100)yt.setVolume(100);const st=yt.getPlayerState();if(st!==1&&st!==3){yt.seekTo(clock(),true);yt.playVideo();}}catch(e){}}
-setInterval(kick,800);
-addEventListener('pointerdown',kick);addEventListener('keydown',kick);
+/* 소리 지킴이(12-16 사용자 '음악 안 나옴'): 상영 중인데 곡이 멈춰 있거나 음소거면 3초에 한 번 다시 틀고(불러오는 중 · 재생 중엔 건드리지 않음) 음소거를 풂. 키 · 클릭 때도 다시 시도 */
+let lastKick=performance.now();
+function kick(force){if(!(running&&!paused&&ytReady&&!silent))return;try{if(yt.isMuted())yt.unMute();if(yt.getVolume()<100)yt.setVolume(100);
+  const st=yt.getPlayerState();if(st===1||st===3)return;const now=performance.now();if(!force&&now-lastKick<3000)return;lastKick=now;
+  if(st===2||st===5||st===0)yt.seekTo(clock(),true);yt.playVideo();}catch(e){}}
+setInterval(()=>kick(false),1000);
+addEventListener('pointerdown',()=>kick(true));addEventListener('keydown',()=>kick(true));
 
 /* ───────── 그리기 ───────── */
 const R0=28.4,REND=MUSIC_END-4,BACK=MUSIC_END-1;
@@ -336,7 +339,7 @@ addEventListener('keydown',e=>{
 document.fonts.ready.then(measure);
 const EMBED=Q.has('embed');
 addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;
-  if(m==='kick'){kick();return;}
+  if(m==='kick'){kick(true);return;}
   if(m==='start'){if(!running)start(0);}else if(m==='pause'){running?togglePause():start(0);}else if(m==='restart'){if(running)restart();}else if(m==='reset'){reset();}});
 /* 재생 막대 */
 (function(){const bar=$('vbar'),tr=$('vtr');let TOTAL=188,drag=false;

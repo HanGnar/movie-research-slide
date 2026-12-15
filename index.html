@@ -88,6 +88,57 @@ html.lit,html.lit body,.lit .slide{background:#F9FAFB}
 .on .glb{opacity:1;transition-delay:1.25s}
 
 
+
+/* 19 3차 결과 정리(12-16 사용자): 시나리오 제목 · 인사이트 상자 · 화면 표시 빼고 인사이트 한 줄, 표는 아래까지 채움 */
+#sr3 .dh,#sr3 .dib,#sr3 .dim,#sr3 .dco{display:none!important}
+#sr3 .r3t{margin:8px 0 6px;font-size:44px;font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#000;transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+#sr3 .dtw{margin-top:28px}
+#sr3.pre .r3t{opacity:0;transform:translateY(24px)}
+
+/* 20 프로젝트 결론(12-16 사용자 "B안으로, 19 표가 자연스럽게 변화"): 왼쪽 1차 · 3차 비교 표(사용성 테스트 3줄 + 사후 설문 3줄), 오른쪽 폰(19장과 같은 자리 · 크기라 넘어갈 때 그대로).
+   Enter 1 영화 탐색(홈 검색) · 2 영화 예매(나란히 보기) · 3 스페셜관 비교(관 칩 + 한 줄 설명) · 4 사후 설문(관 특징). 숫자: 1차 = 15장 표 1차 값, 3차 = 19장 표(휴대폰 15명), 설문 = tobe_fin 휴대폰 15명(2차 21명) */
+#scn{--ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--line:#E7EAEE;--mark:#2F6BFF;--tint:#EDF3FF}
+#scn .cnl{position:absolute;left:80px;top:90px;width:990px;height:900px;display:flex;flex-direction:column}
+#scn .cnk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
+#scn .cnt{margin-top:8px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+#scn .cnit{margin-top:32px;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;table-layout:fixed}
+#scn .cnit th,#scn .cnit td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:center;font-size:26px;line-height:1.25;transition:background-color .45s ease,color .45s ease}
+#scn .cnit tr:last-child td{border-bottom:0}
+#scn .cnit th{background:#F3F5F8;font-size:18px;font-weight:600;color:var(--ink);padding:16px 12px}
+#scn .cnit th:first-child{width:62%;text-align:left;padding-left:24px}
+#scn .cnit td.rh{text-align:left;padding-left:24px;font-size:22px;font-weight:600;color:var(--ink);white-space:nowrap}
+#scn .cnit td.rh i{display:inline-block;width:150px;font-style:normal;font-weight:600;color:var(--ink3)}
+#scn .cnit td{color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
+#scn .cnit td small{font-size:18px}
+#scn .cnit td em{display:block;margin-top:4px;font-style:normal;font-size:18px;font-weight:500;color:var(--ink3)}
+#scn .cnit td.f{font-weight:700;color:var(--ink)}
+#scn .cnit td.na{color:#C9CED6}
+#scn .cnit tr.gp td{padding:10px 24px;text-align:left;font-size:18px;font-weight:600;color:var(--ink3);background:#FAFBFC}
+#scn .cnit.focus tr[data-k]:not(.on) td,#scn .cnit.focus tr[data-k]:not(.on) td em,#scn .cnit.focus tr[data-k]:not(.on) td.rh i{color:#C9CED6}
+#scn .cnit tr.on td{background:var(--tint)}
+#scn .cnit tr.on td.f{color:var(--mark)}
+#scn .cnit tr.on td.f em{color:var(--mark);opacity:.7}
+#scn .cnr{position:absolute;left:1140px;top:90px;width:440px;height:900px}
+#scn .cnph{position:relative;height:900px;aspect-ratio:1350/2760;filter:drop-shadow(0 24px 36px rgba(14,26,43,.18))}
+#scn .cnfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scn .cnsc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%;isolation:isolate}
+#scn .cnsc img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s cubic-bezier(.45,0,.55,1)}
+#scn .cnsc img.on{opacity:1}
+#scn .cnsc svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#scn .cndim{fill:rgba(10,16,26,.45);opacity:0;transition:opacity .45s ease}
+#scn .cnbx{fill:none;stroke:var(--mark);stroke-width:3;opacity:0;transition:opacity .25s ease}
+#scn .cnsc.show .cndim{opacity:1}
+#scn .cnsc.show .cnbx{opacity:1;transition:opacity .4s ease .3s}
+#scn .cnk,#scn .cnt{transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+#scn .cnit{transition:opacity .45s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+#scn .cnr{transition:opacity .8s ease .35s,transform 1.1s cubic-bezier(.16,1,.3,1) .35s}
+#scn.pre .cnk,#scn.pre .cnt{opacity:0;transform:translateY(24px)}
+#scn.pre .cnit{opacity:0;transform:translateY(40px)}
+#scn.pre .cnr{opacity:0;transform:translateY(60px)}
+#scn.gm .cnit{opacity:0;transform:none;transition:none}
+#scn.gm .cnr{opacity:1;transform:none;transition:none}
+#scn.cnn,#scn.cnn *{transition:none!important}
+#scn .cng{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-sizing:border-box;z-index:5;will-change:left,top,width,height,opacity}
 /* 18 결론 · 프로젝트 목표 달성(#scn, PM5 12-16): 글자 위계 머리 22/600 · 제목 52/600 · 카드 이름 26/700 · 설명 18/500 · 큰 값 120 · 값 64(800) · 변화 20/600 파랑 · 막대 글 17/600. 막대 회색 = As-Is, 먹색 = 최종 개선안, 파랑은 변화 글에만 */
 #scn .wrap{gap:56px;padding:0 40px}
 #scn .ttl .tk0{display:block;margin-bottom:10px;font-size:22px;font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:#8C95A3}
@@ -1171,7 +1222,7 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 
 <!-- ── 14-2 3차 사용성 테스트 결과(#sr3, PM2 12-15, 생성기 롯데시네마_웹발표/r3w_gen.py): 2차 결과 장(#sr2)과 같은 틀, Enter 8단계 ── -->
 <div class="scene hide" id="sr3">
-<div class="dlf"><p class="dkk">3차 사용성 테스트 결과</p><h1 class="dh"><span class="dsl"><i>T4 · T5 · T6</i>영화관 비교로 회차를 고르고, 두 사람이 나란히 앉을 자리를 찾은 뒤 좌석 시야를 확인해 주세요.</span></h1><div class="dtw" id="r3tw"></div>
+<div class="dlf"><p class="dkk">3차 사용성 테스트 결과</p><h1 class="r3t">예매 과정 전반에서 사용성 향상을 확인함</h1><h1 class="dh"><span class="dsl"><i>T4 · T5 · T6</i>영화관 비교로 회차를 고르고, 두 사람이 나란히 앉을 자리를 찾은 뒤 좌석 시야를 확인해 주세요.</span></h1><div class="dtw" id="r3tw"></div>
 <div class="dib"><p class="r3lb" id="r3lb" hidden></p><div class="dsw" id="r3ib"></div></div></div>
 <div class="drt"><div class="dph"><div class="dscr" id="r3scr"><svg id="r3ov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="r3co"></div></div>
 </div>
@@ -1179,10 +1230,21 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 
 <!-- ── 18 결론 · 프로젝트 목표 달성(#scn, PM5 12-16 시안 4판 C 다듬음): 1차(As-Is) · 3차(최종) 같은 미션 5개 평균 + 3차 새 미션 2개. 왼쪽 성공률 크게, 오른쪽 시간 · 헛누름 · 체감 ── -->
 <div class="scene hide" id="scn">
-<div class="wrap">
-<h1 class="ttl"><span class="tk0">프로젝트 목표 달성</span>스페셜관의 차이를 인지하고,<br>비교해서 고를 수 있게 됨</h1>
-<div class="cgd"><div class="card ch"><div class="chd"><h3 class="fx" style="--d:0s">같은 미션 성공률</h3><p class="cs fx" style="--d:.06s">미션 5개 평균</p></div><div class="chv"><strong class="vb"><b data-to="68" data-dec="0" data-suf="" data-d="300">68</b><em>%</em></strong><p class="dl fx" style="--d:.5s">As-Is 43%에서 25%p 상승</p></div><div class="cbs "><div class="cbr"><em class="fx" style="--d:0.20s">As-Is</em><span class="tk"><i style="--w:0.430;--d:0.25s"></i></span><b class="fx" style="--d:0.75s">43%</b></div><div class="cbr f"><em class="fx" style="--d:0.30s">최종 개선안</em><span class="tk"><i style="--w:0.680;--d:0.35s"></i></span><b class="fx" style="--d:0.85s">68%</b></div></div><div class="cnw"><p class="cs fx" style="--d:.5s">3차에 새로 넣은 미션 · 15명</p><div class="cbs "><div class="cbr f"><em class="fx" style="--d:0.20s">스페셜관 골라 예매</em><span class="tk"><i style="--w:1.000;--d:0.25s"></i></span><b class="fx" style="--d:0.75s">100%</b></div><div class="cbr f"><em class="fx" style="--d:0.30s">데이트 관 고르기</em><span class="tk"><i style="--w:0.930;--d:0.35s"></i></span><b class="fx" style="--d:0.85s">93%</b></div></div></div></div><div class="crs"><div class="card cr"><div class="chd"><h3 class="fx" style="--d:0s">같은 미션 시간</h3><p class="cs fx" style="--d:.06s">미션 5개 평균</p></div><div class="crv"><strong class="vm"><b data-to="22" data-dec="0" data-suf="" data-d="300">22</b><em>초</em></strong><p class="dl fx" style="--d:.5s">18초 단축</p></div><div class="cbs "><div class="cbr"><em class="fx" style="--d:0.20s">As-Is</em><span class="tk"><i style="--w:0.667;--d:0.25s"></i></span><b class="fx" style="--d:0.75s">40초</b></div><div class="cbr f"><em class="fx" style="--d:0.30s">최종 개선안</em><span class="tk"><i style="--w:0.367;--d:0.35s"></i></span><b class="fx" style="--d:0.85s">22초</b></div></div></div><div class="card cr"><div class="chd"><h3 class="fx" style="--d:0s">헛누름</h3><p class="cs fx" style="--d:.06s">미션 5개 평균</p></div><div class="crv"><strong class="vm"><b data-to="2.2" data-dec="1" data-suf="" data-d="300">2.2</b><em>회</em></strong><p class="dl fx" style="--d:.5s">7.1회 감소</p></div><div class="cbs "><div class="cbr"><em class="fx" style="--d:0.20s">As-Is</em><span class="tk"><i style="--w:0.930;--d:0.25s"></i></span><b class="fx" style="--d:0.75s">9.3회</b></div><div class="cbr f"><em class="fx" style="--d:0.30s">최종 개선안</em><span class="tk"><i style="--w:0.220;--d:0.35s"></i></span><b class="fx" style="--d:0.85s">2.2회</b></div></div></div><div class="card cr"><div class="chd"><h3 class="fx" style="--d:0s">체감 쉬움</h3><p class="cs fx" style="--d:.06s">5점 만점 · 미션 5개 평균</p></div><div class="crv"><strong class="vm"><b data-to="4.3" data-dec="1" data-suf="" data-d="300">4.3</b><em>점</em></strong><p class="dl fx" style="--d:.5s">0.8점 상승</p></div><div class="cbs "><div class="cbr"><em class="fx" style="--d:0.20s">As-Is</em><span class="tk"><i style="--w:0.700;--d:0.25s"></i></span><b class="fx" style="--d:0.75s">3.5점</b></div><div class="cbr f"><em class="fx" style="--d:0.30s">최종 개선안</em><span class="tk"><i style="--w:0.860;--d:0.35s"></i></span><b class="fx" style="--d:0.85s">4.3점</b></div></div></div></div></div>
-</div>
+<div class="cng" aria-hidden="true"></div>
+<div class="cnl"><p class="cnk">프로젝트 결론</p><h1 class="cnt">스페셜관의 차이를 인지하고,<br>비교해서 고를 수 있게 됨</h1>
+<table class="cnit"><thead><tr><th>항목</th><th>1차</th><th>3차</th></tr></thead><tbody>
+<tr class="gp"><td colspan="3">사용성 테스트</td></tr>
+<tr data-k="1"><td class="rh"><i>영화 탐색</i>‘숀 더 쉽’ 찾기 성공률 · 걸린 시간</td><td>76%<em>40초</em></td><td class="f">92%<em>11초</em></td></tr>
+<tr data-k="2"><td class="rh"><i>영화 예매</i>상영 확인 · 회차 · 좌석 선택 평균</td><td>44%<em>38초</em></td><td class="f">79%<em>24초</em></td></tr>
+<tr data-k="3"><td class="rh"><i>스페셜관 비교</i>헛누름 · 체감 쉬움</td><td>26.2회<em>3.5 / 5</em></td><td class="f">1.6회<em>4.5 / 5</em></td></tr>
+<tr class="gp"><td colspan="3">사후 설문</td></tr>
+<tr data-k="4"><td class="rh"><i>인지</i>스페셜관 정보를 비교할 수 있었음</td><td class="na">–</td><td class="f">47%<em>2차 19%</em></td></tr>
+<tr data-k="4"><td class="rh"><i>비교</i>스페셜관을 비교해서 고름</td><td class="na">–</td><td class="f">73%<em>2차 43%</em></td></tr>
+<tr data-k="4"><td class="rh"><i>선택</i>비교 정보가 관 결정에 도움</td><td class="na">–</td><td class="f">4.7<small> / 5</small><em>2차 4.2</em></td></tr>
+</tbody></table></div>
+<div class="cnr"><div class="cnph"><div class="cnsc"><img src="fn/home.webp" alt="" data-k="1"><img src="fn/f41.webp" alt="" data-k="2"><img src="fn/f1k.webp" alt="" data-k="3"><img src="fn/f9.webp" alt="" data-k="4">
+<svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="cnm"><rect width="390" height="845" fill="#fff"/><rect class="cnr0" x="0" y="0" width="0" height="0" rx="10" fill="#000"/></mask></defs><rect class="cndim" width="390" height="845" mask="url(#cnm)"/><rect class="cnbx cnr0" x="0" y="0" width="0" height="0" rx="10"/></svg>
+</div><img class="cnfr" src="tp/frame.webp" alt=""></div></div>
 </div>
 <!-- /scn -->
 
@@ -1282,6 +1344,24 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
     if(instant){draw();void sc.offsetWidth;sc.classList.remove('mvn');}}
   function reset(){sc.classList.add('mvn');k=-1;tA=0;dA=0;tB=0;dB=0;gF=1;fd=false;drag=null;P.forEach(function(p){p.ox=p.oy=0;p.lift=0;p.hov=0;p.el.classList.remove('drag');});q1.classList.remove('on','out');q2.classList.remove('on');draw();void sc.offsetWidth;sc.classList.remove('mvn');}
   return {set:set,reset:reset,get k(){return k;},last:2,el:sc};})();
+// 20 프로젝트 결론(12-16): k 0 표 전체 · 1 영화 탐색 · 2 영화 예매 · 3 스페셜관 비교 · 4 사후 설문(줄 강조 + 폰 화면 상자). from(r) = 19 표 자리(r, 1920 기준)에서 흰 상자로 이어받아 20 표 자리로 줄어든 뒤 표 내용이 나타남
+var CN=(function(){var sc=document.getElementById('scn');if(!sc)return null;var tb=sc.querySelector('.cnit'),scr=sc.querySelector('.cnsc'),g=sc.querySelector('.cng'),k=0,tm=[];
+  var BX={1:[12,104,366,50],2:[8,398,374,350],3:[12,333,366,98],4:[14,596,362,94]};
+  function clr(){tm.forEach(clearTimeout);tm=[];}
+  function set(n,instant){k=n;if(instant)sc.classList.add('cnn');
+    tb.classList.toggle('focus',n>0);[].forEach.call(tb.querySelectorAll('tr[data-k]'),function(r){r.classList.toggle('on',+r.dataset.k===n);});
+    [].forEach.call(scr.querySelectorAll('img'),function(im){im.classList.toggle('on',+im.dataset.k===(n||1));});
+    scr.classList.toggle('show',n>0);if(n>0){var b=BX[n];[].forEach.call(scr.querySelectorAll('.cnr0'),function(r){r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]);r.setAttribute('height',b[3]);});}
+    if(instant){void sc.offsetWidth;sc.classList.remove('cnn');}}
+  function off(){clr();sc.classList.remove('gm');var st=g.style;st.transition='none';st.opacity=0;}
+  function from(r){off();sc.classList.add('gm');var sl=document.getElementById('slide'),sr=sl.getBoundingClientRect(),z=sr.width/1920,tr=tb.getBoundingClientRect(),st=g.style;
+    var t={x:(tr.left-sr.left)/z,y:(tr.top-sr.top)/z,w:tr.width/z,h:tr.height/z};
+    st.left=r.x+'px';st.top=r.y+'px';st.width=r.w+'px';st.height=r.h+'px';void g.offsetWidth;st.transition='opacity .15s ease';st.opacity=1;
+    tm.push(setTimeout(function(){var e=' .85s cubic-bezier(.65,0,.35,1)';st.transition='left'+e+',top'+e+',width'+e+',height'+e;st.left=t.x+'px';st.top=t.y+'px';st.width=t.w+'px';st.height=t.h+'px';},120));
+    tm.push(setTimeout(function(){sc.classList.remove('gm');},980));
+    tm.push(setTimeout(function(){st.transition='opacity .35s ease';st.opacity=0;},1250));}
+  set(0,true);
+  return {set:set,from:from,off:off,get k(){return k;},last:4,el:sc,r:null};})();
 // 10 프로젝트 목표: from(r) = 09 표 자리(r, 1920 기준)에서 흰 상자로 이어받아 스크린(x340–1580 · y260–780)으로 커지고 회색 → 사라짐, 그사이 영화관 사진 · 조명 · 글이 06과 같은 순서로 켜짐
 var GL=(function(){var sc=document.getElementById('sgl');if(!sc)return null;var g=sc.querySelector('.glg'),tm=[];
   function clr(){tm.forEach(clearTimeout);tm=[];}
@@ -1432,7 +1512,7 @@ var R3=(function(){var sc=document.getElementById('sr3');if(!sc)return null; /* 
 /* 12-15 사용자 '시나리오 보여 달라고': 제목을 단계마다 3차 테스트 앱의 미션 문장으로(PVT3와 같음). 미션 하나는 문장 그대로, 여러 미션을 묶은 단계는 두 줄 안에 합친 문장(PM3) */const SUM3={"1": "‘숀 더 쉽’을 찾아 선택해 주세요.", "2": "잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.", "3": "고른 영화관들의 스페셜관 정보를 확인하고 비교한 뒤, 원하는 영화 시간을 하나 골라 주세요.", "4": "영화관 비교 기능을 사용해 두 영화관 중 20-24시 상영 회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.", "5": "두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.", "6": "좌석 시야를 확인하고, 앉을 자리를 하나 골라 주세요.", "7": "‘오디세이’를 스페셜관에서 보려고 합니다. 이 영화를 볼 때 가고 싶은 스페셜관을 골라 예매를 시작해 주세요.", "8": "데이트로 둘이 ‘극장판 치이카와’를 봐요. 둘이 조금 더 편하게 볼 수 있을 것 같은 스페셜관을 골라 회차를 선택해 주세요."},MRG3={"T4 · T5 · T6": "영화관 비교로 회차를 고르고, 두 사람이 나란히 앉을 자리를 찾은 뒤 좌석 시야를 확인해 주세요.", "T7 · T8": "‘오디세이’는 가고 싶은 스페셜관을, ‘극장판 치이카와’는 둘이 편하게 볼 스페셜관을 골라 예매해 주세요.", "": "‘숀 더 쉽’을 찾아 영화관 · 스페셜관 · 회차 · 좌석을 고르고, 영화에 맞는 스페셜관을 골라 예매해 주세요."};var r3dh=sc.querySelector('.dh'),r3tm=0;function r3h(tk){var d=(tk||'').replace('T','');var L=SUM3[d]?[['T'+d,SUM3[d]]]:tk&&MRG3[tk]?[[tk,MRG3[tk]]]:[['T1–T8',MRG3['']]];return L.map(function(q){return '<span class="dsl"><i>'+q[0]+'</i>'+q[1]+'</span>';}).join('');}function r3clean(){r3dh.classList.remove('swp','swi');}
 const COLS=["영화 찾기", "상영 확인", "스페셜관 비교", "상영 시간 비교", "좌석 선택", "좌석 시야 확인", "스페셜관 골라 예매", "데이트 관 고르기"];
 const ROWS=[["성공률", ["92%", "64%", "14%", "93%", "79%", "93%", "100%", "93%"], ["95%", "67%", "24%", "86%", "71%", "76%", null, null]], ["미션 시간", ["11초", "30초", "28초", "21초", "21초", "9초", "28초", "8초"], ["10초", "19초", "51초", "18초", "12초", "11초", null, null]], ["헛누름", ["2.2회", "1.5회", "1.6회", "1.6회", "3.9회", "3.9회", "1.6회", "0.5회"], ["0.8회", "1.5회", "4.4회", "1.3회", "3.4회", "3.8회", null, null]], ["체감 쉬움", ["4.5|5", "3.9|5", "4.5|5", "4.3|5", "4.2|5", "4.3|5", "4.5|5", "4.7|5"], ["4.3|5", "4.1|5", "3.7|5", "4.2|5", "4.6|5", "4.1|5", null, null]], ["의견 · 포기 사유", ["목록에 없음 3명", "지역 검색 편함 1명", "정보 보기 편함 3명", "비교 화면 구분 1명", "맞는 대안 없음 1명", "시야 보기 좋음 3명", "관별 설명 좋음 1명", "한 줄 요약 좋음 1명"], [null, null, null, null, null, null, null, null]]];
-const INS=[{"tk": "T4 · T5 · T6", "t": "좌석 시야 · 좌석 선택 · 상영 시간 비교 성공률이 오름", "e": "좌석 시야 확인 76% → 93% · 좌석 선택 71% → 79% · 상영 시간 비교 86% → 93%", "on": [[0, 3], [0, 4], [0, 5]], "ph": {"img": "fn/f7b.webp", "r": [[2, 100, 386, 273]], "p": ["끌어서 360° 둘러보는 좌석 시야"]}}, {"tk": "T6", "t": "좌석 시야 확인 실패율 14%에서 0%로", "e": "14명 중 13명 성공 · 미션 시간 11초에서 9초로 줄어듦", "on": [[0, 5], [1, 5]], "ph": {"img": "fn/f7b.webp", "r": [[2, 100, 386, 273], [317, 300, 64, 63]], "p": ["끌어서 360° 둘러봄", "앞 열 · 뒤 열로 한 줄씩 옮겨 비교"]}}, {"tk": "T5", "t": "좌석 선택 포기율 24%에서 7%로", "e": "성공률 71%에서 79%로 오름 · 포기 2차 5명 → 3차 1명", "on": [[0, 4]], "ph": {"img": "fn/f5o.webp", "r": [[15, 162, 361, 77], [16, 297, 211, 35]], "p": ["지금 고른 회차를 위에 고정", "관 종류 · 앞뒤 1시간으로 거름"]}}, {"tk": "T4", "t": "상영 시간 비교 14명 중 13명 성공", "e": "성공률 86%에서 93%로 오름 · 8명이 ‘영화관 비교하기’로 두 영화관 회차를 나란히 봄", "on": [[0, 3]], "ph": {"img": "fn/f1k.webp", "r": [[273, 210, 110, 31]], "p": ["날짜 바로 위 ‘영화관 비교하기’ 버튼"]}}, {"tk": "T7 · T8", "t": "새로 넣은 스페셜관 미션 두 개 모두 93% 이상", "e": "스페셜관 골라 예매 15명 모두 성공 · 데이트 관 고르기 15명 중 14명 성공, 체감 쉬움 4.5 · 4.7", "on": [[0, 6], [0, 7], [3, 6], [3, 7]], "ph": {"img": "fn/f8.webp", "r": [[16, 166, 277, 302]], "p": ["영화에 맞는 스페셜관을 홈에서 먼저 제안"]}}, {"tk": "", "t": "2차보다 나아진 미션 다섯 개", "e": "<span class=\"r3g\"><b>성공률 오름</b><i>T4 · T5 · T6</i>‘영화관 비교하기’ 버튼 · 회차 고정 · 360° 시야 보기로 바꿈</span><span class=\"r3g\"><b>새로 넣은 미션</b><i>T7 · T8</i>홈 스페셜관 추천으로 15명 중 14명 이상 성공</span>", "on": [[0, 3], [0, 4], [0, 5], [0, 6], [0, 7]], "ph": null}];
+const INS=[{"tk": "", "t": "", "e": "", "on": [], "ph": {"img": "fn/home.webp", "r": [], "p": []}}];/* 12-16 사용자 "인터랙션 빼고 인사이트 한 줄만": 단계 하나(표 강조 없음), 폰은 홈 화면 그대로 → 20 결론 장 표로 이어짐 */
 function cell(v){const p=v.split('|');return p.length>1?p[0]+'<small> / '+p[1]+'</small>':v;}
 function two(v,o){return cell(v)+(o?'<em>2차 '+cell(o)+'</em>':'');}
   var el=document.getElementById('r3tw');
@@ -1478,7 +1558,7 @@ function two(v,o){return cell(v)+(o?'<em>2차 '+cell(o)+'</em>':'');}
   function pin(j,on){var g=co.querySelectorAll('g')[j],t=co.querySelectorAll('.dcl')[j];if(g)g.classList.toggle('in',on);if(t)t.classList.toggle('in',on);}
   var lastP=null;
   function set(n,instant){var dir=n>=k?1:-1;k=n;tms.forEach(clearTimeout);tms=[];var x=INS[n],P=x.ph;
-    mark(x);
+    mark(x.on&&x.on.length?x:null);
     /* 12-15 사용자 '넘어갈 때마다 텍스트 겹침' → 겹치지 않게: 옛 글이 다 사라진 뒤 새 글이 나옴 */var dhT=r3h(x.tk);clearTimeout(r3tm);if(instant){r3clean();r3dh.innerHTML=dhT;}else if(r3dh.innerHTML!==dhT||r3dh.classList.contains('swp')){r3dh.classList.remove('swi');r3dh.classList.add('swp');r3tm=setTimeout(function(){r3dh.innerHTML=dhT;r3dh.classList.remove('swp');r3dh.classList.add('swi');void r3dh.offsetWidth;r3dh.classList.remove('swi');},170);}
     ib.innerHTML='<h2 class="go">'+(x.tk?'<span class="tk">'+x.tk+'</span>':'')+x.t+'</h2><p class="ex go" style="animation-delay:.12s">'+x.e+'</p>';
     if(!P){/* 정리: 표시를 거두고 화면 전체를 옅게 가라앉힘 */[].forEach.call(scr.querySelectorAll('.dly'),function(l){if(l!==cur)l.remove();});var bs2=scr.querySelectorAll('.dsb');for(var bi=0;bi<bs2.length-1;bi++)bs2[bi].remove();if(cur){cur.classList.remove('mv');cur.style.transform='';cur.style.filter='';cur.style.boxShadow='';}[].forEach.call(co.querySelectorAll('g,.dcl'),function(e){e.classList.remove('in');});ov.innerHTML='<rect class="dim" width="390" height="845"/>';if(instant){scr.classList.add('show');}else{scr.classList.remove('show');tms.push(setTimeout(function(){scr.classList.add('show');},60));}
@@ -1664,7 +1744,7 @@ function count(card){
 }
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
-function clear(s){if(MV&&s.el===MV.el)MV.reset();if(GL&&s.el===GL.el)GL.off();if(SG&&s.el===SG.el)SG.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
+function clear(s){if(CN&&s.el===CN.el){CN.off();CN.set(0,true);}if(MV&&s.el===MV.el)MV.reset();if(GL&&s.el===GL.el)GL.off();if(SG&&s.el===SG.el)SG.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
 function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)[].forEach.call(s.el.querySelectorAll('video'),function(v){v.pause();});}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
@@ -1680,6 +1760,7 @@ function play(s,wait){
   clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);/* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   if(GL&&s.el===GL.el){if(GL.r){var gr=GL.r;GL.r=null;GL.from(gr);}else later(function(){GL.on();},wait);}
   if(SG&&s.el===SG.el&&SG.r){var sgr=SG.r;SG.r=null;SG.from(sgr);}
+  if(CN&&s.el===CN.el){var ce=s.el,cm=!!CN.r;ce.classList.add('cnn','pre');void ce.offsetWidth;ce.classList.remove('cnn');if(cm){var cr=CN.r;CN.r=null;CN.from(cr);}later(function(){ce.classList.remove('pre');},wait+(cm?420:80));/* 19 표에서 이어질 땐 19 제목이 먼저 사라진 뒤 20 제목이 올라옴 */}
   var v=s.el.querySelector('.hvid');if(v){v.pause();try{v.currentTime=0;}catch(e){}}
   later(function(){els(s).forEach(function(e){e.classList.add('up');});if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}},wait+60);
   later(function(){s.cards.forEach(function(c){c.classList.add('on');count(c);});},wait+380);
@@ -1690,6 +1771,7 @@ function restore(s,wait){
   if(R3&&s.el===R3.el){s.el.classList.remove('pre');R3.set(R3.last,true);}
   if(FN&&s.el===FN.el){FN.set(FN.last,true);}
   if(MV&&s.el===MV.el){MV.set(MV.last,true);}
+  if(CN&&s.el===CN.el){s.el.classList.remove('pre','gm');CN.set(CN.last,true);}
   if(R2&&s.el===R2.el){s.el.classList.remove('pre');R2.set(R2.last,true);}
   if(BM&&s.el===BM.el){s.el.classList.remove('pre','bin');BM.set(BM.last,true);}
   if(DI&&s.el===DI.el){s.el.classList.remove('pre');DI.set(DI.last,true);}
@@ -1720,6 +1802,7 @@ function go(d){
   if(cs&&R2&&cs.el===R2.el){if(d>0&&R2.k<R2.last){R2.set(R2.k+1);return;}if(d<0&&R2.k>0){R2.set(R2.k-1);return;}}
   if(cs&&DI&&cs.el===DI.el){if(d>0&&DI.k<DI.last){DI.set(DI.k+1);return;}if(d<0&&DI.k>0){DI.set(DI.k-1);return;}}
   if(cs&&FN&&cs.el===FN.el){if(d>0&&FN.k<FN.last){FN.set(FN.k+1);return;}if(d<0&&FN.k>0){FN.set(FN.k-1);return;}}
+  if(cs&&CN&&cs.el===CN.el){if(d>0&&CN.k<CN.last){CN.set(CN.k+1);return;}if(d<0&&CN.k>0){CN.set(CN.k-1);return;}}
   if(cs&&MV&&cs.el===MV.el){if(d>0&&MV.k<MV.last){MV.set(MV.k+1);return;}if(d<0&&MV.k>0){MV.set(MV.k-1);return;}}
   if(cs&&QS&&cs.el===QS.el){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}
   var n=clamp(step+d,0,N);if(n===step)return;sw(n,d);
@@ -1728,6 +1811,7 @@ function sw(n,d){
   stop();if(HA)HA.stop();
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null,gm=false;
   if(GL&&d>0&&cur&&nxt&&cur.el.id==='sdi'&&nxt.el===GL.el){var it=cur.el.querySelector('#dtw .it'),sr=document.getElementById('slide').getBoundingClientRect(),z=sr.width/1920;if(it&&z){var rr=it.getBoundingClientRect();GL.r={x:(rr.left-sr.left)/z,y:(rr.top-sr.top)/z,w:rr.width/z,h:rr.height/z};gm=true;}}
+  if(CN&&d>0&&cur&&nxt&&cur.el.id==='sr3'&&nxt.el===CN.el){var ti=cur.el.querySelector('#r3tw .it'),sr3=document.getElementById('slide').getBoundingClientRect(),z3=sr3.width/1920;if(ti&&z3){var tr3=ti.getBoundingClientRect();CN.r={x:(tr3.left-sr3.left)/z3,y:(tr3.top-sr3.top)/z3,w:tr3.width/z3,h:tr3.height/z3};gm=true;}}
   var gw=0;if(SG&&QS&&d>0&&cur&&nxt&&cur.el===QS.el&&nxt.el===SG.el&&QS.k>=QS.last){var mb=cur.el.querySelector('.qmg'),sr2=document.getElementById('slide').getBoundingClientRect(),z2=sr2.width/1920;if(mb&&z2){var mr=mb.getBoundingClientRect(),gg=parseFloat(document.getElementById('qd').style.getPropertyValue('--g'))||1;SG.r={x:(mr.left-sr2.left)/z2,y:(mr.top-sr2.top)/z2,w:mr.width/z2,h:mr.height/z2,rd:36*gg};gw=1150;}}
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
   if(cur){sceneOff(cur);later(function(){clear(cur);},420);}
@@ -1740,7 +1824,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 설계','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','결론 · 프로젝트 목표 달성'];
+var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 설계','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','프로젝트 결론'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));

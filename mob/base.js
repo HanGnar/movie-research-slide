@@ -9,7 +9,7 @@
   function mark(){SC.forEach(function(s){s.classList.toggle('mr',getComputedStyle(s).getPropertyValue('--mready').trim()==='1');});sync();}
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));}
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||5);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||6);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}

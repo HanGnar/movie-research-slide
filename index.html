@@ -482,15 +482,15 @@ html.dark .pgb{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18);colo
 html.ivopen .pgn{opacity:0;pointer-events:none}
 html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 /* 위 가운데 카테고리 메뉴(12-16 사용자 "프로젝트 카테고리로 내비게이션 바, 누르면 해당 화면으로"): 개요 1–2 · 리서치 3–8 · 문제 정의 9–10 · 목표 11 · 개선안 설계 12–13 · 검증 14–19 · 결론 20 · 회고 21–22 */
-.ctn{position:fixed;left:50%;top:20px;z-index:50;transform:translateX(-50%);display:flex;gap:2px;height:36px;padding:3px;border:1px solid #E1E4E8;border-radius:10px;background:rgba(255,255,255,.88);font-size:14px;letter-spacing:-0.01em;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;transition:opacity .25s,background .6s,border-color .6s}
+.ctn{position:fixed;left:50%;top:18px;z-index:50;transform:translateX(-50%);display:flex;gap:2px;height:42px;padding:4px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(14,26,43,.10),0 1px 2px rgba(14,26,43,.06),inset 0 1px 0 rgba(255,255,255,.8);font-size:14px;letter-spacing:-0.01em;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;transition:opacity .25s,background .6s,border-color .6s,box-shadow .6s}   /* 12-16 사용자 "애플 스타일 글래스모피즘, 알약 형태 라운드 최대" */
 .ctn::-webkit-scrollbar{display:none}
-.ctn button{flex:none;height:28px;padding:0 12px;border:0;border-radius:7px;background:none;color:#8C8C8C;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
-.ctn button:hover{color:#0E1A2B;background:#F2F4F6}
-.ctn button.cur{color:#0E1A2B;font-weight:700}
-html.dark .ctn{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18)}
-html.dark .ctn button{color:rgba(255,255,255,.55)}
-html.dark .ctn button:hover{color:#fff;background:rgba(255,255,255,.1)}
-html.dark .ctn button.cur{color:#fff}
+.ctn button{flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#5B6675;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.ctn button:hover{color:#0E1A2B;background:rgba(255,255,255,.45)}
+.ctn button.cur{color:#0E1A2B;font-weight:600;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06)}
+html.dark .ctn{background:rgba(28,28,30,.45);border-color:rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10)}
+html.dark .ctn button{color:rgba(255,255,255,.62)}
+html.dark .ctn button:hover{color:#fff;background:rgba(255,255,255,.08)}
+html.dark .ctn button.cur{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 html.ivopen .ctn,html.rtopen .ctn{opacity:0;pointer-events:none}
 html.onop .ctn:not(:hover){opacity:0}
 @media (max-width:1100px){.ctn{top:64px}}

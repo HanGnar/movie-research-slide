@@ -487,13 +487,14 @@ html.ivopen .pgn{opacity:0;pointer-events:none}
 html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 /* 위 가운데 카테고리 메뉴(12-16 사용자): 개요 1–2 · 리서치 3–8 · 문제 정의 9–10 · 목표 11 · 개선안 설계 12–13 · 검증 14–19 · 결론 20 · 회고 21–23.
    평소에는 화면 위 가장자리에 붙은 작은 물방울 노치(유리), 맨 위에 마우스를 대면 노치가 그대로 넓어지며 메뉴가 되고, 탭에 머물면 같은 판이 아래로 늘어나며 그 카테고리 장 목록이 나옴(한 덩어리) */
-.ctn{position:fixed;left:50%;top:0;z-index:50;width:72px;height:22px;transform:translateX(-50%);border-radius:0 0 36px 36px / 0 0 22px 22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 24px rgba(14,26,43,.10),0 1px 2px rgba(14,26,43,.06),inset 0 -1px 0 rgba(255,255,255,.75);font-size:14px;letter-spacing:-0.01em;transition:width .6s cubic-bezier(.32,.72,0,1),height .6s cubic-bezier(.32,.72,0,1),border-radius .6s cubic-bezier(.32,.72,0,1),opacity .4s ease,background .6s,box-shadow .6s}
-.ctn::before,.ctn::after{content:"";position:absolute;top:0;width:12px;height:12px;background:inherit;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);pointer-events:none}
+.ctn{position:fixed;left:50%;top:0;z-index:50;width:72px;height:22px;transform:translateX(-50%);border-radius:0 0 36px 36px / 0 0 22px 22px;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:.5px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(14,26,43,.10),0 1px 3px rgba(14,26,43,.06),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.25);font-size:14px;letter-spacing:-0.01em;transition:top .5s cubic-bezier(.32,.72,0,1),width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1),border-radius .5s cubic-bezier(.32,.72,0,1),opacity .4s ease,background .6s,box-shadow .6s}   /* 12-16 사용자 "애플 글래스모피즘": 더 비치는 유리(흰 42% + 흐림 30 + 채도), 얇은 밝은 테두리, 위쪽 빛 */
+.ctn::before,.ctn::after{content:"";position:absolute;top:-.5px;width:12px;height:12px;background:inherit;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);pointer-events:none;transition:opacity .25s ease .2s}
 .ctn::before{right:100%;-webkit-mask:radial-gradient(circle at 0 100%,transparent 11.5px,#000 12px);mask:radial-gradient(circle at 0 100%,transparent 11.5px,#000 12px)}
 .ctn::after{left:100%;-webkit-mask:radial-gradient(circle at 100% 100%,transparent 11.5px,#000 12px);mask:radial-gradient(circle at 100% 100%,transparent 11.5px,#000 12px)}
-.ctn:not(.show){background:rgba(255,255,255,.72);box-shadow:0 6px 18px rgba(14,26,43,.15),0 1px 2px rgba(14,26,43,.08),0 0 0 .5px rgba(14,26,43,.07),inset 0 -1px 0 rgba(255,255,255,.8)}   /* 12-16 사용자 '노치 아주 조금만 더 잘 보이게' */
+.ctn:not(.show){background:rgba(255,255,255,.66);box-shadow:0 6px 18px rgba(14,26,43,.15),0 1px 2px rgba(14,26,43,.08),0 0 0 .5px rgba(14,26,43,.07),inset 0 -1px 0 rgba(255,255,255,.8)}   /* 12-16 사용자 '노치 아주 조금만 더 잘 보이게' */
 html.dark .ctn:not(.show){background:rgba(44,44,48,.62);box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.14)}
-.ctn.show{height:52px;border-radius:0 0 26px 26px / 0 0 26px 26px}
+.ctn.show{top:14px;height:52px;border-radius:26px;transition:top .7s cubic-bezier(.32,.72,0,1),width .7s cubic-bezier(.32,.72,0,1),height .7s cubic-bezier(.32,.72,0,1),border-radius .7s cubic-bezier(.32,.72,0,1),opacity .4s ease,background .6s,box-shadow .6s}   /* 12-16 사용자 "펼쳐질 때 위 벽에 붙이지 말고 알약으로 내려오게" */
+.ctn.show::before,.ctn.show::after{opacity:0;transition:opacity .15s ease}
 .ctc{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .ctr{position:absolute;left:50%;top:10px;transform:translateX(-50%) scale(.92);transform-origin:50% 0;display:flex;gap:2px;white-space:nowrap;opacity:0;filter:blur(0);transition:opacity .2s ease,transform .45s cubic-bezier(.32,.72,0,1)}
 .ctn.show .ctr{opacity:1;transform:translateX(-50%);transition:opacity .4s ease .12s,transform .6s cubic-bezier(.32,.72,0,1) .04s}
@@ -503,16 +504,16 @@ html.dark .ctn:not(.show){background:rgba(44,44,48,.62);box-shadow:0 6px 18px rg
 .cti{position:absolute;left:0;top:0;height:32px;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06);opacity:0;z-index:0;pointer-events:none;transition:left .6s cubic-bezier(.32,.72,0,1),width .6s cubic-bezier(.32,.72,0,1),opacity .3s,background .6s}
 .cts{position:absolute;left:18px;right:18px;top:52px;height:1px;background:rgba(14,26,43,.07);opacity:0;transition:opacity .3s ease}
 .ctn.dd .cts{opacity:1;transition:opacity .4s ease .1s}
-.ctl{position:absolute;top:58px;left:8px;width:max-content;min-width:220px;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .35s cubic-bezier(.32,.72,0,1)}
+.ctl{position:absolute;top:58px;left:8px;right:8px;   /* 12-16 사용자 '세부 줄은 글자 말고 판 가로 전체가 호버 · 클릭 영역' */display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .35s cubic-bezier(.32,.72,0,1)}
 .ctn.dd .ctl{opacity:1;transform:none;pointer-events:auto;transition:opacity .35s ease .12s,transform .6s cubic-bezier(.32,.72,0,1) .06s}
 .ctn.dd .ctl.swap{opacity:0;transform:none;transition:opacity .12s ease}   /* 12-16 사용자 '드롭다운 밑 세부 글이 같이 움직이지 않고 고정': 자리는 그대로, 글만 바뀜 */
-.ctl button{display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#3B4758;font:inherit;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:background .25s ease,color .25s ease}
+.ctl button{display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#3B4758;font:inherit;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:background .25s ease,color .25s ease}
 .ctl button b{width:20px;font-weight:600;color:#8C8C8C;font-variant-numeric:tabular-nums}
 .ctl button:hover{background:rgba(255,255,255,.6);color:#0E1A2B}
 .ctl button.cur{background:rgba(255,255,255,.95);color:#0E1A2B;box-shadow:0 2px 8px rgba(14,26,43,.08)}
 .ctl button.cur b{color:#0E1A2B}
 .ctw{position:fixed;left:0;right:0;top:0;height:26px;z-index:49}
-html.dark .ctn{background:rgba(28,28,30,.55);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.10)}
+html.dark .ctn{background:rgba(28,28,30,.42);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.10)}
 html.dark .ctr button,html.dark .ctl button{color:rgba(255,255,255,.66)}
 html.dark .ctr button:hover,html.dark .ctl button:hover{color:#fff;background:rgba(255,255,255,.08)}
 html.dark .ctr button.cur,html.dark .ctl button.cur,html.dark .ctl button.cur b{color:#fff}
@@ -1932,7 +1933,7 @@ function ctBtn(i){return ctr.querySelectorAll('button')[i];}
 function ctMeasure(){ctOW=ctr.offsetWidth+8;if(ctn.classList.contains('show'))ctn.style.width=ctOW+'px';ctSync();}
 function ctShow(){clearTimeout(ctHide);ctHide=0;if(!ctn.classList.contains('show')){ctn.classList.add('show');ctn.style.width=ctOW+'px';}}
 function ctCollapse(){ctNB=0;ddClose();ctn.classList.remove('show');ctn.style.width='';ctn.style.height='';}
-function ctLater(){if(ctTouch)return;clearTimeout(ctDT);if(ctHide)return;ctHide=setTimeout(function(){ctHide=0;ctCollapse();},340);}
+function ctLater(){if(ctTouch)return;clearTimeout(ctDT);clearTimeout(ctHide);ctHide=setTimeout(function(){ctHide=0;ctCollapse();},260);}
 function ddClose(){clearTimeout(ctDT);clearTimeout(ctSW);clearTimeout(ctDC);ctl.classList.remove('swap');ctn.classList.remove('dd');ctI=-1;ctn.style.height='';}
 function ddOpen(i){
   var a=CT[i][1],z=i+1<CT.length?CT[i+1][1]-1:N,h='';
@@ -1949,17 +1950,9 @@ CT.forEach(function(c,i){var b=document.createElement('button');b.type='button';
   b.addEventListener('mouseleave',function(){clearTimeout(ctDT);});
   ctr.appendChild(b);});
 [ctw,ctn].forEach(function(el){el.addEventListener('mouseenter',ctShow);});
-/* 12-16 사용자 '드롭다운에서 노치 주변으로만 살짝 벗어나면 처음 펼친 메뉴로, 바로 싹 사라지지 않게': 판(늘어날 높이 기준) 밖으로 나가면 0.18초 뒤 목록만 접고 메뉴는 남김, 메뉴 둘레(양옆 60 · 아래 70px)를 벗어나야 노치로 접힘 */
-addEventListener('mousemove',function(e){if(ctTouch||!ctn.classList.contains('show'))return;
-  var r=ctn.getBoundingClientRect(),hb=ctn.classList.contains('dd')?(parseFloat(ctn.style.height)||r.height):52,x=e.clientX,y=e.clientY;
-  if(ctn.classList.contains('dd'))ctNB=Math.max(ctNB,r.top+hb);
-  var inP=x>=r.left&&x<=r.right&&y<=r.top+hb, near=x>=r.left-60&&x<=r.right+60&&y<=Math.max(52,ctNB)+70;
-  if(inP){clearTimeout(ctHide);ctHide=0;clearTimeout(ctDC);ctDC=0;return;}
-  if(ctn.classList.contains('dd')&&!ctDC)ctDC=setTimeout(function(){ctDC=0;ddClose();setTimeout(function(){if(!ctn.classList.contains('dd'))ctNB=0;},1500);},180);
-  if(near){clearTimeout(ctHide);ctHide=0;}else ctLater();
-},{passive:true});
+[ctw,ctn].forEach(function(el){el.addEventListener('mouseleave',ctLater);});   /* 12-16 사용자 '드롭다운에서 손 떼면 바로 노치로 쑥, 원래대로' */
 document.addEventListener('mouseleave',function(){if(!ctTouch)ctLater();});
-document.addEventListener('mouseout',function(e){if(ctTouch||!ctn.classList.contains('show'))return;var t=e.relatedTarget;if(!t||t.tagName==='IFRAME'){ctDC=0;ddClose();ctLater();}});   /* 장 안에 다른 웹(iframe)이 있으면 그 위에서는 마우스 움직임이 안 들어와서, 그리로 넘어가면 접음 */
+document.addEventListener('mouseout',function(e){if(ctTouch||!ctn.classList.contains('show'))return;var t=e.relatedTarget;if(!t||t.tagName==='IFRAME')ctLater();});   /* 장 안에 다른 웹(iframe)이 있으면 그 위에서는 마우스 움직임이 안 들어와서, 그리로 넘어가면 접음 */
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ctn.classList.contains('dd'))ddClose();},true);
 addEventListener('click',function(e){if(!ctn.contains(e.target))ddClose();});
 function ctSync(){var k=-1;CT.forEach(function(c,i){if(step>=c[1])k=i;});[].forEach.call(ctr.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i===k&&step>0);});

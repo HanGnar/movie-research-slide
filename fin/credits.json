@@ -1,0 +1,44 @@
+[
+ {
+  "file": "c1.jpg",
+  "src": "https://images.unsplash.com/photo-1794318440850-710291792545",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%B9%A8%EA%B0%84-%EC%A2%8C%EC%84%9D%EC%9D%B4-%EC%9E%88%EB%8A%94-%EA%B7%B9%EC%9E%A5-%EA%B4%80%EA%B0%9D%EB%93%A4-MQAuNHE4UEE",
+  "alt": "빨간 좌석이 있는 극장에서 따뜻한 조명 아래 공연을 관람하는 관객",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "c2.jpg",
+  "src": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EC%98%81%ED%99%94%EB%A5%BC-%EB%B3%B4%EB%8A%94-%EC%82%AC%EB%9E%8C-AtPWnYNDJnM",
+  "alt": "영화를 보는 사람",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "c3.jpg",
+  "src": "https://images.unsplash.com/photo-1515168985652-8454bcc8fcaf",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%B0%A9%EC%97%90%EC%84%9C-%EC%A7%80%EC%BC%9C%EB%B3%B4%EA%B3%A0-%EC%9E%88%EB%8A%94-%EC%82%AC%EB%9E%8C%EB%93%A4-FDV1BaKNKEo",
+  "alt": "방에서 지켜보고 있는 사람들",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "c4.jpg",
+  "src": "https://images.unsplash.com/photo-1485095329183-d0797cdc5676",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EC%96%B4%EB%91%90%EC%9A%B4-%EA%B7%B9%EC%9E%A5%EC%9D%98-%EC%98%81%ED%99%94%EA%B4%80-%EA%B4%80%EA%B0%9D-23LET4Hxj_U",
+  "alt": "어두운 영화관, 붉은 벨벳 좌석이 밝은 스크린을 마주보고 있는 관객",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "c5.jpg",
+  "src": "https://images.unsplash.com/photo-1730791482020-a07164caf68f",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%A7%8E%EC%9D%80-%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%98-%ED%9D%91%EB%B0%B1-%EC%82%AC%EC%A7%84-9jW1x4DNOgo",
+  "alt": "많은 사람들의 흑백 사진",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "c6.jpg",
+  "src": "https://images.unsplash.com/photo-1582192903020-8a5e59dcdcf2",
+  "page": "https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EA%B2%BD%EA%B8%B0%EC%9E%A5-%EC%95%88%EC%9D%98-%EC%9D%98%EC%9E%90%EC%97%90-%EC%95%89%EC%95%84-%EC%9E%88%EB%8A%94-%EC%82%AC%EB%9E%8C%EB%93%A4-phlc0v-lcvw",
+  "alt": "경기장 안의 의자에 앉아 있는 사람들",
+  "license": "Unsplash License"
+ }
+]

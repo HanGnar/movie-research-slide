@@ -943,6 +943,7 @@ html.tall .ivs{overflow:hidden}
 /* /sr3 */
 /* 15 최종 개선안 화면 변화(12-15 사용자): 위 항목 줄 빼고 항목 이름은 3차 이름표 옆에만 · 3차 프로토타입 체험 버튼(11장 2차 버튼과 같은 모양 · 같은 창, 3차 테스트 화면 tobe_fin) */
 #sfn .fntb{display:none}
+#sfn .fnif{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff;display:block}
 #sfn .fnpv{position:absolute;left:0;right:0;top:142px;z-index:6;display:flex;justify-content:center}
 #sfn .fnpv .ivbtn{margin-top:0;border:1.5px solid #0E1A2B;color:#0E1A2B;font-weight:600;font-size:21px}
 #sfn .fnpv .ivbtn:hover{background:#0E1A2B;color:#fff}
@@ -1253,12 +1254,9 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 <div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="dsf.html?embed&v=2" data-dl="dsf.pdf" data-fn="최종 개선안 설계.pdf" data-t="최종 개선안 설계" data-m="요구사항정의서 · 정보구조도 · 기능정의서 · 플로우차트">최종 개선안 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 </div>
 </div>
-<!-- ── 14 최종 개선안 화면 변화(#sfn, PM4 12-15): 3판. 항목 6개, Enter 한 번에 한 항목, 3차는 최종 개선안 화면 영상(fn/v1–v6.mp4, 녹화 scratchpad fnv/rec.py) ── -->
+<!-- ── 17 최종 개선안 화면 변화(#sfn): 12-16 PM4 사용자 "17장 내용으로 As-Is · To-Be 비교가 들어감" → 비교 페이지(lotte-usability-test/asis-tobe.html, 기능 10개)를 통째로 끼움. Enter = 다음 기능(열 번째 다음은 18장). 옛 3판(항목 6개 · 영상) 설명: 3판. 항목 6개, Enter 한 번에 한 항목, 3차는 최종 개선안 화면 영상(fn/v1–v6.mp4, 녹화 scratchpad fnv/rec.py) ── -->
 <div class="scene hide" id="sfn">
-<h1 class="fnt">최종 개선안 화면</h1>
-<nav class="fntb" aria-label="항목"></nav>
-<div class="fnpv"><button class="ivbtn" type="button" data-pv="/lotte-usability-test/tobe_fin.html">3차 프로토타입 체험<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
-<div class="fnr"></div>
+<iframe class="fnif" title="As-Is · To-Be 기능 비교" data-src="/lotte-usability-test/asis-tobe.html" allow="autoplay"></iframe>
 </div>
 <!-- /sfn -->
 
@@ -1531,63 +1529,16 @@ function two(v,o){return cell(v)+(o?'<em>1차 '+cell(o)+'</em>':'');}
   reset();
   return {set:set,reset:reset,get k(){return k;},last:INS.length-1,el:sc};})();
 // 15 최종 개선안 화면 변화: k 0–5 항목. 화면 1차 = tp/(기존 앱), 2차 = di/tb/(1차 링크 평가 To-Be), 3차 = fn/(최종 개선안, 3차 평가 장표 캡처). 상자 = 그림 원래 크기 기준
-var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
-  var SRC={s1:'tp/s1.jpg',s2:'tp/s2.jpg',s3m:'tp/s3m.jpg',s5:'tp/s5.jpg',d4_content:'di/tb/d4_content.png',h3_cmp:'di/tb/h3_cmp.png',a3_cmp:'di/tb/a3_cmp.png',i2_pop:'di/tb/i2_pop.png',b2_view:'di/tb/b2_view.png',f1_pt_sp:'di/tb/f1_pt_sp.png'};
-  function src(n){return SRC[n]||('fn/'+n+'.webp');}
-  var A=[
-   {t:'영화 찾기',h:'검색이 홈 맨 위로 올라옴',r:[
-    {img:'s1',b:[[279,60,92,30]],h:'검색 아이콘 없음',l:['영화 목록을 넘기며 찾음']},
-    {img:'d4_content',b:[[32,236,796,104]],h:'검색 화면 추가',l:['영화 · 콘텐츠 · 이벤트를 한 번에 찾음']},
-    {v:1,h:'홈 맨 위 검색창(유지)',l:['들어오자마자 영화 이름으로 바로 검색']}]},
-   {t:'영화관 비교',h:'비교 기능 이름을 ‘영화관 비교하기’로',r:[
-    {img:'s2',b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',l:['원하는 지역의 지점명을 알아야 예매가 가능']},
-    {img:'h3_cmp',b:[[646,456,180,50],[32,901,532,763]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
-    {v:2,h:'‘영화관 비교하기’ 버튼',l:['버튼 명과 터치 영역을 수정해 가시성을 개선']}]},
-   {t:'스페셜관 비교',h:'관 설명을 회차 고르는 자리로',r:[
-    {img:'s3m',b:[[306,224,54,62]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
-    {img:'a3_cmp',b:[[35,785,664,70],[32,866,796,736]],h:'예매 화면 안 비교표',l:['화면 · 사운드 · 좌석 · 요금을 표로']},
-    {v:3,h:'관을 고르면 관 카드 · 관 설명',l:['특별관의 특징을 더 직관적으로 보여주는 화면으로']}]},
-   {t:'대안 찾기',h:'고른 회차를 고정하고 조건으로 거름',r:[
-    {img:'s5',b:[[12,546,366,251]],h:'다른 회차로 넘어갈 방법 없음',l:['자리가 없으면 처음부터 다시 고름']},
-    {img:'i2_pop',b:[[28,282,804,90],[32,631,267,293]],h:'같은 조건으로 다른 영화관',l:['가까운 영화관 순으로 회차 표시']},
-    {v:4,h:'현재 조건과 바꿀 조건을 함께 보여줌',l:['같은 조건으로 다른 영화관 회차를 바로 비교']}]},
-   {t:'좌석 시야',h:'관 모델로 360° 둘러보기',r:[
-    {img:'s5',b:[[37,307,316,90]],h:'좌석 위치만 보임',l:['앉았을 때의 시야는 알 수 없음']},
-    {img:'b2_view',b:[[4,222,852,602],[30,872,800,220]],h:'좌석 시야 화면 추가',l:['좌석끼리 시야 비교']},
-    {v:5,h:'가시성을 개선한 버튼 UI',l:['직관적인 버튼명과 버튼 영역을 수정해 쉽게 사용하도록']}]},
-   {t:'스페셜관 추천',h:'홈에서 영화에 맞는 관을 먼저 제안',r:[
-    {img:'s1',b:[[14,497,372,191]],h:'인기 순위만 보임',l:['스페셜관 제안 없음']},
-    {img:'f1_pt_sp',b:[[258,250,134,72],[35,343,805,55]],h:'스페셜관 상영 영화 모아 보기',l:['영화 찾기의 스페셜관 탭']},
-    {v:6,h:'‘스페셜관에서 보면 더 좋은 영화’',l:['추천 이유를 보고 추천한 관으로 바로 예매']}]}
-  ];
-  var row=sc.querySelector('.fnr'),tb=sc.querySelector('.fntb'),k=-1,tm=0,tv=0,pre=false,uid=0,V={};
-  tb.innerHTML=A.map(function(a,i){return '<button type="button"><i>0'+(i+1)+'</i>'+a.t+'</button>';}).join('');
-  function ph(s){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
-    function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="'+rx+'"'+x+'/>';}
-    return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs><rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>'+s.b.map(function(r,i){return rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
-  function vid(n){if(!V[n]){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='fn/v'+n+'p.webp?v=1215b';v.src='fn/v'+n+'.mp4?v=1215b';v.setAttribute('aria-label','최종 개선안 화면 영상');V[n]=v;}return V[n];}
-  function pv(){return '<div class="fph"><div class="fsc" data-v="1"></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
-  function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
-  function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+
-    '<div class="fnc"><p class="fnl">2차 · 개선안</p>'+ph(a.r[1])+cp(a.r[1])+'</div>'+
-    '<div class="fnp"><p class="fnl">3차 · 최종 개선안<span class="fnn">'+a.t+'</span></p>'+pv()+cp(a.r[2])+'</div>';}
-  function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].forEach(function(s){var im=new Image();im.src=src(s.img);});vid(a.r[2].v);});}
-  function mount(n,end){var a=A[n],v=vid(a.r[2].v),box=row.querySelector('.fsc[data-v]');clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});box.appendChild(v);
-    if(end){var go=function(){try{v.currentTime=Math.max(0,v.duration-.05);}catch(e){}};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});return;}
-    try{v.currentTime=0;}catch(e){}tv=setTimeout(function(){if(sc.classList.contains('hide')||!sc.contains(v))return;var p=v.play();if(p&&p.catch)p.catch(function(){});},950);
-    box.parentNode.onclick=function(e){e.stopPropagation();try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});};}
-  function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
-  function set(n,instant){preload();clearTimeout(tm);k=n;tabs();
-    if(instant||!row.innerHTML){row.classList.remove('gone','up');row.innerHTML=html(A[n]);
-      mount(n,instant);
-      if(instant){row.classList.add('reset');row.classList.add('up');void row.offsetWidth;row.classList.remove('reset');}
-      else{void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});}
-      return;}
-    row.classList.add('gone');clearTimeout(tv);
-    tm=setTimeout(function(){if(sc.classList.contains('hide'))return;row.classList.remove('up','gone');row.innerHTML=html(A[n]);mount(n);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
-  function reset(){clearTimeout(tm);clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});k=-1;row.innerHTML='';row.classList.remove('up','gone');tabs();preload();}
-  [].forEach.call(tb.children,function(b,i){b.addEventListener('click',function(e){e.stopPropagation();if(i!==k)set(i);});});
-  return {set:set,reset:reset,get k(){return k;},last:A.length-1,el:sc};})();
+var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null; /* 17 최종 개선안 화면 변화 = As-Is · To-Be 비교(12-16 PM4): 생성기 롯데시네마_AsIs_ToBe_비교_최종/build/gen.py */
+  var f=sc.querySelector('.fnif'),k=-1,want=null,ids=['chip','detail','search','theater','compare','other','purpose','view','recommend','preview'];
+  function load(){if(!f.getAttribute('src'))f.src=f.getAttribute('data-src');}
+  function cw(){try{return f.contentWindow;}catch(e){return null;}}
+  function kick(){if(want===null)return;var w=cw();if(w&&w.__run){var id=ids[want];want=null;w.__run(id);}else setTimeout(kick,200);}
+  function set(n){load();k=n;want=n;kick();}
+  function reset(){load();k=-1;want=null;var w=cw();if(w&&w.__reset)w.__reset();}
+  addEventListener('message',function(e){var m=e.data;if(m&&m.ns==='cmpembed'&&m.ev==='run'){var i=ids.indexOf(m.id);if(i>-1)k=i;}});
+  addEventListener('load',function(){setTimeout(load,4000);});
+  return {set:set,reset:reset,get k(){return k;},last:ids.length-1,el:sc};})();
 var R3=(function(){var sc=document.getElementById('sr3');if(!sc)return null; /* 13 3차 결과(r3w_gen.py): #sdi 컨트롤러와 같은 동작 */
 /* 12-15 사용자 '시나리오 보여 달라고': 제목을 단계마다 3차 테스트 앱의 미션 문장으로(PVT3와 같음). 미션 하나는 문장 그대로, 여러 미션을 묶은 단계는 두 줄 안에 합친 문장(PM3) */const SUM3={"1": "‘숀 더 쉽’을 찾아 선택해 주세요.", "2": "잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.", "3": "고른 영화관들의 스페셜관 정보를 확인하고 비교한 뒤, 원하는 영화 시간을 하나 골라 주세요.", "4": "영화관 비교 기능을 사용해 두 영화관 중 20-24시 상영 회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.", "5": "두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.", "6": "좌석 시야를 확인하고, 앉을 자리를 하나 골라 주세요.", "7": "‘오디세이’를 스페셜관에서 보려고 합니다. 이 영화를 볼 때 가고 싶은 스페셜관을 골라 예매를 시작해 주세요.", "8": "데이트로 둘이 ‘극장판 치이카와’를 봐요. 둘이 조금 더 편하게 볼 수 있을 것 같은 스페셜관을 골라 회차를 선택해 주세요."},MRG3={"T4 · T5 · T6": "영화관 비교로 회차를 고르고, 두 사람이 나란히 앉을 자리를 찾은 뒤 좌석 시야를 확인해 주세요.", "T7 · T8": "‘오디세이’는 가고 싶은 스페셜관을, ‘극장판 치이카와’는 둘이 편하게 볼 스페셜관을 골라 예매해 주세요.", "": "‘숀 더 쉽’을 찾아 영화관 · 스페셜관 · 회차 · 좌석을 고르고, 영화에 맞는 스페셜관을 골라 예매해 주세요."};var r3dh=sc.querySelector('.dh'),r3tm=0;function r3h(tk){var d=(tk||'').replace('T','');var L=SUM3[d]?[['T'+d,SUM3[d]]]:tk&&MRG3[tk]?[[tk,MRG3[tk]]]:[['T1–T8',MRG3['']]];return L.map(function(q){return '<span class="dsl"><i>'+q[0]+'</i>'+q[1]+'</span>';}).join('');}function r3clean(){r3dh.classList.remove('swp','swi');}
 const COLS=["영화 찾기", "상영 확인", "스페셜관 비교", "상영 시간 비교", "좌석 선택", "좌석 시야 확인", "스페셜관 골라 예매", "데이트 관 고르기"];
@@ -1825,7 +1776,7 @@ function count(card){
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
 function clear(s){if(CN&&s.el===CN.el){CN.off();CN.set(0,true);}if(MV&&s.el===MV.el)MV.reset();if(GL&&s.el===GL.el)GL.off();if(SG&&s.el===SG.el)SG.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
-function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)[].forEach.call(s.el.querySelectorAll('video'),function(v){v.pause();});}
+function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)FN.reset();}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
   if(R3&&s.el===R3.el){R3.reset();later(function(){if(R3.k<0)R3.set(0);},wait+250);var re3=s.el;re3.classList.add('pnt','pre');void re3.offsetWidth;re3.classList.remove('pnt');later(function(){re3.classList.remove('pre');},wait+80);}

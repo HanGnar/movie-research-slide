@@ -1216,7 +1216,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
     {v:1,h:'홈 맨 위 검색창',l:['들어오자마자 영화 이름으로 바로 검색']}]},
    {t:'영화관 비교',h:'비교 기능 이름을 ‘영화관 비교하기’로',r:[
     {img:'s2',b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',l:['‘잠실’ 없이 ‘월드타워’로만 표시']},
-    {img:'h3_cmp',b:[[646,456,180,50],[32,901,532,834]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
+    {img:'h3_cmp',b:[[646,456,180,50],[32,901,532,763]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
     {v:2,h:'‘영화관 비교하기’ 버튼',l:['두 영화관 회차를 날짜 그대로 나란히 비교']}]},
    {t:'스페셜관 비교',h:'관 설명을 회차 고르는 자리로',r:[
     {img:'s3m',b:[[306,224,54,62]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
@@ -1249,7 +1249,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   function preload(){if(pre)return;pre=true;A.forEach(function(a){[a.r[0],a.r[1]].forEach(function(s){var im=new Image();im.src=src(s.img);});vid(a.r[2].v);});}
   function mount(n,end){var a=A[n],v=vid(a.r[2].v),box=row.querySelector('.fsc[data-v]');clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});box.appendChild(v);
     if(end){var go=function(){try{v.currentTime=Math.max(0,v.duration-.05);}catch(e){}};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});return;}
-    try{v.currentTime=0;}catch(e){}tv=setTimeout(function(){var p=v.play();if(p&&p.catch)p.catch(function(){});},950);
+    try{v.currentTime=0;}catch(e){}tv=setTimeout(function(){if(sc.classList.contains('hide')||!sc.contains(v))return;var p=v.play();if(p&&p.catch)p.catch(function(){});},950);
     box.parentNode.onclick=function(e){e.stopPropagation();try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});};}
   function tabs(){[].forEach.call(tb.children,function(b,i){b.classList.toggle('cur',i===k);});}
   function set(n,instant){preload();clearTimeout(tm);k=n;tabs();
@@ -1259,7 +1259,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
       else{void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});}
       return;}
     row.classList.add('gone');clearTimeout(tv);
-    tm=setTimeout(function(){row.classList.remove('up','gone');row.innerHTML=html(A[n]);mount(n);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
+    tm=setTimeout(function(){if(sc.classList.contains('hide'))return;row.classList.remove('up','gone');row.innerHTML=html(A[n]);mount(n);void row.offsetWidth;requestAnimationFrame(function(){row.classList.add('up');});},300);}
   function reset(){clearTimeout(tm);clearTimeout(tv);Object.keys(V).forEach(function(x){V[x].pause();});k=-1;row.innerHTML='';row.classList.remove('up','gone');tabs();preload();}
   [].forEach.call(tb.children,function(b,i){b.addEventListener('click',function(e){e.stopPropagation();if(i!==k)set(i);});});
   return {set:set,reset:reset,get k(){return k;},last:A.length-1,el:sc};})();
@@ -1493,7 +1493,7 @@ function count(card){
 function finish(s){s.el.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toFixed(+el.dataset.dec)+el.dataset.suf;});}
 function setAll(s,cls,on){s.el.classList.add('reset');els(s).forEach(function(e){cls.forEach(function(c){e.classList[on?'add':'remove'](c);});});void s.el.offsetWidth;s.el.classList.remove('reset');}
 function clear(s){if(GL&&s.el===GL.el)GL.off();if(s.op)s.op.pause();if(s.sm&&SM)SM.stop();var v=s.el.querySelector('.hvid');if(v)v.pause();finish(s);setAll(s,['up','on','gone'],false);}
-function sceneOff(s){s.el.classList.add('hide');}
+function sceneOff(s){s.el.classList.add('hide');if(FN&&s.el===FN.el)[].forEach.call(s.el.querySelectorAll('video'),function(v){v.pause();});}
 // 앞으로: 새 장은 제목 · 카드가 올라오고 그래프가 그려짐
 function play(s,wait){
   if(R3&&s.el===R3.el){R3.reset();later(function(){if(R3.k<0)R3.set(0);},wait+250);var re3=s.el;re3.classList.add('pnt','pre');void re3.offsetWidth;re3.classList.remove('pnt');later(function(){re3.classList.remove('pre');},wait+80);}

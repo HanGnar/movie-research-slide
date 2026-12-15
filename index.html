@@ -1959,6 +1959,7 @@ addEventListener('mousemove',function(e){if(ctTouch||!ctn.classList.contains('sh
   if(near){clearTimeout(ctHide);ctHide=0;}else ctLater();
 },{passive:true});
 document.addEventListener('mouseleave',function(){if(!ctTouch)ctLater();});
+document.addEventListener('mouseout',function(e){if(ctTouch||!ctn.classList.contains('show'))return;var t=e.relatedTarget;if(!t||t.tagName==='IFRAME'){ctDC=0;ddClose();ctLater();}});   /* 장 안에 다른 웹(iframe)이 있으면 그 위에서는 마우스 움직임이 안 들어와서, 그리로 넘어가면 접음 */
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ctn.classList.contains('dd'))ddClose();},true);
 addEventListener('click',function(e){if(!ctn.contains(e.target))ddClose();});
 function ctSync(){var k=-1;CT.forEach(function(c,i){if(step>=c[1])k=i;});[].forEach.call(ctr.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i===k&&step>0);});

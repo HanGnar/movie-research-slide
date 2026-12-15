@@ -824,6 +824,12 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 /* 합칠 때 잔상 없애기(12-15): 뒤 상자는 바로 감추고 맨 앞 상자만 위로 올라가 글이 빠진 뒤, 같은 모양의 결론 상자로 한 번에 바뀜(그림자 겹침 없음) */
 .mg .qb{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity 0s .46s,filter .45s}
 .mg .qb.mbk{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .16s ease,filter .2s}
+/* 09 제목 = 1차 테스트 미션 한 줄 시나리오(12-15): 두 줄 자리 고정이라 단계가 바뀌어도 표가 움직이지 않음 */
+#sdi .dh{font-size:30px;line-height:1.42;min-height:2.84em;margin-top:8px;word-break:keep-all}
+#sdi .dh .dsl{display:block}
+#sdi .dh .dsl i{font-style:normal;color:var(--ink3);margin-right:12px}
+#sdi .dh{transition:opacity .35s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+#sdi .dh.swp{opacity:0;transition:opacity .2s ease}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -1016,7 +1022,7 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 </div>
 <!-- ── 9 1차 결과 인사이트(PM3 12-15, PM4 시안 D안 1797262498판 그대로): 왼쪽 항목별 결과 표 + 표 아래 인사이트 상자 · 오른쪽 폰 화면. 들어오면 인사이트 1 → Enter마다 다음 인사이트(표 근거 칸 짚기 · 폰 화면 바뀜 → 어두워짐 → 문제 지점 상자와 설명 한 줄씩) ── -->
 <div class="scene hide" id="sdi">
-<div class="dlf"><p class="dkk">항목별 결과 · 특이사항</p><h1 class="dh">성공률보다 찾는 과정에서 드러난 불편</h1><div class="dtw" id="dtw"></div>
+<div class="dlf"><p class="dkk">항목별 결과 · 특이사항</p><h1 class="dh"><span class="dsl"><i>T1</i>‘숀 더 쉽’을 찾아 선택해 주세요.</span></h1><div class="dtw" id="dtw"></div>
 <div class="dib"><div class="dbh"><p class="lb" id="dlb"></p><div class="dpg" id="dpg"></div></div><div class="dsw" id="dib"></div></div></div>
 <div class="drt"><div class="dph"><div class="dscr" id="dscr"><svg id="dov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="dco"></div></div>
 </div>
@@ -1378,6 +1384,8 @@ const ROWS=[
  ['체감 쉬움',['2.4|5','2.8|5','3.5|5','4.0|5','4.6|5']],
  ['의견 · 포기 사유',['검색 못 찾음 7명','영화관 위치 모름 6명','차이 비교 어려움 4명','번갈아 보기 편함 3명','대안 찾는 법 모름 2명']]
 ];
+// 12-15 사용자: 제목 자리에 1차(As-Is) 사용성 테스트 웹의 미션 한 줄 시나리오(ALLT sum, As-Is 문장) — 단계마다 해당 미션으로 바뀜
+const SUM={1:'‘숀 더 쉽’을 찾아 선택해 주세요.',2:'잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.',3:'고른 영화관들의 스페셜관 정보를 확인하고 비교해 주세요.',4:'두 영화관 중 토요일 20-24시에 상영회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요.',5:'두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.'};
 const INS=[
  {m:'01 영화 찾기',t:'성공률은 높지만 찾는 데 오래 걸림',
   s:[['29번','누른 횟수 · 최단 7번'],['40초','미션 시간'],['2.4점','체감 쉬움 · 다섯 미션 중 최저']],
@@ -1428,7 +1436,7 @@ function mark(tb,ins){
  tb.querySelectorAll('th[data-c]').forEach(th=>th.classList.toggle('lit',cols.has(+th.dataset.c)));
 }
 
-  var tb=table(document.getElementById('dtw')),ib=document.getElementById('dib'),lb=document.getElementById('dlb'),pg=document.getElementById('dpg'),scr=document.getElementById('dscr'),ov=document.getElementById('dov'),co=document.getElementById('dco'),cur=null;
+  var dh=sc.querySelector('.dh'),tb=table(document.getElementById('dtw')),ib=document.getElementById('dib'),lb=document.getElementById('dlb'),pg=document.getElementById('dpg'),scr=document.getElementById('dscr'),ov=document.getElementById('dov'),co=document.getElementById('dco'),cur=null;
   INS.forEach(function(x){var im=new Image();im.src='tp/'+x.ph.img+'.jpg';});
   pg.innerHTML=INS.map(function(){return '<i></i>';}).join('');
   function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="8"'+x+'/>';}
@@ -1467,6 +1475,8 @@ function mark(tb,ins){
   function set(n,instant){var dir=n>=k?1:-1;k=n;tms.forEach(clearTimeout);tms=[];var x=INS[n],P=x.ph;
     mark(tb,x);
     lb.innerHTML='특이사항 '+(n+1);
+    var dhT=x.m.match(/\d\d/g).map(function(d){return '<span class="dsl"><i>T'+(+d)+'</i>'+SUM[+d]+'</span>';}).join('');
+    if(instant||!dh.innerHTML)dh.innerHTML=dhT;else if(dh.innerHTML!==dhT){dh.classList.add('swp');tms.push(setTimeout(function(){dh.innerHTML=dhT;dh.classList.remove('swp');},220));}
     ib.innerHTML='<h2 class="go"><span class="tk">'+x.m.match(/\d\d/g).map(function(d){return 'T'+(+d);}).join(' · ')+'</span>'+x.t+'</h2><p class="ex go" style="animation-delay:.12s">'+x.e+'</p>';
     [].forEach.call(pg.children,function(d,j){d.classList.toggle('on',j<=n);});
     if(instant){sc.classList.add('pnt');screen(P,x,dir,true);marks(P);scr.classList.add('show');P.r.forEach(function(r,j){pin(j,true);});void sc.offsetWidth;sc.classList.remove('pnt');return;}

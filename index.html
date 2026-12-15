@@ -1263,23 +1263,23 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
    {t:'영화 찾기',h:'검색이 홈 맨 위로 올라옴',r:[
     {img:'s1',b:[[279,60,92,30]],h:'검색 아이콘 없음',l:['영화 목록을 넘기며 찾음']},
     {img:'d4_content',b:[[32,236,796,104]],h:'검색 화면 추가',l:['영화 · 콘텐츠 · 이벤트를 한 번에 찾음']},
-    {v:1,h:'홈 맨 위 검색창',l:['들어오자마자 영화 이름으로 바로 검색']}]},
+    {v:1,h:'홈 맨 위 검색창(유지)',l:['들어오자마자 영화 이름으로 바로 검색']}]},
    {t:'영화관 비교',h:'비교 기능 이름을 ‘영화관 비교하기’로',r:[
     {img:'s2',b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',l:['원하는 지역의 지점명을 알아야 예매가 가능']},
     {img:'h3_cmp',b:[[646,456,180,50],[32,901,532,763]],h:'‘나란히 보기’로 두 열 비교',l:['두 영화관 회차를 열로 나눠 봄']},
-    {v:2,h:'‘영화관 비교하기’ 버튼',l:['두 영화관 회차를 날짜 그대로 나란히 비교']}]},
+    {v:2,h:'‘영화관 비교하기’ 버튼',l:['버튼 명과 터치 영역을 수정해 가시성을 개선']}]},
    {t:'스페셜관 비교',h:'관 설명을 회차 고르는 자리로',r:[
     {img:'s3m',b:[[306,224,54,62]],h:'설명은 홈 사이드 메뉴에만',l:['예매 중에는 찾지 못함']},
     {img:'a3_cmp',b:[[35,785,664,70],[32,866,796,736]],h:'예매 화면 안 비교표',l:['화면 · 사운드 · 좌석 · 요금을 표로']},
-    {v:3,h:'관을 고르면 관 카드 · 관 설명',l:['화면 · 소리 · 좌석 차이를 예매 중에 바로 확인']}]},
+    {v:3,h:'관을 고르면 관 카드 · 관 설명',l:['특별관의 특징을 더 직관적으로 보여주는 화면으로']}]},
    {t:'대안 찾기',h:'고른 회차를 고정하고 조건으로 거름',r:[
     {img:'s5',b:[[12,546,366,251]],h:'다른 회차로 넘어갈 방법 없음',l:['자리가 없으면 처음부터 다시 고름']},
     {img:'i2_pop',b:[[28,282,804,90],[32,631,267,293]],h:'같은 조건으로 다른 영화관',l:['가까운 영화관 순으로 회차 표시']},
-    {v:4,h:'지금 고른 회차를 위에 고정',l:['같은 조건으로 다른 영화관 회차를 바로 비교']}]},
+    {v:4,h:'현재 조건과 바꿀 조건을 함께 보여줌',l:['같은 조건으로 다른 영화관 회차를 바로 비교']}]},
    {t:'좌석 시야',h:'관 모델로 360° 둘러보기',r:[
     {img:'s5',b:[[37,307,316,90]],h:'좌석 위치만 보임',l:['앉았을 때의 시야는 알 수 없음']},
     {img:'b2_view',b:[[4,222,852,602],[30,872,800,220]],h:'좌석 시야 화면 추가',l:['좌석끼리 시야 비교']},
-    {v:5,h:'끌어서 360° 둘러보기',l:['고른 좌석에서 보이는 화면을 직접 확인']}]},
+    {v:5,h:'가시성을 개선한 버튼 UI',l:['직관적인 버튼명과 버튼 영역을 수정해 쉽게 사용하도록']}]},
    {t:'스페셜관 추천',h:'홈에서 영화에 맞는 관을 먼저 제안',r:[
     {img:'s1',b:[[14,497,372,191]],h:'인기 순위만 보임',l:['스페셜관 제안 없음']},
     {img:'f1_pt_sp',b:[[258,250,134,72],[35,343,805,55]],h:'스페셜관 상영 영화 모아 보기',l:['영화 찾기의 스페셜관 탭']},
@@ -1290,7 +1290,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null;
   function ph(s){var w=/^s/.test(s.img)&&s.img.length<4?390:860,h=w===390?845:1864,id='fnm'+(++uid),rx=w===390?6:14;
     function rc(r,x){return '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="'+rx+'"'+x+'/>';}
     return '<div class="fph"><div class="fsc"><img src="'+src(s.img)+'" alt="'+s.h+'"><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="'+id+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>'+s.b.map(function(r){return rc(r,' fill="#000"');}).join('')+'</mask></defs><rect class="fdm" width="'+w+'" height="'+h+'" mask="url(#'+id+')"/>'+s.b.map(function(r,i){return rc(r,' class="fbx" style="--i:'+i+'"');}).join('')+'</svg></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
-  function vid(n){if(!V[n]){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='fn/v'+n+'p.webp';v.src='fn/v'+n+'.mp4';v.setAttribute('aria-label','최종 개선안 화면 영상');V[n]=v;}return V[n];}
+  function vid(n){if(!V[n]){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='fn/v'+n+'p.webp?v=1215b';v.src='fn/v'+n+'.mp4?v=1215b';v.setAttribute('aria-label','최종 개선안 화면 영상');V[n]=v;}return V[n];}
   function pv(){return '<div class="fph"><div class="fsc" data-v="1"></div><img class="ffr" src="tp/frame.webp" alt=""></div>';}
   function cp(s){return '<div class="fcp"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}
   function html(a){return '<div class="fnc"><p class="fnl">1차 · 기존 앱</p>'+ph(a.r[0])+cp(a.r[0])+'</div>'+

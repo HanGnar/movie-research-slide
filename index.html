@@ -231,6 +231,8 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .pvbar.open .pvdd svg{transform:rotate(180deg)}
 .pvmenu{position:absolute;left:50%;top:calc(100% + 12px);width:540px;margin-left:-270px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.32);opacity:0;transform:translateY(-6px) scale(.985);transform-origin:50% 0;pointer-events:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
 .pvbar.open .pvmenu{opacity:1;transform:none;pointer-events:auto}
+/* 미션 8개(3차)면 목록이 화면 아래로 넘침 → 목록 안에서 스크롤(12-15) */
+.pvmenu{max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain}
 .pvsn{background:#F4F6F9;border-radius:14px;padding:16px 18px;margin-bottom:6px}
 .pvsn b{display:block;font-size:14px;font-weight:600;color:#8C95A3;margin-bottom:6px}
 .pvsn p{font-size:16px;line-height:1.6;color:#3B4758;word-break:keep-all}

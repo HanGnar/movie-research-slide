@@ -817,8 +817,8 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 .gls.mg .qbm{transition:opacity .9s 1s cubic-bezier(.2,0,.2,1)}
 .gls.mg .qgl{transition:opacity 1s 1.05s cubic-bezier(.2,0,.2,1)}
 /* 06 말풍선(12-15 사용자 원고 A–E): 아래 줄 오른쪽에 도출된 문제 한 줄 */
-.qd .qg{flex-wrap:wrap;row-gap:10px}
-.qg .qx{flex-basis:100%;padding-left:38px;font-size:24px;line-height:1.4;color:#0E1A2B;font-weight:600;letter-spacing:-.02em}
+.qd .qg{flex-wrap:nowrap;white-space:nowrap}
+.qg .qx{position:relative;margin-left:8px;padding-left:19px;font-size:22px;line-height:1.4;color:#0E1A2B;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.qg .qx::before{content:"";position:absolute;left:0;top:50%;width:1px;height:16px;margin-top:-8px;background:#CBD1DA}
 /* 06 → 07(12-15 사용자): 합쳐진 말 상자가 화면 전체로 커지며 흰 바탕이 되고, 그 위로 07 글 · 폰이 올라옴 */
 .sqg{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;z-index:50;background:#F2F4F8;border-radius:36px;box-shadow:0 24px 60px rgba(14,26,43,.08);will-change:left,top,width,height,opacity}
 /* 합칠 때 잔상 없애기(12-15): 뒤 상자는 바로 감추고 맨 앞 상자만 위로 올라가 글이 빠진 뒤, 같은 모양의 결론 상자로 한 번에 바뀜(그림자 겹침 없음) */
@@ -1029,7 +1029,7 @@ html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-
 <!-- ── 10 프로젝트 목표(#sgl, PM 12-15): 06장에 있던 영화관 스크린 화면을 1차 결과 뒤로 옮김. 09장 마지막에서 넘어오면 표가 스크린 크기로 커지며 바뀜(.glg), 메뉴 · 뒤로는 완성 모습 ── -->
 <div class="scene hide gls" id="sgl">
 <div class="glg" aria-hidden="true"></div><div class="qbg" aria-hidden="true"><div class="qbm"><i style="clip-path:polygon(330px 162px,410px 162px,900px 680px,560px 680px)"></i><i style="clip-path:polygon(915px 160px,990px 160px,1220px 700px,700px 700px)"></i><i style="clip-path:polygon(1500px 157px,1575px 157px,1360px 680px,1020px 680px)"></i></div><div class="qgl"></div></div><div class="qlx" aria-hidden="true"><i class="qlp" style="left:290px;top:123px;width:159px;height:61px;background-position:-290px -123px;--ld:0.95s"></i><i class="qlp" style="left:881px;top:118px;width:142px;height:64px;background-position:-881px -118px;--ld:1.01s"></i><i class="qlp" style="left:1456px;top:116px;width:157px;height:63px;background-position:-1456px -116px;--ld:1.07s"></i><i class="qlp" style="left:145px;top:15px;width:187px;height:72px;background-position:-145px -15px;--ld:0.98s"></i><i class="qlp" style="left:863px;top:12px;width:162px;height:72px;background-position:-863px -12px;--ld:1.04s"></i><i class="qlp" style="left:1556px;top:9px;width:184px;height:72px;background-position:-1556px -9px;--ld:1.10s"></i></div>
-<div class="qk"><span class="qkl glk" style="--d:1.10s"><span>프로젝트 목표</span></span><span class="qkl" style="--d:1.22s"><span>영화 탐색과 예매의 과정에서</span></span><span class="qkl" style="--d:1.34s"><span>사용자가 <b>스페셜관의 차이</b>를 인지하고,</span></span><span class="qkl" style="--d:1.46s"><span>비교해서 고를 수 있게 한다</span></span></div>
+<div class="qk"><span class="qkl glk" style="--d:1.10s"><span>프로젝트 목표</span></span><span class="qkl" style="--d:1.22s"><span>영화 탐색과 예매의 과정에서</span></span><span class="qkl" style="--d:1.34s"><span>사용자가 <b>스페셜관의 차이</b>를 인지하고,</span></span><span class="qkl" style="--d:1.46s"><span>비교해서 고를 수 있게 합니다</span></span></div>
 </div>
 <!-- /sgl -->
 <!-- ── 10 2차 프로토타입 전 정리(1차 개선안 설계 · 12-15): 사용성 테스트 장과 같은 양식, 문서 여섯 개를 버튼으로 열어 봄 ── -->

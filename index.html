@@ -1233,10 +1233,10 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
   var W=170,H=252,CX=960,CY=540,NP=28,seed=20261216;function rn(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   function seg(t,a,b){return t<=a?0:t>=b?1:(t-a)/(b-a);}function lerp(a,b,t){return a+(b-a)*t;}function eo3(t){return 1-Math.pow(1-t,3);}
   function CRIT(q,w){return q<=0?0:1-(1+w*q)*Math.exp(-w*q);}
-  // 자리(왼쪽 위 페이지 메뉴 자리는 비움): 후보 40곳 중 이미 놓인 포스터와 가장 먼 곳(무작위 가산을 섞어 줄 맞춘 느낌 없이 고르게)
-  var pts=[];for(var i=0;i<NP;i++){var best=null,bd=-1;for(var c=0;c<40;c++){var x=95+rn()*1730,y=125+rn()*830,md=1e9;if(x<330&&y<260){c--;continue;}for(var j=0;j<pts.length;j++){var dd=Math.hypot(x-pts[j].x,(y-pts[j].y)*1.3);if(dd<md)md=dd;}var v=Math.min(md,420)+rn()*70;if(v>bd){bd=v;best={x:x,y:y};}}pts.push(best);}
-  var P=pts.map(function(pt,i){var el=document.createElement('div');el.className='mvp';var im=new Image();im.decoding='async';im.alt='';im.src='mv/p'+(i<10?'0':'')+i+'.jpg';el.appendChild(im);tl.insertBefore(el,q1);
-    var rot=(rn()<.5?-1:1)*(4+rn()*7),dx=pt.x-CX,dy=pt.y-CY,r=Math.hypot(dx/680,dy/240)||.01,k=Math.sqrt(r*r+1)/r;
+  // 자리(12-16 사용자 "우측으로 쏠린 느낌 없이 가운데 느낌"): 후보 40곳 중 가장 먼 곳을 고르는 배치를 6,000판 만들어, 화면 9칸 · 좌우 · 상하마다 포스터가 덮는 넓이가 가장 고른 판을 고정(칸마다 51–57%). [x, y, 기울기]
+  var LAY=[[1375,860,-10.1],[1736,341,8.9],[877,165,4.4],[769,698,6.9],[365,779,9.7],[331,194,-4.6],[1165,571,-9.8],[1041,941,7.9],[1821,733,7.0],[217,475,5.7],[1249,237,6.7],[619,438,-4.2],[585,925,10.8],[1576,545,10.5],[818,912,-4.0],[1659,943,-8.2],[201,934,-10.1],[1544,133,5.8],[1050,373,-10.1],[587,206,-8.4],[128,662,-10.0],[1797,176,6.3],[1332,399,5.3],[122,206,10.0],[1501,708,-7.0],[632,592,-4.6],[743,325,8.8],[1109,793,5.0]],pts=LAY.map(function(v){return {x:v[0],y:v[1],r:v[2]};});
+  var P=pts.map(function(pt,i){var el=document.createElement('div');el.className='mvp';var im=new Image();im.decoding='async';im.alt='';im.src='mv/p'+(i<10?'0':'')+i+'.jpg?v=2';el.appendChild(im);tl.insertBefore(el,q1);
+    var rot=pt.r,dx=pt.x-CX,dy=pt.y-CY,r=Math.hypot(dx/680,dy/240)||.01,k=Math.sqrt(r*r+1)/r;
     return {el:el,x:pt.x,y:pt.y,rot:rot,qx:CX+dx*k,qy:CY+dy*k,qr:rot+(rot>0?3:-3)/(r+.5),r0:(rn()-.5)*20,jx:(rn()-.5)*24,jy:(rn()-.5)*16,cv:(i%2?1:-1)*(.5+rn()*.5),d:[8,18,32][i%3],stack:i*.026,dist:Math.hypot(dx,dy),lift:0,hov:0,ox:0,oy:0,z:i};});
   P.slice().sort(function(a,b){return a.dist-b.dist;}).forEach(function(p,j){p.delay=j*.028;});
   var SPL=.24,TA=NP*.026+SPL+1.35,TB=27*.028+1.4,k=-1,tA=0,dA=0,tB=0,dB=0,gF=1,fd=false,last=0,mx=0,my=0,smx=0,smy=0,bx=-1e4,by=-1e4,drag=null,top=NP;

@@ -1299,7 +1299,7 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 </div>
 <!-- ── 17 최종 개선안 화면 변화(#sfn): 12-16 PM4 사용자 "17장 내용으로 As-Is · To-Be 비교가 들어감" → 비교 페이지(lotte-usability-test/asis-tobe.html, 기능 10개)를 통째로 끼움. Enter = 다음 기능(열 번째 다음은 18장). 옛 3판(항목 6개 · 영상) 설명: 3판. 항목 6개, Enter 한 번에 한 항목, 3차는 최종 개선안 화면 영상(fn/v1–v6.mp4, 녹화 scratchpad fnv/rec.py) ── -->
 <div class="scene hide" id="sfn">
-<iframe class="fnif" title="As-Is · To-Be 기능 비교" data-src="/lotte-usability-test/asis-tobe.html" allow="autoplay"></iframe>
+<iframe class="fnif" title="As-Is · To-Be 기능 비교" data-src="/lotte-usability-test/asis-tobe.html" data-lz="/lotte-usability-test/asis-tobe.html" allow="autoplay"></iframe>
 </div>
 <!-- /sfn -->
 
@@ -1589,7 +1589,7 @@ var FN=(function(){var sc=document.getElementById('sfn');if(!sc)return null; /* 
   function cw(){try{return f.contentWindow;}catch(e){return null;}}
   function kick(){if(want===null)return;var w=cw();if(w&&w.__run){var id=ids[want];want=null;w.__run(id);}else setTimeout(kick,200);}
   function set(n){load();k=n;want=n;kick();}
-  function reset(){load();k=-1;want=null;var w=cw();if(w&&w.__reset)w.__reset();}
+  function reset(){k=-1;want=null;var w=f.getAttribute('src')&&cw();if(w&&w.__reset)w.__reset();} /* 12-16 PM: 첫 접속에 9MB 비교 화면을 미리 받지 않음(폰 무한 로딩), 장이 가까워지면 data-lz로 받음 */
   addEventListener('message',function(e){var m=e.data;if(m&&m.ns==='cmpembed'&&m.ev==='run'){var i=ids.indexOf(m.id);if(i>-1)k=i;}});
   addEventListener('load',function(){setTimeout(load,4000);});
   return {set:set,reset:reset,get k(){return k;},last:ids.length-1,el:sc};})();

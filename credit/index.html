@@ -14,7 +14,7 @@
 html,body{height:100%;overflow:hidden;background:#F9FAFB;transition:background 1.6s cubic-bezier(.4,0,.2,1)}
 body.dark{background:#050505}
 /* 발표 웹 안(?embed): 첫 화면 없이 검정에서 바로 시작 */
-html.em,html.em body{background:#050505}html.em .gate{display:none}
+html.em,html.em body{background:#050505}html.em .gate{display:none}html.em .stage{background:#050505}
 .keys,.snd{display:none!important}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--w);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;cursor:default}
 /* 상영 중에도 마우스 포인터 보이게 */
@@ -184,7 +184,7 @@ body.vb .vbar{opacity:1;pointer-events:auto}
 <canvas class="grain" id="grain" width="480" height="270"></canvas>
   <div class="vig"></div>
 </main>
-<div id="ytw" aria-hidden="true" style="position:fixed;left:-420px;top:0;width:220px;height:220px;opacity:0;pointer-events:none"><div id="yt"></div></div>
+<div id="ytw" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:240px;height:240px;z-index:-1;pointer-events:none"><div id="yt"></div></div>
 <p class="snd" id="snd"></p>
 <p class="keys" id="keys">Space 일시정지 · R 처음부터</p>
 
@@ -289,10 +289,14 @@ function restart(){start(0);}
 function reset(){running=false;paused=false;waiting=false;document.body.classList.remove('dark','run');if(ytReady)try{yt.pauseVideo();yt.seekTo(0,true);}catch(e){}}
 window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('yt',{width:220,height:220,videoId:YT_ID,playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3},
   events:{onReady:()=>{ytReady=true;if(running&&!paused&&!silent){try{yt.seekTo(clock(),true);yt.playVideo();}catch(e){}}},
-    onStateChange:e=>{if(e.data===1&&waiting){pcOff=yt.getCurrentTime();go0();}}}});};
+    onStateChange:e=>{if(e.data===1&&waiting){pcOff=yt.getCurrentTime();go0();}},
+    onError:()=>{try{yt.loadVideoById({videoId:YT_ID,startSeconds:clock()});}catch(e){}}}});};
 (function(){if(silent)return;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);})();
 setInterval(()=>{if(running&&!paused&&!waiting&&ytPlaying()){const p=yt.getCurrentTime(),c=clock();if(p<187&&Math.abs(p-c)>.25){pcOff=p;pc0=performance.now();}}},2000);
-addEventListener('pointerdown',()=>{if(running&&!paused&&ytReady&&!silent&&!ytPlaying()){try{yt.seekTo(clock(),true);yt.unMute();yt.playVideo();}catch(e){}}});
+/* 소리 지킴이(12-16 사용자 '음악 안 나옴'): 상영 중인데 곡이 멈춰 있거나 음소거면 0.8초마다 다시 틀고 음소거를 풂. 키 · 클릭 때도 다시 시도 */
+function kick(){if(!(running&&!paused&&ytReady&&!silent))return;try{if(yt.isMuted())yt.unMute();if(yt.getVolume()<100)yt.setVolume(100);const st=yt.getPlayerState();if(st!==1&&st!==3){yt.seekTo(clock(),true);yt.playVideo();}}catch(e){}}
+setInterval(kick,800);
+addEventListener('pointerdown',kick);addEventListener('keydown',kick);
 
 /* ───────── 그리기 ───────── */
 const R0=28.4,REND=MUSIC_END-4,BACK=MUSIC_END-1;
@@ -332,6 +336,7 @@ addEventListener('keydown',e=>{
 document.fonts.ready.then(measure);
 const EMBED=Q.has('embed');
 addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;
+  if(m==='kick'){kick();return;}
   if(m==='start'){if(!running)start(0);}else if(m==='pause'){running?togglePause():start(0);}else if(m==='restart'){if(running)restart();}else if(m==='reset'){reset();}});
 /* 재생 막대 */
 (function(){const bar=$('vbar'),tr=$('vtr');let TOTAL=188,drag=false;

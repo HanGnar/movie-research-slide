@@ -5,11 +5,14 @@
   var R=document.documentElement,Q=location.search,FORCE=/[?&]mob\b/.test(Q)?1:/[?&]desk\b/.test(Q)?-1:0;
   var SC=[].slice.call(document.querySelectorAll('.scene')),IDS=SC.map(function(s){return s.id;}),loaded=false,fns=[];
   var M=window.MOB={on:false,ids:IDS,onChange:function(f){fns.push(f);}};
-  function want(){if(FORCE)return FORCE>0;return innerWidth<900||innerHeight<500;}
+  /* 12-16 사용자 "PC면 PC, 태블릿이면 태블릿, 모바일이면 모바일 … PC로 틀었는데 모바일 화면을 띄워주는 거는 뭐야?": 창 크기만 보지 않고, 손가락 기기(마우스 없는 폰 · 태블릿)일 때만 폰 배치. PC는 창 · iframe이 좁아도 PC 화면(축소판) */
+  var TOUCH=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
+  M.touch=TOUCH;
+  function want(){if(FORCE)return FORCE>0;return TOUCH&&(innerWidth<900||innerHeight<500);}
   function mark(){SC.forEach(function(s){s.classList.toggle('mr',getComputedStyle(s).getPropertyValue('--mready').trim()==='1');});sync();}
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));}
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||6);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||7);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}

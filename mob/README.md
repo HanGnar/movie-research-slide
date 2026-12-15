@@ -19,6 +19,7 @@
 - 위 메뉴(.ctn):
   - 폰 폭 알약이고 탭은 가로로 밀어 봄.
   - 지금 탭을 한 번 더 누르면 그 카테고리 장 목록이 열림. 메뉴는 PM4가 맡음.
+- 메인 스크립트는 함수 하나로 감싸져 있어 `go` · `sw` · `step`이 전역이 아님. 밖(장 js · 장 안 iframe)에서는 `window.DECK` 창구를 씀: `DECK.go(±1)` · `DECK.sw(n,d)` · `DECK.ctGo(n)` · `DECK.step()` · `DECK.N` · `DECK.scenes`. 장 안 iframe에서 위아래로 밀었을 때 장을 넘기려면 그 페이지에서 `parent.DECK.go(±1)`(17장 asis-tobe.html 예시).
 - JS: `MOB.on`(지금 모바일인가) · `MOB.onChange(function(on){…})` · `window` 이벤트 `mobchange`.
   - 장 JS가 `getBoundingClientRect()/1920` 같은 축소 배율로 좌표를 계산하면 모바일에서는 배율이 1임. 그런 곳은 장 js에서 `MOB.on`일 때 따로 처리.
   - index.html을 꼭 고쳐야 하면 `if(window.MOB&&MOB.on)` 조건 안에서만 아주 작게, `git pull --rebase` 뒤 바로 push.

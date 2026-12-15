@@ -637,6 +637,8 @@ html.tall .ivs{overflow:hidden}
 #sr2 .r2g{display:grid;grid-template-columns:150px 120px 1fr;align-items:baseline;margin-top:4px}
 #sr2 .r2g b{font-weight:600;color:var(--ink)}
 #sr2 .r2g i{font-style:normal;color:var(--ink3);font-weight:600}
+/* 단계마다 하단 박스 높이가 달라 표가 한 번에 줄던 끊김 방지: 가장 큰 단계(159px)로 고정 */
+#sr2 .dib{box-sizing:border-box;min-height:159px}
 /* /sr2 */
 /* siu3 */.uvs.u3e{background:#F1F3F6}
 </style></head>

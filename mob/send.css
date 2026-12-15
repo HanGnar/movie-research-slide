@@ -1,1 +1,5 @@
 /* #send 모바일 배치 — 맡은 세션 PM5. 규칙은 mob/README.md. 다 되면 이 줄을 남기고 아래에 규칙을 쓰고 맨 끝에 #send{--mready:1} */
+/* 폰: 크레딧 iframe을 화면 가득. 크레딧 안에서 폰 크기를 보고 무대 비율 · 글자 크기를 바꿈(credit/index.html의 html.mb). 아래로 밀면 앞 장 */
+html.mob #send{padding:0;overflow:hidden}
+html.mob #send .ecf{width:100%;height:100%}
+#send{--mready:1}

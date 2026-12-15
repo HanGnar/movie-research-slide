@@ -19,7 +19,7 @@ html.em,html.em body{background:#050505}html.em .gate{display:none}html.em .stag
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--w);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;cursor:default}
 /* 상영 중에도 마우스 포인터 보이게 */
 .serif{font-family:'Noto Serif KR',serif;letter-spacing:-.02em}
-.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:var(--W,1920px);height:var(--H,1080px);transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
 
 /* 시작 화면(팀 발표 웹과 같은 밝은 바탕) */
 .gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#0E1A2B;transition:opacity .55s ease-out}
@@ -157,6 +157,36 @@ body.vb .vbar{opacity:1;pointer-events:auto}
 .vbar .tr b{position:absolute;left:0;height:4px;border-radius:2px;background:#F4F1EA;width:0}
 .vbar .tr em{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#F4F1EA;left:0;transform:scale(0);transition:transform .2s}
 .vbar .tr:hover em,.vbar .tr.dr em{transform:scale(1)}
+
+/* 폰 · 태블릿 판(html.mb): 무대 폭 --W · 높이 --H, 배율 0.65 → 글자 20 이상이면 화면에서 13px 이상 */
+html.mb .track,html.mb .blk{width:var(--W)}
+html.mb .card{padding:0 40px}
+html.mb .card .sm,html.mb .card .t2,html.mb .card .rl,html.mb .card .prod,html.mb h4,html.mb h4 span,html.mb .row .r,html.mb .row .n small,html.mb .sub,html.mb .stk .k,html.mb .who .nk,html.mb .cookie p,html.mb .fin .tt,html.mb .letter .sign,html.mb .vbar .tm{font-size:20px}
+html.mb .card .prod{letter-spacing:.3em;padding-left:.3em}
+html.mb .card .t1{font-size:46px;word-break:keep-all}
+html.mb .card .nm{font-size:54px}
+html.mb .card.mem{padding-left:56px}
+html.mb .row .n,html.mb .names,html.mb .stk .v,html.mb .who .mn,html.mb .lead{font-size:26px}
+html.mb .rows{width:auto;max-width:1000px;margin:0 auto;padding:0 40px}
+html.mb .row{column-gap:24px}
+html.mb .row .r,html.mb .row .n{white-space:normal;word-break:keep-all}
+html.mb .names{width:auto;max-width:880px;padding:0 30px}
+html.mb .names span{width:176px}
+html.mb .stk,html.mb .who{padding:0 48px}
+html.mb .who .pw,html.mb .who .q{font-size:22px;max-width:760px}
+html.mb .who .tg{position:static;display:block;transform:none;font-size:20px;line-height:1.6}
+html.mb .letter{width:auto;max-width:760px;padding:0 48px;font-size:27px}
+html.mb .ph{width:42%;opacity:.3}html.mb .ph.ls{width:50%}
+html.mb .ph.L{left:0}html.mb .ph.R{right:0}
+html.mb .cookie img{width:calc(var(--W) - 96px);max-width:880px;height:auto;aspect-ratio:4/3}
+html.mb .fin{padding-left:40px;padding-right:40px}
+html.mb .fin .lg{font-size:54px}
+html.mb .fin .ln{font-size:26px}
+html.mb .vbar{padding:0 40px 40px;height:180px}
+html.mb .vbar .in{gap:12px}
+html.mb .vbar button{width:64px;height:64px}
+html.mb .vbar button svg{width:30px;height:30px}
+html.mb .vbar .tm{min-width:64px}
 </style>
 </head>
 <body>
@@ -208,6 +238,7 @@ const CREW=[
 const BEHIND=[['모든 미션의 영화','「숀 더 쉽」'],['시나리오 속 약속','토요일 저녁, 잠실에서 친구 생일'],['팀 이름의 뜻','까치는 좋은 소식을 가져다 줌'],['To-Be 프로토타입 파일 하나','13MB']];
 const NUMBERS=[['현장 사진','21장'],['분석한 글','18,671건'],['3사 앱 리뷰','7,376건'],['벤치마킹 앱','4개'],['요구사항','7개'],['새 기능','9개'],['화면설계서','62장'],['테스트 케이스','128건'],['사용성 테스트','3번'],['결과보고서','124장']];
 const LOCATIONS=[['롯데시네마 월드타워','2026. 09. 12 · 필드 리서치 · 현장 인터뷰'],['계원예술대학교','2026. 09 — 12 · 기획 · 회의 · 사용성 평가']];
+const WEB=(()=>{try{return new URLSearchParams(location.search).has('web')||(parent!==window&&new URLSearchParams(parent.location.search).has('web'))}catch(e){return false}})();
 const PEOPLE={
   eye:['김다윤','김아현','백귀리','양유빈','이지우','정재훈','최은솔','한수현'],
   web:['강민준','강해민','권나영','김소영','김유란','오은정','우다인','유환빈','이성아','이승아','이승연','이승준','전윤지','정다웅','정유민','정윤아','정인경','조윤성','조희원','주아름찬','한서민','황재현'],
@@ -228,7 +259,11 @@ const CLOSING='같은 영화도, 어디서 보느냐에 따라<br>다른 경험�
 
 /* ───────── 화면 만들기 ───────── */
 const $=id=>document.getElementById(id);
-const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+let SH=1080;
+const fit=()=>{const R=document.documentElement;let s=Math.min(innerWidth/1920,innerHeight/1080);const mb=s<.6;R.classList.toggle('mb',mb);
+  if(mb){s=.65;const W=Math.round(innerWidth/s),H=Math.round(innerHeight/s);SH=H;R.style.setProperty('--W',W+'px');R.style.setProperty('--H',H+'px');}
+  else{SH=1080;R.style.removeProperty('--W');R.style.removeProperty('--H');}
+  R.style.setProperty('--s',s);try{if($('fin'))measure();}catch(e){}};
 addEventListener('resize',fit);fit();
 
 /* 장면 카드: [시작초, 끝초, html] — 음악 시계 기준 */
@@ -263,8 +298,8 @@ ${TEAM.some(m=>m.tmi||m.quote)?`<section class="blk" data-s="0">${PH(0)}${H('MEE
 <section class="blk" data-s="2">${PH(2)}${H('SPECIAL THANKS','도움을 주신 분들')}<div class="stk">${[['지도 교수',PROJECT.prof],['현장 인터뷰','롯데시네마 월드타워에서 만난 관객 여러분']].map(([r,n])=>`<div class="it"><p class="k">${r}</p><p class="v">${n}</p></div>`).join('')}</div></section>
 <section class="blk" data-s="3">${PH(3)}
   ${H('WITH','사용성 평가에 함께해 주신 분들')}
-  <p class="sub">아이트래킹 사용성 평가</p>${names(PEOPLE.eye)}
-  <p class="sub">웹 사용성 테스트</p>${names(PEOPLE.web)}
+  <p class="sub">아이트래킹 사용성 평가</p>${WEB?names([PEOPLE.eye.length+'명']):names(PEOPLE.eye)}
+  <p class="sub">웹 사용성 테스트</p>${WEB?names([PEOPLE.web.length+'명']):names(PEOPLE.web)}
   <p class="sub">닉네임으로 함께해 주신 분들</p>${names(PEOPLE.nick)}
 </section>
 <section class="blk fin" id="fin"><p class="lg serif">${PROJECT.team}</p><p class="tt">${PROJECT.title} · ${PROJECT.period}</p><p class="ln serif">${CLOSING}</p></section>`;
@@ -304,11 +339,11 @@ addEventListener('pointerdown',()=>kick(true));addEventListener('keydown',()=>ki
 /* ───────── 그리기 ───────── */
 const R0=28.4,REND=MUSIC_END-4,BACK=MUSIC_END-1;
 let yEnd=0,vel=0;
-function measure(){const fin=$('fin');const F=fin.offsetTop+fin.offsetHeight/2+48;yEnd=540-F;vel=(1080-yEnd)/(REND-R0);}
+function measure(){const fin=$('fin');const F=fin.offsetTop+fin.offsetHeight/2+48;yEnd=SH/2-F;vel=(SH-yEnd)/(REND-R0);}
 const cl=x=>Math.max(0,Math.min(1,x));
 function frame(){const t=clock();
   CARDS.forEach((c,i)=>{const o=running?cl((t-c[0])/1.0)*cl((c[1]-t)/.8):0;const el=cardEls[i];el.style.opacity=o;el.style.transform=`scale(${1+.025*cl((t-c[0])/(c[1]-c[0]))})`;});
-  let y=1080;if(running&&t>R0)y=Math.max(yEnd,1080-vel*(t-R0));
+  let y=SH;if(running&&t>R0)y=Math.max(yEnd,SH-vel*(t-R0));
   $('track').style.transform=`translateY(${y}px)`;
   $('track').style.opacity=running?1-cl((t-(BACK-1.6))/1.4):1;
   /* 마지막 한 줄 → 잠깐 검정 → 쿠키(팀 단체 사진) */
@@ -359,6 +394,9 @@ addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;
     $('vfill').style.width=p+'%';$('vknob').style.left=p+'%';$('vcur').textContent=fmt(t);$('vtot').textContent=fmt(TOTAL);
     document.body.classList.toggle('ps',paused||!running);requestAnimationFrame(ui);})();})();
 if(EMBED)parent.postMessage({ec:'ready'},'*');
+if(EMBED){let ty=null,tx=0;addEventListener('touchstart',e=>{const p=e.touches[0];ty=p.clientY;tx=p.clientX;},{passive:true});
+  addEventListener('touchend',e=>{if(ty===null)return;const p=e.changedTouches[0],dy=p.clientY-ty,dx=p.clientX-tx;ty=null;
+    if(dy>70&&Math.abs(dy)>Math.abs(dx)*1.5&&!e.target.closest('.vbar'))parent.postMessage({ec:'back'},'*');},{passive:true});}
 if(EMBED)addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();parent.postMessage({ec:'back'},'*');}});
 /* 미리보기: ?silent&t=90 → 소리 없이 90초부터 바로 */
 if(Q.has('silent'))start(+Q.get('t')||0);

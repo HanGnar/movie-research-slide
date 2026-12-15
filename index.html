@@ -793,7 +793,7 @@ html.tall .ivs{overflow:hidden}
 #sq .qbg,#sq .qlx,#sq .qk,#sq .qsc{display:none}
 #sq.qs.mg{background:#fff}
 html:has(#sq.mg:not(.hide)) .stage{background:#fff}
-.qmg{position:absolute;left:0;right:0;top:0;min-height:var(--h,300px);display:flex;align-items:center;justify-content:center;padding:48px 60px;border-radius:36px;background:#F2F4F8;box-shadow:0 24px 60px rgba(14,26,43,.08),0 1px 0 rgba(14,26,43,.03);opacity:0;z-index:20;transition:opacity .2s}
+.qmg{position:absolute;left:0;right:0;top:calc(-1*var(--up,0px));min-height:var(--h,300px);display:flex;align-items:center;justify-content:center;padding:48px 60px;border-radius:36px;background:#F2F4F8;box-shadow:0 24px 60px rgba(14,26,43,.08),0 1px 0 rgba(14,26,43,.03);opacity:0;z-index:20;transition:opacity .2s}
 .qmg p{text-align:center;font-size:40px;line-height:1.5;font-weight:500;letter-spacing:-.03em;color:#3B4758;word-break:keep-all}
 .qmg b{font-weight:700;color:#0E1A2B}
 .qml{display:block;opacity:0;transform:translateY(14px);transition:opacity .2s,transform .2s}
@@ -805,11 +805,13 @@ html:has(#sq.mg:not(.hide)) .stage{background:#fff}
 .gls.mg{background:#000;transition:background-color .7s .85s cubic-bezier(.45,0,.55,1)}
 html:has(#sgl.mg:not(.hide)) .stage{background:#000;transition:background-color .7s .85s cubic-bezier(.45,0,.55,1)}
 .glg{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;background:#fff;border:1px solid rgba(14,26,43,.08);box-sizing:border-box;will-change:left,top,width,height,opacity}
-.gls .qk{font-size:42px;line-height:1.55;letter-spacing:-0.025em}
+.gls .qk{font-size:42px;line-height:1.55;letter-spacing:-0.02em;font-weight:500;color:rgba(255,255,255,.8)}
+.gls .qk b{font-weight:700}
 .gls .qkl.glk{font-size:19px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:26px}
 .qnt .qk,.qnt .qk *{transition:none!important}
 /* 06 말풍선(12-15 사용자 원고 A–E): 아래 줄 오른쪽에 도출된 문제 한 줄 */
-.qg .qx{margin-left:auto;padding-left:24px;color:#3B4758;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.qd .qg{flex-wrap:wrap;row-gap:10px}
+.qg .qx{flex-basis:100%;padding-left:38px;font-size:24px;line-height:1.4;color:#0E1A2B;font-weight:600;letter-spacing:-.02em}
 </style></head>
 <body>
 <nav class="pgn" aria-label="페이지 이동"><button class="pgb" type="button" aria-haspopup="true" aria-expanded="false"><b class="pgnum">00</b><span class="pgname">페이지 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="pgl"></ul></nav>
@@ -1118,9 +1120,9 @@ var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var d
   function set(n,instant){var was=sc.classList.contains('mg');k=n;if(instant)sc.classList.add('qnt');var mg=k>=bs.length;
     var c=Math.max(0,Math.min(k,bs.length-1));if(!mg)dk.style.setProperty('--g',(1+.03*c).toFixed(3));
     if(mg!==was||instant)morph(mg,instant);sc.classList.toggle('mg',mg);
-    var UP=Math.min(bs.length-1,3)*26;
+    var UP=Math.min(bs.length-1,3)*26;dk.style.setProperty('--up',UP+'px');
     bs.forEach(function(b,i){var d=(mg?bs.length-1:k)-i,st=b.style;
-      if(mg){st.transform='translateY(0) scale(1)';st.opacity=0;st.filter='';st.zIndex=i;b.classList.add('cov');b.classList.remove('top');return;}
+      if(mg){st.transform='translateY('+(-UP)+'px) scale(1)';st.opacity=0;st.filter='';st.zIndex=i;b.classList.add('cov');b.classList.remove('top');return;}
       if(d<0){st.transform='translateY(720px) rotate(var(--r))';st.opacity=0;st.filter='';}
       else{var m=Math.min(d,3);st.transform='translateY('+(-m*26)+'px) scale('+(1-m*.045)+')';st.opacity=d>3?0:1;st.filter='brightness('+(1-m*.025)+')';}
       st.zIndex=i;b.classList.toggle('cov',d>=1);b.classList.toggle('top',d===0);});

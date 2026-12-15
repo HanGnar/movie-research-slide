@@ -13,7 +13,7 @@
   function cur(){var v=null;SC.forEach(function(s){if(!s.classList.contains('hide'))v=s;});return v;}
   function sync(){var c=cur();R.classList.toggle('mfull',!!(M.on&&c&&c.classList.contains('mr')));R.classList.toggle('mdark',!!(M.on&&c&&DARK.indexOf(c.id)>-1));}
   var DARK=['sgl','send'];   /* 어두운 사진 바탕인데 html.dark가 안 켜지는 장: 폰에서 늘 펼친 메뉴를 어두운 색으로(12-16 HPP3 QA 11장) */
-  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||12);
+  function load(){if(loaded)return;loaded=true;var v='?v='+(window.MOB_V||13);
     var l=document.createElement('link');l.rel='stylesheet';l.href='mob/base.css'+v;l.onload=mark;document.head.appendChild(l);
     IDS.forEach(function(id){var c=document.createElement('link');c.rel='stylesheet';c.href='mob/'+id+'.css'+v;c.onload=mark;document.head.appendChild(c);
       var j=document.createElement('script');j.src='mob/'+id+'.js'+v;j.async=false;document.body.appendChild(j);});}
@@ -56,3 +56,12 @@
 
 /* 숨은 장의 iframe(미리 받는 엔딩 크레딧 등)이 초점을 가져가면 발표 웹으로 되돌림 — 포트폴리오 안에서 22장 다음 Enter가 안 먹던 것(12-16 HPP3 QA) */
 addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(!a||a.tagName!=='IFRAME')return;var sc=a.closest&&a.closest('.scene');if(sc&&sc.classList.contains('hide')){try{a.blur();}catch(e){}try{window.focus();}catch(e){}}},0);});
+/* 포트폴리오 안에서 Esc: 발표 웹 안 창(결과 보기 · 프로토타입 · 회고 전체 보기 · 메뉴 장 목록)이 열려 있으면 그 창만 닫고, 없으면 바깥에 {hg:'esc'} → 포트폴리오가 상세를 닫음(12-16 HPP 요청 · HPP3 QA) */
+(function(){
+  if(window.parent===window)return;
+  var R=document.documentElement,ctn=document.querySelector('.ctn'),pgn=document.querySelector('.pgn'),lastOpen=0;
+  function open(){return R.classList.contains('ivopen')||R.classList.contains('rtopen')||(ctn&&ctn.classList.contains('dd'))||(pgn&&pgn.classList.contains('open'));}
+  var was=open(),mo=new MutationObserver(function(){var o=open();if(was&&!o)lastOpen=performance.now();was=o;});
+  mo.observe(R,{attributes:true,attributeFilter:['class']});if(ctn)mo.observe(ctn,{attributes:true,attributeFilter:['class']});if(pgn)mo.observe(pgn,{attributes:true,attributeFilter:['class']});
+  addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(open()||performance.now()-lastOpen<250)return;try{parent.postMessage({hg:'esc'},'*');}catch(x){}});
+})();

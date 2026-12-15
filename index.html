@@ -1020,6 +1020,15 @@ html.tall .ivs{overflow:hidden}
 </div>
 <!-- /sr2 -->
 
+<!-- ── 14 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 A안 2판. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴), 3차는 크고 밝게 ── -->
+<div class="scene hide" id="sfn">
+<h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
+<nav class="fntb" aria-label="항목"></nav>
+<div class="fnr"></div>
+</div>
+<!-- /sfn -->
+
+
 <!-- ── 14 3차 사용성 테스트(#siu3, 구분 장, PM3 12-15, 생성기 롯데시네마_웹발표/u3_gen.py): 2차 구분 장(#siu2)과 같은 틀 ── -->
 <div class="scene hide ivs" id="siu3">
 <div class="card upw upw2"><div class="uph" style="--x:125px;--y:65px;--d:0.15s"><div class="uvs"><video data-lz="ut3/m7s.mp4" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div><div class="uph" style="--x:545px;--y:185px;--d:0.3s"><div class="uvs"><video data-lz="ut3/m8s.mp4" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div></div>
@@ -1039,14 +1048,6 @@ html.tall .ivs{overflow:hidden}
 <div class="drt"><div class="dph"><div class="dscr" id="r3scr"><svg id="r3ov" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"></svg></div><img class="dfr" src="tp/frame.webp" alt=""></div><div class="dco" id="r3co"></div></div>
 </div>
 <!-- /sr3 -->
-
-<!-- ── 15 최종 개선안 화면 변화(#sfn, PM4 12-15): 시안 A안 2판. 항목 6개, Enter 한 번에 한 항목(1차 · 2차 · 3차가 한 번에 나옴), 3차는 크고 밝게 ── -->
-<div class="scene hide" id="sfn">
-<h1 class="fnt">1 · 2차에서 막힌 곳을 최종 개선안에서 이렇게 바꿨습니다</h1>
-<nav class="fntb" aria-label="항목"></nav>
-<div class="fnr"></div>
-</div>
-<!-- /sfn -->
 
 <div class="pvpop" aria-hidden="true"><div class="pvw" role="dialog" aria-label="As-Is 프로토타입"><div class="pvtop"><div class="pvbar"><button class="pvdd" type="button" aria-haspopup="true" aria-expanded="false"><span class="pvdl">사용성 테스트 시나리오</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="pvmenu"><div class="pvsn"><b>시나리오</b><p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p></div><div class="pvtl"></div></div></div><button class="pvic pvx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvbox"><div class="pvph"><div class="pvsh"></div><div class="pvsc"><iframe title="As-Is 프로토타입"></iframe></div><img class="pvfr" src="tp/frame.webp" alt=""></div></div></div></div>
 <div class="ivpop" aria-hidden="true"><div class="ivpp" role="dialog" aria-label="결과 보기"><div class="ivph"><p><b class="ivpt"></b><span class="ivpm"></span></p><div class="ivha"><a class="ivdl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>다운로드</span></a><button class="ivx" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><iframe title="결과 보기"></iframe></div></div>
@@ -1506,7 +1507,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','3차 사용성 테스트','3차 사용성 테스트 결과','최종 개선안 화면 변화'];
+var PG=['오프닝 영상','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));

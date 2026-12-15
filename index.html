@@ -221,11 +221,17 @@ html.dark,html.dark body,.dark .slide{background:#000}
 #smv .mvp.drag{cursor:grabbing}
 #smv .mvq{position:absolute;left:0;top:0;width:1920px;text-align:center;font-size:64px;line-height:1.2;font-weight:300;letter-spacing:-.03em;color:#0E1A2B;pointer-events:none;z-index:2001;opacity:0;will-change:transform,opacity}
 #smv .mvq b{font-weight:600}
-#smv .mvq{top:502px;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
-#smv .mvq.on{opacity:1;transform:none}
-#smv .mvq.out{opacity:0;transform:translateY(-24px);transition-duration:.45s,.55s}
-#smv .mq2.on{transition-delay:.25s}
-#smv.mvn .mvq{transition:none!important}
+#smv .mvq{top:502px}
+/* 12-16 PM2 사용자 '텍스트 넘어갈 때 단조로움 → 집중되게, 자연스럽고 부드럽게': 단어마다 차례로 아래에서 올라오고, 강조 단어는 다 올라온 뒤 먹색 → 헝그리한 블루(#0B57D0, 포트폴리오 발표 웹 .cap b와 같은 색). 나갈 때는 단어마다 위로 빠지며 사라짐 */
+#smv .mvq{opacity:1}
+#smv .mvq .w{display:inline-block;opacity:0;transform:translateY(.42em);transition:opacity .3s ease,transform .4s ease,color .3s ease}
+#smv .mvq b.w{color:#0E1A2B}
+#smv .mvq.on .w{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1) calc(var(--dl,0s) + var(--i)*75ms),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--dl,0s) + var(--i)*75ms),color .8s ease calc(var(--dl,0s) + var(--n)*75ms + .35s)}
+#smv .mvq.on b.w{color:#0B57D0}
+#smv .mvq.out .w{opacity:0;transform:translateY(-.32em);transition:opacity .38s ease calc(var(--i)*40ms),transform .5s cubic-bezier(.4,0,.2,1) calc(var(--i)*40ms),color .3s ease}
+#smv .mvq.out b.w{color:#0B57D0}
+#smv .mq2{--dl:.42s}
+#smv.mvn .mvq,#smv.mvn .mvq .w{transition:none!important}
 
 .hook{overflow:hidden}
 /* 같은 상영관 고정: 관객이 즐겁게 관람(영상 4초, 끝에 관객이 사라짐) → 영사기 불빛도 함께 꺼짐 → 정적 → 영사기 서서히 켜지며 문장을 비춤 */
@@ -1300,7 +1306,7 @@ var QS=(function(){var sc=document.getElementById('sq');if(!sc)return null;var d
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH);addEventListener('resize',fitH);fitH();
   return {set:set,fit:fitH,get k(){return k;},last:bs.length,el:sc};})();
 // 02 영화관 질문(12-16): 들어오면 포스터가 가운데에 쌓였다 화면 전체로 퍼짐 → Enter 포스터가 가운데를 비우고 첫 질문 → Enter 두 번째 질문으로 바뀜. 곡선 · 수치는 포폴 발표 웹 장면 2(사진 흩뿌리기)와 같음. 마우스: 시차 · 화면 기울기 · 포스터 들기 · 끌어 옮기기
-var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var tl=sc.querySelector('.mvt'),q1=sc.querySelector('.mq1'),q2=sc.querySelector('.mq2'),sl=document.getElementById('slide');
+var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var tl=sc.querySelector('.mvt'),q1=sc.querySelector('.mq1'),q2=sc.querySelector('.mq2'),sl=document.getElementById('slide');[q1,q2].forEach(function(q){var i=0,out=[];[].slice.call(q.childNodes).forEach(function(nd){if(nd.nodeType===3){nd.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(t));else{var sp=document.createElement('span');sp.className='w';sp.textContent=t;sp.style.setProperty('--i',i++);out.push(sp);}});}else{nd.classList.add('w');nd.style.setProperty('--i',i++);out.push(nd);}});q.textContent='';out.forEach(function(o){q.appendChild(o);});q.style.setProperty('--n',i);});
   var W=170,H=252,CX=960,CY=540,NP=28,seed=20261216;function rn(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   function seg(t,a,b){return t<=a?0:t>=b?1:(t-a)/(b-a);}function lerp(a,b,t){return a+(b-a)*t;}function eo3(t){return 1-Math.pow(1-t,3);}
   function CRIT(q,w){return q<=0?0:1-(1+w*q)*Math.exp(-w*q);}
@@ -1339,7 +1345,7 @@ var MV=(function(){var sc=document.getElementById('smv');if(!sc)return null;var 
   function set(n,instant){var was=k;k=n;fd=false;gF=1;
     if(instant){sc.classList.add('mvn');dA=1;tA=TA;tB=n>=1?TB:0;dB=0;}
     else{if(was<0){tA=0;P.forEach(function(p){p.ox=p.oy=0;});}dA=1;dB=n>=1?(tB<TB?1:0):(tB>0?-1:0);}
-    q1.style.transitionDelay=instant?'':(n===1&&was<1?'.55s':n===1?'.2s':'');
+    q1.style.setProperty('--dl',instant?'0s':(n===1&&was<1?'.55s':n===1?'.2s':'0s'));
     q1.classList.toggle('on',n===1);q1.classList.toggle('out',n>=2);q2.classList.toggle('on',n>=2);
     if(instant){draw();void sc.offsetWidth;sc.classList.remove('mvn');}}
   function reset(){sc.classList.add('mvn');k=-1;tA=0;dA=0;tB=0;dB=0;gF=1;fd=false;drag=null;P.forEach(function(p){p.ox=p.oy=0;p.lift=0;p.hov=0;p.el.classList.remove('drag');});q1.classList.remove('on','out');q2.classList.remove('on');draw();void sc.offsetWidth;sc.classList.remove('mvn');}

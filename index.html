@@ -485,50 +485,41 @@ a.ivbtn{text-decoration:none}
 html.dark .pgb{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18);color:#fff}
 html.ivopen .pgn{opacity:0;pointer-events:none}
 html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
-/* 위 가운데 카테고리 메뉴(12-16 사용자 "프로젝트 카테고리로 내비게이션 바, 누르면 해당 화면으로"): 개요 1–2 · 리서치 3–8 · 문제 정의 9–10 · 목표 11 · 개선안 설계 12–13 · 검증 14–19 · 결론 20 · 회고 21–22 */
-.ctn{position:fixed;left:50%;top:18px;z-index:50;transform:translateX(-50%);display:flex;gap:2px;height:42px;padding:4px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(14,26,43,.10),0 1px 2px rgba(14,26,43,.06),inset 0 1px 0 rgba(255,255,255,.8);font-size:14px;letter-spacing:-0.01em;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none;transition:opacity .25s,background .6s,border-color .6s,box-shadow .6s}   /* 12-16 사용자 "애플 스타일 글래스모피즘, 알약 형태 라운드 최대" */
-.ctn::-webkit-scrollbar{display:none}
-.ctn button{flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#5B6675;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
-.ctn button:hover{color:#0E1A2B;background:rgba(255,255,255,.45)}
-.ctn button.cur{color:#0E1A2B;font-weight:600;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06)}
-html.dark .ctn{background:rgba(28,28,30,.45);border-color:rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10)}
-html.dark .ctn button{color:rgba(255,255,255,.62)}
-html.dark .ctn button:hover{color:#fff;background:rgba(255,255,255,.08)}
-html.dark .ctn button.cur{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* 위 가운데 카테고리 메뉴(12-16 사용자): 개요 1–2 · 리서치 3–8 · 문제 정의 9–10 · 목표 11 · 개선안 설계 12–13 · 검증 14–19 · 결론 20 · 회고 21–23.
+   평소에는 화면 위 가장자리에 붙은 작은 물방울 노치(유리), 맨 위에 마우스를 대면 노치가 그대로 넓어지며 메뉴가 되고, 탭에 머물면 같은 판이 아래로 늘어나며 그 카테고리 장 목록이 나옴(한 덩어리) */
+.ctn{position:fixed;left:50%;top:0;z-index:50;width:72px;height:22px;transform:translateX(-50%);border-radius:0 0 36px 36px / 0 0 22px 22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 24px rgba(14,26,43,.10),0 1px 2px rgba(14,26,43,.06),inset 0 -1px 0 rgba(255,255,255,.75);font-size:14px;letter-spacing:-0.01em;transition:width .6s cubic-bezier(.32,.72,0,1),height .6s cubic-bezier(.32,.72,0,1),border-radius .6s cubic-bezier(.32,.72,0,1),opacity .4s ease,background .6s,box-shadow .6s}
+.ctn::before,.ctn::after{content:"";position:absolute;top:0;width:12px;height:12px;background:inherit;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);pointer-events:none}
+.ctn::before{right:100%;-webkit-mask:radial-gradient(circle at 0 100%,transparent 11.5px,#000 12px);mask:radial-gradient(circle at 0 100%,transparent 11.5px,#000 12px)}
+.ctn::after{left:100%;-webkit-mask:radial-gradient(circle at 100% 100%,transparent 11.5px,#000 12px);mask:radial-gradient(circle at 100% 100%,transparent 11.5px,#000 12px)}
+.ctn.show{height:52px;border-radius:0 0 26px 26px / 0 0 26px 26px}
+.ctc{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.ctr{position:absolute;left:50%;top:10px;transform:translateX(-50%) scale(.92);transform-origin:50% 0;display:flex;gap:2px;white-space:nowrap;opacity:0;filter:blur(0);transition:opacity .2s ease,transform .45s cubic-bezier(.32,.72,0,1)}
+.ctn.show .ctr{opacity:1;transform:translateX(-50%);transition:opacity .4s ease .12s,transform .6s cubic-bezier(.32,.72,0,1) .04s}
+.ctr button{position:relative;z-index:1;flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#5B6675;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .3s ease,background .3s ease}
+.ctr button:hover{color:#0E1A2B;background:rgba(255,255,255,.45)}
+.ctr button.cur{color:#0E1A2B}
+.cti{position:absolute;left:0;top:0;height:32px;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06);opacity:0;z-index:0;pointer-events:none;transition:left .6s cubic-bezier(.32,.72,0,1),width .6s cubic-bezier(.32,.72,0,1),opacity .3s,background .6s}
+.cts{position:absolute;left:18px;right:18px;top:52px;height:1px;background:rgba(14,26,43,.07);opacity:0;transition:opacity .3s ease}
+.ctn.dd .cts{opacity:1;transition:opacity .4s ease .1s}
+.ctl{position:absolute;top:58px;left:8px;width:max-content;min-width:220px;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .35s cubic-bezier(.32,.72,0,1)}
+.ctn.dd .ctl{opacity:1;transform:none;pointer-events:auto;transition:opacity .35s ease .12s,transform .6s cubic-bezier(.32,.72,0,1) .06s,left .6s cubic-bezier(.32,.72,0,1)}
+.ctl button{display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#3B4758;font:inherit;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:background .25s ease,color .25s ease}
+.ctl button b{width:20px;font-weight:600;color:#8C8C8C;font-variant-numeric:tabular-nums}
+.ctl button:hover{background:rgba(255,255,255,.6);color:#0E1A2B}
+.ctl button.cur{background:rgba(255,255,255,.95);color:#0E1A2B;box-shadow:0 2px 8px rgba(14,26,43,.08)}
+.ctl button.cur b{color:#0E1A2B}
+.ctw{position:fixed;left:0;right:0;top:0;height:26px;z-index:49}
+html.dark .ctn{background:rgba(28,28,30,.55);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.10)}
+html.dark .ctr button,html.dark .ctl button{color:rgba(255,255,255,.66)}
+html.dark .ctr button:hover,html.dark .ctl button:hover{color:#fff;background:rgba(255,255,255,.08)}
+html.dark .ctr button.cur,html.dark .ctl button.cur,html.dark .ctl button.cur b{color:#fff}
+html.dark .cti,html.dark .ctl button.cur{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html.dark .cts{background:rgba(255,255,255,.12)}
+html.onop .ctn:not(.show){opacity:0}
 html.ivopen .ctn,html.rtopen .ctn{opacity:0;pointer-events:none}
-/* 12-16 사용자 "평소에는 가려져 있다가 마우스 위로 가져다 대면 내려오게, 탭 위에 계속 호버하면 상세 페이지 드롭다운, 좌측 상단 드롭다운 버튼 지우자" */
-.ctn{opacity:0;pointer-events:none;transform:translate(-50%,-30px) scale(.5);transform-origin:50% 0;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .26s ease,background .6s,border-color .6s,box-shadow .6s}
-.ctn.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1);transition:transform .62s cubic-bezier(.2,1.16,.32,1),opacity .3s ease,background .6s,border-color .6s,box-shadow .6s}
-/* 12-16 사용자 "올라가 있으면 물방울 맺힌 것처럼 표시, 인터렉션 자연스럽고 부드럽게": 숨어 있을 때는 화면 맨 위 가운데에 유리 물방울 하나, 마우스를 대면 물방울이 살짝 부풀며 그 자리에서 메뉴가 내려옴 */
-.ctdrop{position:fixed;left:50%;top:-13px;z-index:49;width:30px;height:30px;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 14px rgba(14,26,43,.16),0 1px 2px rgba(14,26,43,.08),inset 0 -5px 8px rgba(14,26,43,.07),inset 0 1px 2px rgba(255,255,255,.95);transform:translateX(-50%);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,1.2,.32,1),opacity .3s ease,background .6s,border-color .6s}
-.ctdrop::after{content:"";position:absolute;left:8px;bottom:6px;width:7px;height:4px;border-radius:50%;background:rgba(255,255,255,.95);transform:rotate(-18deg)}
-html.ctnear .ctdrop{transform:translateX(-50%) scale(1.25,1.35)}
-html.ctshow .ctdrop{opacity:0;transform:translateX(-50%) scale(.6);transition:transform .25s ease,opacity .18s ease}
-html.dark .ctdrop{background:rgba(40,40,44,.5);border-color:rgba(255,255,255,.22);box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 -3px 6px rgba(255,255,255,.12)}
-html.dark .ctdrop::after{background:rgba(255,255,255,.7)}
-html.onop .ctdrop,html.ivopen .ctdrop,html.rtopen .ctdrop,html.ecrun .ctdrop{opacity:0}
-.ctn button{position:relative;z-index:1}
-.ctn button.cur{background:transparent!important;box-shadow:none!important}
-.cti{position:absolute;left:0;top:4px;height:32px;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(14,26,43,.10),0 0 0 .5px rgba(14,26,43,.06);opacity:0;z-index:0;pointer-events:none;transition:left .55s cubic-bezier(.2,1.1,.32,1),width .55s cubic-bezier(.2,1.1,.32,1),opacity .3s,background .6s}
-html.dark .cti{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.ctw{position:fixed;left:0;right:0;top:0;height:24px;z-index:49}
-.ctd{position:fixed;left:0;top:0;z-index:51;min-width:230px;max-height:calc(100vh - 100px);overflow-y:auto;padding:6px;border:1px solid rgba(255,255,255,.7);border-radius:22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 16px 40px rgba(14,26,43,.14),0 1px 2px rgba(14,26,43,.06),inset 0 1px 0 rgba(255,255,255,.8);font-size:14px;letter-spacing:-0.01em;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
-.ctd.open{opacity:1;transform:none;pointer-events:auto}
-.ctd button{display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#3B4758;font:inherit;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
-.ctd button b{width:20px;font-weight:600;color:#8C8C8C;font-variant-numeric:tabular-nums}
-.ctd button:hover{background:rgba(255,255,255,.6);color:#0E1A2B}
-.ctd button.cur{background:rgba(255,255,255,.95);color:#0E1A2B;font-weight:600;box-shadow:0 2px 8px rgba(14,26,43,.08)}
-.ctd button.cur b{color:#0E1A2B}
-html.dark .ctd{background:rgba(28,28,30,.55);border-color:rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
-html.dark .ctd button{color:rgba(255,255,255,.72)}
-html.dark .ctd button:hover{background:rgba(255,255,255,.08);color:#fff}
-html.dark .ctd button.cur{background:rgba(255,255,255,.18);color:#fff}
-html.dark .ctd button.cur b{color:#fff}
-html.ivopen .ctd,html.rtopen .ctd,html.ecrun .ctd{opacity:0!important;pointer-events:none!important}
 html.ivopen .ctw,html.rtopen .ctw,html.ecrun .ctw{display:none}
 .pgn{display:none!important}
-@media (hover:none){.ctw,.ctdrop{display:none}.ctn{opacity:1;pointer-events:auto;transform:translateX(-50%)}}
-@media (max-width:1100px){.ctn{top:18px}}
+@media (hover:none){.ctw{display:none}}
 /* 8 과업별 화면 문제: PsTcMrd 페이지를 1920×1080에서 본 값 그대로 */
 #sps{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #sps .pst{width:1800px;text-align:center;font-size:44px;font-weight:600;line-height:1.3;color:#0E1A2B;letter-spacing:-0.02em}
@@ -1928,41 +1919,42 @@ pgb.addEventListener('click',function(e){e.stopPropagation();pgOpen(!pgn.classLi
 addEventListener('click',function(e){if(!pgn.contains(e.target))pgOpen(false);});
 pgn.addEventListener('wheel',function(e){e.stopPropagation();},{passive:true});
 pgSync();
-// 위 가운데 카테고리 메뉴: 평소 숨김, 화면 맨 위에 마우스를 대면 내려옴. 탭을 누르면 그 카테고리 첫 장, 탭 위에 잠시 머물면 그 카테고리 장 목록(드롭다운)
+// 위 가운데 카테고리 메뉴(물방울 노치): 평소 노치, 맨 위에 마우스를 대면 노치가 넓어지며 메뉴, 탭 누르면 그 카테고리 첫 장, 탭에 머물면 같은 판이 아래로 늘어나며 장 목록
 var CT=[['개요',1],['리서치',3],['문제 정의',9],['목표',11],['개선안 설계',12],['검증',14],['결론',20],['회고',21]],ctn=document.querySelector('.ctn');
+ctn.innerHTML='<div class="ctc"><div class="ctr"><span class="cti"></span></div><i class="cts"></i><div class="ctl" role="menu"></div></div>';
+var ctr=ctn.querySelector('.ctr'),cti=ctn.querySelector('.cti'),ctl=ctn.querySelector('.ctl');
 var ctw=document.createElement('div');ctw.className='ctw';document.body.appendChild(ctw);
-var ctdrop=document.createElement('div');ctdrop.className='ctdrop';document.body.appendChild(ctdrop);
-var cti=document.createElement('span');cti.className='cti';ctn.appendChild(cti);
-var ctd=document.createElement('div');ctd.className='ctd';ctd.setAttribute('role','menu');document.body.appendChild(ctd);
-var ctNT=0,ctHide=0,ctDT=0,ctI=-1,ctTouch=matchMedia('(hover: none)').matches;
-function ctGo(n){n=Math.min(n,N);ddClose();if(n===step)return;if(root.classList.contains('ivopen'))ivClose();if(root.classList.contains('rtopen')&&typeof rtClose==='function')rtClose();sw(n,n>step||scenes[n-1].op?1:-1);}
-function ctShow(){clearTimeout(ctHide);clearTimeout(ctNT);root.classList.add('ctnear');ctNT=setTimeout(function(){ctn.classList.add('show');root.classList.add('ctshow');},ctn.classList.contains('show')?0:110);}
-function ctLater(){clearTimeout(ctHide);clearTimeout(ctDT);clearTimeout(ctNT);ctHide=setTimeout(function(){ctn.classList.remove('show');ddClose();root.classList.remove('ctnear');setTimeout(function(){if(!ctn.classList.contains('show'))root.classList.remove('ctshow');},220);},380);}
-function ddClose(){clearTimeout(ctDT);ctd.classList.remove('open');ctI=-1;}
+var ctHide=0,ctDT=0,ctI=-1,ctOW=0,ctTouch=matchMedia('(hover: none)').matches;
+function ctBtn(i){return ctr.querySelectorAll('button')[i];}
+function ctMeasure(){ctOW=ctr.offsetWidth+8;if(ctn.classList.contains('show'))ctn.style.width=ctOW+'px';ctSync();}
+function ctShow(){clearTimeout(ctHide);if(!ctn.classList.contains('show')){ctn.classList.add('show');ctn.style.width=ctOW+'px';}}
+function ctCollapse(){ddClose();ctn.classList.remove('show');ctn.style.width='';ctn.style.height='';}
+function ctLater(){clearTimeout(ctHide);clearTimeout(ctDT);if(ctTouch)return;ctHide=setTimeout(ctCollapse,340);}
+function ddClose(){clearTimeout(ctDT);ctn.classList.remove('dd');ctI=-1;ctn.style.height='';}
 function ddOpen(i){
   var a=CT[i][1],z=i+1<CT.length?CT[i+1][1]-1:N,h='';
   for(var n=a;n<=z&&n<=N;n++)h+='<button type="button" role="menuitem" data-n="'+n+'"'+(n===step?' class="cur"':'')+'><b>'+pad(n)+'</b><span>'+(PG[n-1]||('페이지 '+n))+'</span></button>';
-  ctd.innerHTML=h;ctI=i;
-  var r=ctBtn(i).getBoundingClientRect(),nr=ctn.getBoundingClientRect(),w=ctd.offsetWidth,x=Math.max(16,Math.min(innerWidth-16-w,r.left+r.width/2-w/2));
-  ctd.style.left=x+'px';ctd.style.top=(nr.bottom+8)+'px';ctd.classList.add('open');
+  if(ctl.innerHTML!==h)ctl.innerHTML=h;
+  var b=ctBtn(i),lw=ctl.offsetWidth,lh=ctl.offsetHeight,cx=(ctOW-ctr.offsetWidth)/2+b.offsetLeft+b.offsetWidth/2;
+  ctl.style.left=Math.max(8,Math.min(ctOW-8-lw,cx-lw/2))+'px';ctn.style.height=(58+lh+8)+'px';ctn.classList.add('dd');ctI=i;
 }
-ctd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();b.blur();ctGo(+b.getAttribute('data-n'));ctLater();});
+function ctGo(n){n=Math.min(n,N);ddClose();if(n===step)return;if(root.classList.contains('ivopen'))ivClose();if(root.classList.contains('rtopen')&&typeof rtClose==='function')rtClose();sw(n,n>step||scenes[n-1].op?1:-1);}
+ctl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();b.blur();ctGo(+b.getAttribute('data-n'));});
 CT.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c[0];
   b.addEventListener('click',function(e){e.stopPropagation();b.blur();ctGo(c[1]);});
-  b.addEventListener('mouseenter',function(){if(ctTouch)return;clearTimeout(ctDT);if(ctd.classList.contains('open')){if(ctI!==i)ddOpen(i);}else ctDT=setTimeout(function(){ddOpen(i);},280);});
+  b.addEventListener('mouseenter',function(){if(ctTouch)return;clearTimeout(ctDT);if(ctn.classList.contains('dd')){if(ctI!==i)ddOpen(i);}else ctDT=setTimeout(function(){ddOpen(i);},260);});
   b.addEventListener('mouseleave',function(){clearTimeout(ctDT);});
-  ctn.appendChild(b);});
-[ctw,ctn,ctd].forEach(function(el){el.addEventListener('mouseenter',ctShow);el.addEventListener('mouseleave',ctLater);});
-ctn.addEventListener('mouseleave',function(){clearTimeout(ctDT);});
-addEventListener('keydown',function(e){if(e.key==='Escape'&&ctd.classList.contains('open')){ddClose();}},true);
-addEventListener('click',function(e){if(!ctd.contains(e.target)&&!ctn.contains(e.target))ddClose();});
-function ctBtn(i){return ctn.querySelectorAll('button')[i];}
-function ctSync(){var k=-1;CT.forEach(function(c,i){if(step>=c[1])k=i;});[].forEach.call(ctn.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i===k&&step>0);});
+  ctr.appendChild(b);});
+[ctw,ctn].forEach(function(el){el.addEventListener('mouseenter',ctShow);el.addEventListener('mouseleave',ctLater);});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&ctn.classList.contains('dd'))ddClose();},true);
+addEventListener('click',function(e){if(!ctn.contains(e.target))ddClose();});
+function ctSync(){var k=-1;CT.forEach(function(c,i){if(step>=c[1])k=i;});[].forEach.call(ctr.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i===k&&step>0);});
   if(k>=0&&step>0){var b=ctBtn(k);cti.style.left=b.offsetLeft+'px';cti.style.width=b.offsetWidth+'px';cti.style.opacity=1;}else cti.style.opacity=0;
   if(ctI>=0)ddOpen(ctI);}
-var pgSync0=pgSync;pgSync=function(){pgSync0();ctSync();};ctSync();
-ctn.addEventListener('wheel',function(e){if(ctn.scrollWidth>ctn.clientWidth)e.stopPropagation();},{passive:true});
-ctd.addEventListener('wheel',function(e){e.stopPropagation();},{passive:true});
+var pgSync0=pgSync;pgSync=function(){pgSync0();ctSync();};
+ctMeasure();if(ctTouch)ctShow();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctMeasure);addEventListener('resize',ctMeasure);
+ctn.addEventListener('wheel',function(e){e.stopPropagation();},{passive:true});
 addEventListener('keydown',function(e){
   if(pgn.contains(document.activeElement)&&!pgn.classList.contains('open'))document.activeElement.blur();
   if(pgn.classList.contains('open')){if(e.key==='Escape'){pgOpen(false);pgb.blur();}return;}

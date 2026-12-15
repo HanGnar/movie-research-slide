@@ -16,7 +16,7 @@ body.dark{background:#050505}
 /* 발표 웹 안(?embed): 첫 화면 없이 검정에서 바로 시작(12-16 사용자 "설명 페이지 빼고 전 장에서 Enter 누르면 나오게") */
 html.em,html.em body{background:#050505}html.em .gate{display:none}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--w);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;cursor:default}
-body.run{cursor:none}
+/* 12-16 사용자: 상영 중에도 마우스 포인터가 보이게(숨기지 않음) */
 .serif{font-family:'Noto Serif KR',serif;letter-spacing:-.02em}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
 
@@ -145,7 +145,7 @@ body.dark .grain{opacity:.01}
 /* 가장자리 어둡게는 쓰지 않음(순수 검정 바탕) */
 .vig{display:none}
 .keys{position:fixed;right:22px;bottom:18px;font-size:13px;color:#6b665e;letter-spacing:.06em;opacity:0;transition:opacity .6s ease;font-family:Pretendard,sans-serif}
-.keys.on{opacity:1}
+.keys,.snd{display:none!important}
 .snd{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;color:#6b665e;letter-spacing:.04em;opacity:0;transition:opacity .6s ease;font-family:Pretendard,sans-serif;pointer-events:none}
 .snd.on{opacity:1}
 
@@ -172,8 +172,8 @@ body.dark .grain{opacity:.01}
   <div class="vig"></div>
 </main>
 <div id="ytw" aria-hidden="true" style="position:fixed;left:-420px;top:0;width:220px;height:220px;opacity:0;pointer-events:none"><div id="yt"></div></div>
-<p class="snd" id="snd">소리가 안 나오면 화면을 한 번 눌러 주세요</p>
-<p class="keys" id="keys">Space 일시정지 · R 처음부터</p>
+<p class="snd" id="snd"></p>
+<p class="keys" id="keys"></p>
 
 <script>
 /* ───────── 글은 여기서만 고치면 됨 ───────── */
@@ -333,7 +333,7 @@ addEventListener('keydown',e=>{
   else if(e.key===' '){e.preventDefault();running?togglePause():start(+Q.get('t')||0);}
   else if(e.key==='r'||e.key==='R'){if(running)restart();}
 });
-addEventListener('mousemove',()=>{if(!running)return;$('keys').classList.add('on');clearTimeout(window.__kt);window.__kt=setTimeout(()=>{if(!paused)$('keys').classList.remove('on')},1800);});
+/* 12-16 사용자: 화면 위 조작 안내 글은 띄우지 않음(마우스를 움직여도 안 나옴) */
 document.fonts.ready.then(measure);
 const EMBED=Q.has('embed');
 addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;

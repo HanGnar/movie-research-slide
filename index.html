@@ -438,6 +438,12 @@ html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 #sbm.k2 .bk2 .dim{opacity:1;transition:opacity .7s ease calc(1.3s + var(--i)*.08s)}
 #sbm.k2 .bk2 .box{opacity:1;transform:none;transition:opacity .5s ease calc(1.45s + var(--i)*.08s),transform .7s cubic-bezier(.16,1,.3,1) calc(1.45s + var(--i)*.08s)}
 #sbm .bk2{pointer-events:none}
+/* 개선 화면 조작 보이기(12-15): 가운데 폰이 시작 화면에서 눌러 가며 개선 화면으로 바뀐 뒤 상자를 짚음. 이미지 · 탭 표시만, 장면 전환은 opacity만 */
+#sbm .bk2 .scr .sq{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+#sbm .bk2 .scr .sq.on{opacity:1}
+#sbm .bk2 .scr .tap{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.4);border:2px solid #2F6BFF;background:rgba(47,107,255,.3);opacity:0;pointer-events:none}
+#sbm .bk2 .scr .tap.go{animation:sbmtap .3s ease-out}
+@keyframes sbmtap{0%{opacity:.95;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
 /* 개선 화면 B안(12-15): Enter · 스크롤마다 폰 하나씩 가운데로(가로 넘김). 가운데 폰만 크게 · 진하게 · 상자 표시, 양옆은 작게 옅게. 앞 단계 벤치마킹 폰이 내려가며 옅어지는 동안 개선 폰이 아래에서 차례로 올라와 자리 잡음 */
 #sbm .bh2{display:none}
 #sbm .bk2{top:190px}
@@ -447,10 +453,8 @@ html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 #sbm.k2 .bk2 .pr .pc{opacity:var(--op);transform:translateX(var(--tx)) scale(var(--sc));transition:opacity .6s ease,transform .9s cubic-bezier(.32,.72,0,1);pointer-events:auto;cursor:pointer}
 #sbm.k2.b2in .bk2 .pr .pc{transition:opacity .8s ease calc(.4s + var(--ad)*.09s),transform 1.25s cubic-bezier(.16,1,.3,1) calc(.4s + var(--ad)*.09s)}
 #sbm.k2 .bk2 .pr .pc .dim,#sbm.k2 .bk2 .pr .pc .box{opacity:0;transition:opacity .2s}
-#sbm.k2 .bk2 .pr .pc.cur .dim{opacity:1;transition:opacity .6s ease .6s}
-#sbm.k2 .bk2 .pr .pc.cur .box{opacity:1;transform:none;transition:opacity .5s ease .75s,transform .7s cubic-bezier(.16,1,.3,1) .75s}
-#sbm.k2.b2in .bk2 .pr .pc.cur .dim{transition-delay:1.35s}
-#sbm.k2.b2in .bk2 .pr .pc.cur .box{transition-delay:1.5s}
+#sbm.k2 .bk2 .pr .pc.cur.sd .dim{opacity:1;transition:opacity .35s ease}
+#sbm.k2 .bk2 .pr .pc.cur.sd .box{opacity:1;transform:none;transition:opacity .4s ease .08s,transform .5s cubic-bezier(.16,1,.3,1) .08s}
 #sbm .b2g{position:absolute;left:0;right:0;top:128px;height:34px;pointer-events:none}
 #sbm .b2g p{position:absolute;left:0;right:0;text-align:center;font-size:22px;line-height:34px;font-weight:600;color:#2F6BFF;letter-spacing:-0.02em;opacity:0;transition:opacity .3s ease}
 #sbm .b2g span{margin-left:14px;font-size:18px;font-weight:500;color:var(--ink3)}
@@ -1003,10 +1007,18 @@ var BM=(function(){var sc=document.getElementById('sbm');if(!sc)return null;var 
   var pcs=[].slice.call(sc.querySelectorAll('.bk2 .pc')),lb=[].slice.call(sc.querySelectorAll('.b2g p,.b2c>div')),bt;
   function car(f){pcs.forEach(function(c,i){var d=i-f,ad=Math.abs(d);c.style.setProperty('--tx',(d*300+(d?(d>0?90:-90):0))+'px');c.style.setProperty('--sc',d?.74:1);c.style.setProperty('--op',ad>2?0:(d?(ad>1?.3:.55):1));c.style.setProperty('--ad',ad);c.classList.toggle('cur',d===0);});
     lb.forEach(function(e){e.classList.toggle('cur',+e.dataset.i===f);});}
+  var SQ=[[['a1_chip','a2_info'],[[351,355],[310,296]]],[['b1_seat'],[[333,575]]],[['e2_home_sp'],[[157,131]]],[['e2_home_sp'],[[170,216]]],[['a1_chip'],[[65,183]]],[['g4_pick'],[[342,218]]],[['b1_seat'],[[140,575]]]],ST=pcs.map(function(){return {t:[]};});
+  pcs.forEach(function(c,i){var sr=c.querySelector('.scr'),sv=sr.querySelector('svg');SQ[i][0].forEach(function(n){var im=document.createElement('img');im.className='sq';im.alt='';im.src='di/tb/'+n+'.png';sr.insertBefore(im,sv);});var tp=document.createElement('i');tp.className='tap';sr.insertBefore(tp,sv);ST[i].im=[].slice.call(sr.querySelectorAll('.sq'));ST[i].tp=tp;});
+  function rst(i){var s=ST[i],c=pcs[i];s.t.forEach(clearTimeout);s.t=[];c.classList.remove('sd');s.tp.classList.remove('go');s.im.forEach(function(m,j){m.classList.toggle('on',j===0);});}
+  function play(i){rst(i);var s=ST[i],c=pcs[i],n=SQ[i][1].length,t=sc.classList.contains('b2in')?1300:600;
+    for(var j=0;j<n;j++){(function(j,t0){s.t.push(setTimeout(function(){var p=SQ[i][1][j];s.tp.style.left=p[0]/3.9+'%';s.tp.style.top=p[1]/8.45+'%';s.tp.classList.remove('go');void s.tp.offsetWidth;s.tp.classList.add('go');},t0));
+      s.t.push(setTimeout(function(){s.im.forEach(function(m,q){m.classList.toggle('on',q===j+1);});},t0+220));})(j,t);t+=600;}
+    s.t.push(setTimeout(function(){c.classList.add('sd');},t-300));}
+  function seqs(f){pcs.forEach(function(c,i){var on=k>=2&&i===f;if(on&&!ST[i].on)play(i);else if(!on&&ST[i].on)rst(i);ST[i].on=on;});}
   pcs.forEach(function(c,i){c.addEventListener('click',function(){if(k>=2&&k!==i+2)set(i+2);});});
   function set(n,instant){var was=k;k=n;if(n>=1)sc.classList.remove('bin');if(instant)sc.classList.add('pnt');
     clearTimeout(bt);if(n>=2&&was<2&&!instant){sc.classList.add('b2in');bt=setTimeout(function(){sc.classList.remove('b2in');},2300);}else if(n<2||instant)sc.classList.remove('b2in');else if(was>=2)sc.classList.remove('b2in');
-    car(Math.max(0,n-2));sc.classList.toggle('k1',k>=1);sc.classList.toggle('k2',k>=2);if(instant){void sc.offsetWidth;sc.classList.remove('pnt');}}
+    car(Math.max(0,n-2));seqs(Math.max(0,n-2));sc.classList.toggle('k1',k>=1);sc.classList.toggle('k2',k>=2);if(instant){void sc.offsetWidth;sc.classList.remove('pnt');}}
   car(0);
   return {set:set,get k(){return k;},last:8,el:sc};})();
 var DI=(function(){var sc=document.getElementById('sdi');if(!sc)return null;

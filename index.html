@@ -353,14 +353,14 @@ html.dark,html.dark body,.dark .slide{background:#000}
 .uvs video,.uvs img{top:5.8%;height:94.2%;object-position:50% 0}
 .uvs:has(video[data-lz*="app_rec"]),.uvs:has(video[src*="app_rec"]){--sb:#E9E9ED}
 .ivs:has(.upw.on) .fx{opacity:1;transform:none;transition-delay:var(--d,0s)}
-#sdd .ivbs{flex-wrap:wrap;max-width:860px}
+#sdd .ivbs,#sfd .ivbs{flex-wrap:wrap;max-width:860px}
 .ivr3,.ivr3.up{left:850px;top:-420px;width:1244px;grid-template-columns:repeat(3,1fr);gap:22px}
-#sdd .ivt{display:flex;flex-direction:column;gap:34px;height:auto;transform:translateY(var(--o))}
-#sdd .ivt figure{position:relative;margin:0;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E1E4E8,0 8px 20px rgba(14,26,43,.045)}
-#sdd .ivt img{position:static;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;transform:none;will-change:auto}
+#sdd .ivt,#sfd .ivt{display:flex;flex-direction:column;gap:34px;height:auto;transform:translateY(var(--o))}
+#sdd .ivt figure,#sfd .ivt figure{position:relative;margin:0;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E1E4E8,0 8px 20px rgba(14,26,43,.045)}
+#sdd .ivt img,#sfd .ivt img{position:static;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;transform:none;will-change:auto}
 .sdv{position:absolute;left:calc(720px - var(--ex,0px));right:calc(-1*var(--ex,0px));z-index:2;pointer-events:none}
 .sdv.t{top:calc(-1*var(--ey,0px));height:calc(170px + var(--ey,0px));background:linear-gradient(#fff 0,#fff calc(var(--ey,0px)),rgba(255,255,255,0))}.sdv.b{bottom:calc(-1*var(--ey,0px));height:calc(170px + var(--ey,0px));background:linear-gradient(rgba(255,255,255,0),#fff calc(100% - var(--ey,0px)),#fff)}
-#sdd .ivfade{background:linear-gradient(90deg,#fff 0,#fff 46%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%)}
+#sdd .ivfade,#sfd .ivfade{background:linear-gradient(90deg,#fff 0,#fff 46%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%)}
 .dtl_old{position:absolute;left:var(--x);top:var(--y);width:400px;aspect-ratio:16/9;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 22px 34px rgba(14,26,43,.14),0 0 0 1px #E1E4E8;transform:rotate(-6deg) translateY(120px);opacity:0;transition:opacity .9s var(--d),transform 1.5s var(--d) cubic-bezier(.16,1,.3,1)}
 .upw.up .dtl{opacity:1;transform:rotate(-6deg)}
 .dtl img{width:100%;height:100%;object-fit:cover;display:block}
@@ -536,7 +536,7 @@ html.onop .pgn:not(:hover):not(.open) .pgb{opacity:0}
 .ivfade{top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px))}
 #sop,#s3{transform:scale(var(--cv,1))}
 .stage{transition:background-color .6s}
-html:has(#siv:not(.hide)) .stage,html:has(#siu:not(.hide)) .stage,html:has(#siu2:not(.hide)) .stage,html:has(#siu3:not(.hide)) .stage,html:has(#sdd:not(.hide)) .stage,html:has(#sq:not(.hide)) .stage{background:#fff}
+html:has(#siv:not(.hide)) .stage,html:has(#siu:not(.hide)) .stage,html:has(#siu2:not(.hide)) .stage,html:has(#siu3:not(.hide)) .stage,html:has(#sdd:not(.hide)) .stage,html:has(#sfd:not(.hide)) .stage,html:has(#sq:not(.hide)) .stage{background:#fff}
 html:has(#sq.mg:not(.hide)) .stage{background:#000;transition:background-color .6s 1.9s}
 html:has(#sop:not(.hide)) .stage,html:has(#s3:not(.hide)) .stage{background:#000}
 html.tall .ivs{overflow:hidden}
@@ -1138,6 +1138,15 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 </div>
 <!-- /sr2 -->
 
+<!-- ── 최종 개선안 설계(12-16 PM2, 사용자 '최종 개선안 화면 변화 전에 개선안 설계 장처럼'): 개선안 설계(#sdd)와 같은 틀, 사진 벽 = Figma '찐 최종제출' 54–74장 21장, 버튼 → dsf.html(21장 이어 보기) · dsf.pdf ── -->
+<div class="scene hide ivs" id="sfd">
+<div class="card ivr ivr3"><div class="ivc" style="--d:0.10s"><div class="ivt" style="--o:-30px"><figure><img src="fdz/t01.jpg?v=1" alt=""></figure><figure><img src="fdz/t03.jpg?v=1" alt=""></figure><figure><img src="fdz/t17.jpg?v=1" alt=""></figure><figure><img src="fdz/t04.jpg?v=1" alt=""></figure><figure><img src="fdz/t08.jpg?v=1" alt=""></figure><figure><img src="fdz/t12.jpg?v=1" alt=""></figure><figure><img src="fdz/t18.jpg?v=1" alt=""></figure><figure><img src="fdz/t14.jpg?v=1" alt=""></figure></div></div><div class="ivc" style="--d:0.22s"><div class="ivt" style="--o:-170px"><figure><img src="fdz/t02.jpg?v=1" alt=""></figure><figure><img src="fdz/t05.jpg?v=1" alt=""></figure><figure><img src="fdz/t16.jpg?v=1" alt=""></figure><figure><img src="fdz/t09.jpg?v=1" alt=""></figure><figure><img src="fdz/t13.jpg?v=1" alt=""></figure><figure><img src="fdz/t19.jpg?v=1" alt=""></figure><figure><img src="fdz/t06.jpg?v=1" alt=""></figure><figure><img src="fdz/t21.jpg?v=1" alt=""></figure></div></div><div class="ivc" style="--d:0.34s"><div class="ivt" style="--o:20px"><figure><img src="fdz/t03.jpg?v=1" alt=""></figure><figure><img src="fdz/t07.jpg?v=1" alt=""></figure><figure><img src="fdz/t20.jpg?v=1" alt=""></figure><figure><img src="fdz/t10.jpg?v=1" alt=""></figure><figure><img src="fdz/t11.jpg?v=1" alt=""></figure><figure><img src="fdz/t15.jpg?v=1" alt=""></figure><figure><img src="fdz/t01.jpg?v=1" alt=""></figure><figure><img src="fdz/t17.jpg?v=1" alt=""></figure></div></div></div><div class="ivfade"></div><div class="sdv t"></div><div class="sdv b"></div>
+<div class="ivl">
+<p class="ivk fx" style="--d:.05s">최종 개선안 설계</p>
+<h1 class="ttl">2차 결과를 반영해<br>요구사항부터 플로우차트까지<br>다시 설계</h1>
+<div class="ivbs fx" style="--d:.7s"><button class="ivbtn" type="button" data-src="dsf.html?embed&v=1" data-dl="dsf.pdf" data-fn="최종 개선안 설계.pdf" data-t="최종 개선안 설계" data-m="요구사항정의서 · 정보구조도 · 기능정의서 · 플로우차트">최종 개선안 설계 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+</div>
+</div>
 <!-- ── 14 최종 개선안 화면 변화(#sfn, PM4 12-15): 3판. 항목 6개, Enter 한 번에 한 항목, 3차는 최종 개선안 화면 영상(fn/v1–v6.mp4, 녹화 scratchpad fnv/rec.py) ── -->
 <div class="scene hide" id="sfn">
 <h1 class="fnt">최종 개선안 화면</h1>
@@ -1731,7 +1740,7 @@ function sw(n,d){
   step=n;pgSync();
 }
 // 왼쪽 위 페이지 이동: 고르면 그 장면으로 바로 감(앞 장면이면 처음부터 재생, 뒤 장면이면 다 그려진 모습)
-var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','결론 · 프로젝트 목표 달성'];
+var PG=['오프닝 영상','영화관 질문','영화 산업 리서치','롯데시네마 선정 배경','문제를 보는 관점','사용자 리서치','현장에서 들은 말','1차 사용성 테스트','과업별 화면 문제','1차 결과 특이사항','프로젝트 목표','개선안 설계','벤치마킹','2차 사용성 테스트','2차 사용성 테스트 결과','최종 개선안 설계','최종 개선안 화면 변화','3차 사용성 테스트','3차 사용성 테스트 결과','결론 · 프로젝트 목표 달성'];
 var pgn=document.querySelector('.pgn'),pgb=pgn.querySelector('.pgb'),pgl=pgn.querySelector('.pgl');
 function pad(i){return (i<10?'0':'')+i;}
 scenes.forEach(function(s,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+pad(i+1)+'</b><span></span>';b.lastChild.textContent=PG[i]||('페이지 '+(i+1));

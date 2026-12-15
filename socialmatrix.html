@@ -68,7 +68,9 @@ table#tb{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min
 .nt{font-size:12px;color:var(--t2);margin-top:6px}
 @media(max-width:700px){.toc li a{grid-template-columns:20px 1fr}.toc li a em{display:none}.fx li{flex-direction:column;gap:2px}.toc li a{grid-template-columns:20px 1fr}.toc li a>*:last-child:not(b){grid-column:2}}
 /* 폰 · 가로 폰: 발표 창(?embed)의 확대를 끄고 글 크기를 폰에 맞춤 · 누름 영역 40px 안팎(데스크톱은 이 블록을 받지 않음) */
-@media (max-width:700px),(max-height:500px) and (max-width:950px){
+
+</style>
+<style id="pmob" media="not all">/* 폰 배치(f62358d 규칙 그대로, 켜는 조건만 아래 스크립트) */
 html{zoom:1!important}
 body{font-size:15px}
 .nav b{font-size:15px}
@@ -104,8 +106,10 @@ table#tb{font-size:15px}
 .toc li a{font-size:15px}
 .fx li{font-size:15px}
 .fx em,.fx a{font-size:13px}
-}
-</style></head><body>
+</style><script>/* 폰 배치 켜기(PM2 12-16, 덱 기준과 같음): 덱 안(iframe)이면 덱의 MOB.on, 따로 열면 손가락 기기(pointer:coarse · 마우스 없음)이면서 폭 900 미만 또는 높이 500 미만. PC는 창이 좁아도 안 켜짐 */
+(function(){var st=document.getElementById('pmob');function on(){try{if(parent!==window&&parent.MOB)return !!parent.MOB.on;}catch(e){}return matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches&&(innerWidth<900||innerHeight<500);}
+function ap(){try{var o=on();st.media=o?'all':'not all';document.documentElement.classList.toggle('pm',o);dispatchEvent(new Event('pmchange'));}catch(e){}}
+window.PM_ON=on;ap();addEventListener('resize',ap);addEventListener('orientationchange',function(){setTimeout(ap,250);});try{if(parent!==window)parent.addEventListener('mobchange',ap);}catch(e){}})();</script></head><body>
 <nav class="nav"><div><b>특별관 소셜 매트릭스</b><span><a href="#why">문제</a><a href="#s0">기준</a><a href="#s1">요약</a><a href="#ev">근거</a><a href="#s2">건수</a><a href="#s3">출처</a><a href="#all">전체 자료</a></span></div></nav>
 <main>
 <header><p class="eb">롯데시네마 앱 UX/UI 개선</p><h1>특별관 소셜 매트릭스</h1></header>

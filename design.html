@@ -75,7 +75,9 @@ html,body{background:#F1F3F6}
 .wvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wt .lead{margin-bottom:4px}
 /* 폰 · 가로 폰: 장 축소를 끄고 장마다 위에서 아래로 쌓음(데스크톱은 이 블록을 받지 않음) */
-@media (max-width:700px),(max-height:500px) and (max-width:950px){
+
+</style>
+<style id="pmob" media="not all">/* 폰 배치(f62358d 규칙 그대로, 켜는 조건만 아래 스크립트) */
 .tabs{gap:8px;padding:12px;flex-wrap:wrap}
 .ivbtn{min-height:42px;padding:9px 16px;font-size:15px}
 .pane{padding:4px 0 32px}
@@ -104,8 +106,10 @@ small{font-size:15px}
 .wt td{padding-top:20px;padding-bottom:16px}
 .wph{width:180px;height:368px;margin-bottom:16px}
 .dl{grid-template-columns:auto 1fr}
-}
-</style></head>
+</style><script>/* 폰 배치 켜기(PM2 12-16, 덱 기준과 같음): 덱 안(iframe)이면 덱의 MOB.on, 따로 열면 손가락 기기(pointer:coarse · 마우스 없음)이면서 폭 900 미만 또는 높이 500 미만. PC는 창이 좁아도 안 켜짐 */
+(function(){var st=document.getElementById('pmob');function on(){try{if(parent!==window&&parent.MOB)return !!parent.MOB.on;}catch(e){}return matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches&&(innerWidth<900||innerHeight<500);}
+function ap(){try{var o=on();st.media=o?'all':'not all';document.documentElement.classList.toggle('pm',o);dispatchEvent(new Event('pmchange'));}catch(e){}}
+window.PM_ON=on;ap();addEventListener('resize',ap);addEventListener('orientationchange',function(){setTimeout(ap,250);});try{if(parent!==window)parent.addEventListener('mobchange',ap);}catch(e){}})();</script></head>
 <body><div class="tabs"><button class="ivbtn on" type="button" data-i="0">웹 테스트 제작</button><button class="ivbtn" type="button" data-i="1">성공 기준</button><button class="ivbtn" type="button" data-i="2">측정 항목</button></div><div class="pane on"><div class="frame"><section class="slide">
 <div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">웹 테스트 제작</span></div>
 <h2>웹 사용성 테스트 제작<br>링크 하나로 사전 질문 · 과업 수행 · 사후 설문을 진행</h2>
@@ -133,13 +137,13 @@ small{font-size:15px}
 </section></div></div><script>
 (function(){
 var bs=[].slice.call(document.querySelectorAll('.tabs .ivbtn')),ps=[].slice.call(document.querySelectorAll('.pane'));
-var M=matchMedia('(max-width:700px),(max-height:500px) and (max-width:950px)');
+var M={get matches(){return !!(window.PM_ON&&window.PM_ON());}};
 function fit(){var w=document.documentElement.clientWidth-80,h=document.documentElement.clientHeight-112;var s=Math.min(w/1920,h/1080);document.documentElement.style.setProperty('--s',s);
   [].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform=M.matches?'':'scale('+s+')';});}
 function vid(){ps.forEach(function(p){[].forEach.call(p.querySelectorAll('video'),function(v){if(p.classList.contains('on')){var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});});}
 function show(i){bs.forEach(function(b,j){b.classList.toggle('on',i===j);});ps.forEach(function(p,j){p.classList.toggle('on',i===j);});scrollTo(0,0);vid();}
 bs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
 addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');if(e.key==='ArrowRight')show(Math.min(bs.length-1,bs.findIndex(function(b){return b.classList.contains('on')})+1));if(e.key==='ArrowLeft')show(Math.max(0,bs.findIndex(function(b){return b.classList.contains('on')})-1));});
-fit();addEventListener('resize',fit);vid();
+fit();addEventListener('resize',fit);addEventListener('pmchange',fit);vid();
 })();
 </script></body></html>

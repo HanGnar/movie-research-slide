@@ -13,10 +13,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#F9FAFB;transition:background 1.6s cubic-bezier(.4,0,.2,1)}
 body.dark{background:#050505}
-/* 발표 웹 안(?embed): 첫 화면 없이 검정에서 바로 시작(12-16 사용자 "설명 페이지 빼고 전 장에서 Enter 누르면 나오게") */
+/* 발표 웹 안(?embed): 첫 화면 없이 검정에서 바로 시작 */
 html.em,html.em body{background:#050505}html.em .gate{display:none}
+.keys,.snd{display:none!important}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--w);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;cursor:default}
-/* 12-16 사용자: 상영 중에도 마우스 포인터가 보이게(숨기지 않음) */
+/* 상영 중에도 마우스 포인터 보이게 */
 .serif{font-family:'Noto Serif KR',serif;letter-spacing:-.02em}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
 
@@ -30,31 +31,21 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 body.dark .gate{opacity:0;pointer-events:none}
 
 /* 장면 카드(멈춰서 보여 줌) */
-.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:opacity}
-/* 글자 단계(실제 영화 타이틀 카드처럼 절제): 머리말 15(자간 넓게·회색) · 이름 56 세리프 · 대제목 48 세리프 · 설명/역할 18 회색.
-   가운데 정렬 글은 끝 자간만큼 padding-left 로 보정 */
-.card .sm{font-size:15px;font-weight:500;line-height:1;color:var(--g1);letter-spacing:.42em;padding-left:.42em}
-.card .prod{font-size:24px;font-weight:300;line-height:1;letter-spacing:.4em;padding-left:.4em;color:var(--w)}
-.card .t1{font-size:48px;font-weight:500;line-height:1.3;margin-top:30px;letter-spacing:.06em;padding-left:.06em}
-.card .t2{font-size:18px;font-weight:400;color:var(--g1);margin-top:30px;letter-spacing:.06em;padding-left:.06em}
-.card .nm{font-size:56px;font-weight:500;margin-top:30px;line-height:1.1;letter-spacing:.24em;padding-left:.24em}
-.card.prof .nm{letter-spacing:.12em;padding-left:.12em}
-.card .rl{font-size:18px;font-weight:400;color:var(--g1);margin-top:30px;letter-spacing:.06em;padding-left:.06em}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:opacity,transform}
+/* 글자 단계(실제 영화 크레딧처럼 작고 고르게): 카드 이름 60 · 대제목 54 · 롤 이름 23 · 롤 역할 19 · 머리말 16(자간 넓게) */
+.card .sm{font-size:16px;font-weight:500;color:var(--g1);letter-spacing:.4em;padding-left:.4em}
+.card .prod{font-size:22px;font-weight:400;letter-spacing:.46em;padding-left:.46em;color:var(--w)}
+.card .t1{font-size:54px;font-weight:500;line-height:1.3;margin-top:19px}
+.card .t2{font-size:19px;color:var(--g1);margin-top:24px;letter-spacing:.02em;padding-left:.02em}
+.card .nm{font-size:60px;font-weight:500;margin-top:18px;line-height:1.15}
+.card .rl{font-size:19px;color:var(--g1);margin-top:22px;letter-spacing:.04em;padding-left:.04em}
+.card .rule{width:36px;height:1px;background:var(--g3);margin:24px auto 0}
 
 /* 굴러 올라가는 크레딧 */
 .roll{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 9%,#000 91%,transparent 100%)}
 .track{position:absolute;left:0;top:0;width:1920px;will-change:transform;transform:translateY(1080px)}
 /* 롤 속도(px/s) = 트랙 이동 거리 ÷ (REND-R0). 트랙이 짧아 섹션 사이(320)·소제목 위(90)·끝 카드 위(720)를 넓혀 약 75px/s에 맞춤(롤 42.6초 기준) */
-/* 화면 분할: 왼쪽 절반 = 사진(.gal, 고정), 오른쪽 절반 = 굴림 글 기둥(가운데 축 x=1380, 폭 840). 끝 블록(#fin)만 화면 전체 가운데 */
-.blk{position:relative;width:840px;margin-left:960px;padding-top:260px}
-.gal{position:absolute;left:0;top:0;width:960px;height:1080px;pointer-events:none;opacity:0}
-.gal figure{position:absolute;left:540px;top:540px;margin:0;opacity:0;transform:translate(-50%,-50%);will-change:opacity,transform}
-.gal .pt{width:510px;height:680px}.gal .ls{width:680px;height:510px}
-.gal img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.88) contrast(1.03)}
-/* 팀 역할: 역할(회색, 오른쪽 맞춤) | 이름(흰색, 왼쪽 맞춤) — 가운데 축에서 좌우로 */
-.cr{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:12px;align-items:baseline;line-height:1.45}
-.cr .r{text-align:right;font-size:18px;color:var(--g1)}
-.cr .n{text-align:left;font-size:22px;font-weight:500;color:var(--w)}
+.blk{position:relative;width:1920px;padding-top:320px}
 .blk:first-of-type{padding-top:0}
 /* 자간 보정: 마지막 글자 뒤에 붙는 자간만큼 앞을 밀어 가운데를 맞춤. h4는 padding 대신 text-indent — padding이면 안의 한글 줄(span)까지 오른쪽으로 밀림 */
 h4{text-align:center;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:.4em;text-indent:.4em;color:var(--g1);margin-bottom:40px}
@@ -65,8 +56,8 @@ h4 span{display:block;margin-top:8px;font-size:15px;font-weight:400;letter-spaci
 .row .r{text-align:right;font-size:19px;color:var(--g1);white-space:nowrap}
 .row .n{text-align:left;font-size:23px;font-weight:500;color:var(--w);white-space:nowrap}
 .row .n small{font-size:17px;color:var(--g1);font-weight:400;margin-left:8px}
-.names{display:flex;flex-wrap:wrap;justify-content:center;width:780px;margin:0 auto;row-gap:12px;text-align:center;font-size:22px;font-weight:500;line-height:1.45;color:var(--w)}
-.names span{width:260px}
+.names{display:flex;flex-wrap:wrap;justify-content:center;width:880px;margin:0 auto;row-gap:14px;text-align:center;font-size:23px;font-weight:500;line-height:1.45;color:var(--w)}
+.names span{width:220px}
 .sub{text-align:center;font-size:17px;color:var(--g1);letter-spacing:.06em;padding-left:.06em;margin:90px 0 24px}
 .sub:first-of-type{margin-top:0}
 .lead{text-align:center;font-size:23px;color:var(--w);line-height:1.6}
@@ -104,33 +95,36 @@ h4 span{display:block;margin-top:8px;font-size:15px;font-weight:400;letter-spaci
 
 /* 이름 카드: 영화 엔딩 타이틀처럼 이름은 왼쪽, 인물은 오른쪽 절반에 어둡고 흐릿하게 깔림.
    왼쪽으로 갈수록 검정에 녹음 */
-.card.mem{align-items:flex-start;text-align:left;padding-left:240px}
+.card.mem{align-items:flex-start;text-align:left;padding-left:300px}
 .card .tx{position:relative;z-index:3}
-.card.mem .sm,.card.mem .nm,.card.mem .rl{padding-left:0}
-.card.mem .nm{margin-left:-.04em}
-/* 사진: 오른쪽 절반을 화면 끝까지 채움(상자 테두리 없음). 왼쪽 가장자리만 검정으로 부드럽게 녹임. 노출은 낮추고 색은 중립 */
-.card .cbg{position:absolute;right:0;top:0;width:1080px;height:1080px;z-index:0;pointer-events:none;background:#000;
-  --lf:linear-gradient(90deg,transparent 0,rgba(0,0,0,.06) 8%,rgba(0,0,0,.2) 16%,rgba(0,0,0,.42) 24%,rgba(0,0,0,.66) 32%,rgba(0,0,0,.86) 40%,#000 50%);
-  -webkit-mask-image:var(--lf);mask-image:var(--lf)}
-.cbg .pw{position:absolute;inset:0;overflow:hidden;will-change:transform}
-.cbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cbg .b{filter:brightness(.31) contrast(1.16) saturate(.7);will-change:filter}
+.card.mem .sm{padding-left:0;letter-spacing:.32em}
+.card.mem .nm{letter-spacing:.3em;margin-top:16px}
+.card.mem .rule{margin:24px 0 0}
+.card.mem .rl{padding-left:0}
+.card .cbg{position:absolute;right:-60px;top:-60px;width:1260px;height:1200px;z-index:0;pointer-events:none;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 18%,rgba(0,0,0,.8) 40%,#000 56%,#000 74%,transparent 96%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 18%,rgba(0,0,0,.8) 40%,#000 56%,#000 74%,transparent 96%)}
+.cbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.cbg .pw{position:absolute;inset:0;
+  --cf:radial-gradient(ellipse 44% 56% at 58% 44%,#000 26%,rgba(0,0,0,.6) 52%,rgba(0,0,0,.2) 72%,transparent 90%);
+  -webkit-mask-image:var(--cf);mask-image:var(--cf)}
+.cbg .b{filter:blur(12px) brightness(.4) grayscale(.3);will-change:filter}
 
 /* 편지 */
 /* 편지: 굴림 맨 앞 섹션. 가운데 글 기둥(폭 760) 안에서 문단마다 띄움 */
-.letter{width:720px;margin:0 auto;text-align:center;font-size:24px;font-weight:300;line-height:2;color:var(--w);word-break:keep-all;text-wrap:balance;letter-spacing:-.01em}
+.letter{width:760px;margin:0 auto;text-align:center;font-size:26px;font-weight:300;line-height:2;color:var(--w);word-break:keep-all;text-wrap:balance;letter-spacing:-.01em}
 .letter p+p{margin-top:64px}
 .letter .sign{margin-top:110px;font-size:22px;color:var(--g1);letter-spacing:.2em;text-indent:.2em}
 
-/* 끝 */
-/* measure()가 블록 가운데+48 을 화면 가운데에 둠 → 위아래 여백 차이(720-644=76)로 글 덩어리가 화면 가운데 살짝 위(약 530px)에 섬. 두 값은 차이 76을 지키며 함께 바꿈(위 여백이 길수록 롤이 빨라짐) */
-.fin{text-align:center;padding-bottom:644px}
-.blk.fin{padding-top:720px;width:1920px;margin-left:0}
-/* 쿠키: 크레딧이 다 끝난 뒤 팀 단체 사진 한 장(자연색, 테두리 · 그림자 없이) */
+/* 쿠키: 크레딧이 다 끝난 뒤 팀 단체 사진 한 장 */
 .cookie{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none}
 .cookie img{width:880px;height:660px;object-fit:cover;filter:saturate(.9) brightness(.95);transform:scale(.985);transition:transform 8s cubic-bezier(.16,1,.3,1)}
 .cookie.on img{transform:scale(1)}
 .cookie p{font-size:17px;color:var(--g1);letter-spacing:.12em;text-indent:.12em}
+
+/* 끝 */
+/* measure()가 블록 가운데+48 을 화면 가운데에 둠 → 위아래 여백 차이(720-644=76)로 글 덩어리가 화면 가운데 살짝 위(약 530px)에 섬. 두 값은 차이 76을 지키며 함께 바꿈(위 여백이 길수록 롤이 빨라짐) */
+.fin{text-align:center;padding-bottom:644px}
+.blk.fin{padding-top:720px}
 .fin .lg{font-size:64px;font-weight:500;line-height:1.15}
 .fin .tt{font-size:19px;color:var(--g1);margin-top:20px;letter-spacing:.04em;padding-left:.04em}
 .fin .ln{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-size:24px;font-weight:300;margin-top:52px;line-height:1.7;letter-spacing:-.01em}
@@ -141,14 +135,28 @@ h4 span{display:block;margin-top:8px;font-size:15px;font-weight:400;letter-spaci
 
 /* 필름 결 · 가장자리 어둡게 */
 .grain{position:absolute;inset:0;width:100%;height:100%;opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity 3s ease;image-rendering:pixelated}
-body.dark .grain{opacity:.01}
-/* 가장자리 어둡게는 쓰지 않음(순수 검정 바탕) */
-.vig{display:none}
+body.dark .grain{opacity:.032}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);opacity:0;transition:opacity 3s ease}
+body.dark .vig{opacity:1}
 .keys{position:fixed;right:22px;bottom:18px;font-size:13px;color:#6b665e;letter-spacing:.06em;opacity:0;transition:opacity .6s ease;font-family:Pretendard,sans-serif}
-.keys,.snd{display:none!important}
-.snd{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;color:#6b665e;letter-spacing:.04em;opacity:0;transition:opacity .6s ease;font-family:Pretendard,sans-serif;pointer-events:none}
-.snd.on{opacity:1}
+.keys.on{opacity:1}
 
+
+/* 재생 막대: 화면을 누르면 아래에 나타나고 다시 누르면 사라짐. 재생 · 멈춤, 10초 뒤로 · 앞으로, 위치 막대(누르거나 끌어서 이동) */
+.vbar{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:40;display:flex;align-items:flex-end;padding:0 120px 44px;
+  background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.72));opacity:0;pointer-events:none;transition:opacity .35s ease;font-family:Pretendard,-apple-system,sans-serif}
+body.vb .vbar{opacity:1;pointer-events:auto}
+.vbar .in{flex:1;display:flex;align-items:center;gap:18px;color:#F4F1EA}
+.vbar button{width:52px;height:52px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#F4F1EA;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.vbar button:hover{background:rgba(255,255,255,.2)}
+.vbar button svg{width:24px;height:24px}
+.vbar .pp .i1{display:none}body.ps .vbar .pp .i0{display:none}body.ps .vbar .pp .i1{display:block}
+.vbar .tm{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;color:rgba(244,241,234,.8);min-width:52px;text-align:center}
+.vbar .tr{position:relative;flex:1;height:28px;cursor:pointer;display:flex;align-items:center}
+.vbar .tr i{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+.vbar .tr b{position:absolute;left:0;height:4px;border-radius:2px;background:#F4F1EA;width:0}
+.vbar .tr em{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#F4F1EA;left:0;transform:scale(0);transition:transform .2s}
+.vbar .tr:hover em,.vbar .tr.dr em{transform:scale(1)}
 </style>
 </head>
 <body>
@@ -161,19 +169,24 @@ body.dark .grain{opacity:.01}
   </div>
 
   <div id="cards"></div>
-  <div class="gal" id="gal"></div>
   <div class="roll"><div class="track" id="track"></div></div>
-  <div class="cookie" id="cookie"><img src="../fr/p21.jpg" alt="롯데시네마 월드타워에서 찍은 까치기동대 사진"><p>2026. 09. 12 · 롯데시네마 월드타워</p></div>
+  <div class="cookie" id="cookie"><img src="fr/p21.jpg" alt="롯데시네마 월드타워에서 찍은 까치기동대 사진"><p>2026. 09. 12 · 롯데시네마 월드타워</p></div>
   <div class="back serif" id="back">까치기동대는 좋은 소식과 함께 돌아옵니다</div>
   
   
 
-  <canvas class="grain" id="grain" width="480" height="270"></canvas>
+  <div class="vbar" id="vbar"><div class="in">
+<button class="pp" id="vpp" type="button" aria-label="재생 · 멈춤"><svg class="i0" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i1" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<button id="vbk" type="button" aria-label="10초 뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">10</text></svg></button>
+<button id="vfw" type="button" aria-label="10초 앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">10</text></svg></button>
+<span class="tm" id="vcur">0:00</span><div class="tr" id="vtr"><i></i><b id="vfill"></b><em id="vknob"></em></div><span class="tm" id="vtot">3:08</span>
+</div></div>
+<canvas class="grain" id="grain" width="480" height="270"></canvas>
   <div class="vig"></div>
 </main>
 <div id="ytw" aria-hidden="true" style="position:fixed;left:-420px;top:0;width:220px;height:220px;opacity:0;pointer-events:none"><div id="yt"></div></div>
 <p class="snd" id="snd"></p>
-<p class="keys" id="keys"></p>
+<p class="keys" id="keys">Space 일시정지 · R 처음부터</p>
 
 <script>
 /* ───────── 글은 여기서만 고치면 됨 ───────── */
@@ -211,8 +224,6 @@ const LETTER=[
 ];
 const LETTER_SIGN='- 까치기동대 드림 -';
 const LT=[[28.6,37.2],[37.6,46.2],[46.6,53.8],[54.2,62.6]];
-/* 굴림 속 팀 역할(팀 소개 R&R 그대로): 역할 | 이름 */
-const CREW_ROWS=[['팀장 · 팀 관리','한정민'],['PPT 템플릿 디자인','한정민 · 정서영'],['문제 검증','정서영 · 주시원'],['방향 설정','주시원'],['자료 조사','양윤지'],['기획 구체화','양윤지']];
 const CLOSING='같은 영화도, 어디서 보느냐에 따라<br>다른 경험이 됩니다.';
 
 /* ───────── 화면 만들기 ───────── */
@@ -222,10 +233,10 @@ addEventListener('resize',fit);fit();
 
 /* 장면 카드: [시작초, 끝초, html] — 음악 시계 기준 */
 const CARDS=[
-  [0.8,4.0,`<p class="prod serif">${PROJECT.team} 제작</p>`],
+  [0.8,4.0,`<p class="prod">${PROJECT.team} 제작</p>`],
   [4.4,9.6,`<p class="sm">${PROJECT.subject}</p><h2 class="t1 serif">${PROJECT.title}</h2><p class="t2">${PROJECT.desc}</p>`],
-  ...TEAM.map((m,i)=>[10.0+i*3.6,13.2+i*3.6,`<div class="cbg"><div class="pw"><img class="b" src="${m.photo}" alt=""></div></div><div class="tx"><p class="sm">${m.nick}</p><h2 class="nm serif">${m.name}</h2><p class="rl">${m.role}</p></div>`,'mem']),
-  [24.4,28.0,`<p class="sm">지도</p><h2 class="nm serif">${PROJECT.prof}</h2>`,'prof']
+  ...TEAM.map((m,i)=>[10.0+i*3.6,13.2+i*3.6,`<div class="cbg"><div class="pw"><img class="b" src="${m.photo}" alt=""></div></div><div class="tx"><p class="sm">${m.nick}</p><h2 class="nm serif">${m.name}</h2><span class="rule"></span><p class="rl">${m.role}</p></div>`,'mem']),
+  [24.4,28.0,`<p class="sm">지도</p><h2 class="nm serif">${PROJECT.prof}</h2>`]
 ];
 const cardEls=CARDS.map(c=>{const d=document.createElement('div');d.className='card '+(c[3]||'');d.innerHTML=c[2];$('cards').appendChild(d);return d;});
 
@@ -234,9 +245,11 @@ const H=(en,ko)=>`<h4>${en}<span>${ko}</span></h4>`;
 /* 사진 배치: [파일, 섹션 번호, 좌우, 섹션 안 top(px), 가장자리에서 떨어진 거리(px)]
    글 기둥(가운데) 밖에서 좌우를 번갈아 5장. 마지막 장(#fin) 둘레는 사진 없이 검정. 가로 사진은 LS */
 const LS=['p01','p13','p16'];
-/* 굴림 글 속 사진은 쓰지 않음(사진은 왼쪽 .gal 에서만) */
-const PHOTOS=[];
-const PH=s=>PHOTOS.filter(p=>p[1]===s).map(([f,,side,top,x])=>`<figure class="ph ${side}${LS.includes(f)?' ls':''}" style="top:${top}px;--x:${x}px"><img src="../fr/${f}.jpg" alt=""></figure>`).join('');
+const PHOTOS=[
+  ['p13',1,'R',0,120],['p07',2,'L',120,150],
+  ['p02',3,'R',100,160],['p03',3,'L',520,120],['p16',3,'R',800,110]
+];
+const PH=s=>PHOTOS.filter(p=>p[1]===s).map(([f,,side,top,x])=>`<figure class="ph ${side}${LS.includes(f)?' ls':''}" style="top:${top}px;--x:${x}px"><img src="fr/${f}.jpg" alt=""></figure>`).join('');
 const names=l=>`<div class="names">${l.map(n=>`<span>${n}</span>`).join('')}</div>`;
 
 $('track').innerHTML=`
@@ -244,7 +257,6 @@ ${TEAM.some(m=>m.tmi||m.quote)?`<section class="blk" data-s="0">${PH(0)}${H('MEE
   ${TEAM.filter(m=>m.tmi||m.quote).map(m=>`<div class="who"><p class="nk">${m.nick} · ${m.mean}</p><p class="mn">${m.name}</p>${m.tmi?`<p class="pw"><span class="tg">TMI</span>${m.tmi}</p>`:''}${m.quote?`<p class="q">“${m.quote}”</p>`:''}</div>`).join('')}
 </section>`:''}
 <section class="blk lt-s" data-s="L">${PH('L')}<div class="letter serif">${LETTER.map(p=>`<p>${p}</p>`).join('')}<p class="sign">${LETTER_SIGN}</p></div></section>
-<section class="blk" data-s="C">${H('KKACHI TASK FORCE','까치기동대')}<div class="cr">${CREW_ROWS.map(([r,n])=>`<p class="r">${r}</p><p class="n">${n}</p>`).join('')}</div></section>
 <section class="blk" data-s="1">${PH(1)}${H('FILMING LOCATIONS','촬영 장소')}
   <div class="stk">${LOCATIONS.map(([a,b])=>`<div class="it"><p class="v">${a}</p><p class="k">${b}</p></div>`).join('')}</div>
 </section>
@@ -257,33 +269,29 @@ ${TEAM.some(m=>m.tmi||m.quote)?`<section class="blk" data-s="0">${PH(0)}${H('MEE
 </section>
 <section class="blk fin" id="fin"><p class="lg serif">${PROJECT.team}</p><p class="tt">${PROJECT.title} · ${PROJECT.period}</p><p class="ln serif">${CLOSING}</p></section>`;
 
-/* 화면 시간표는 원본 그대로(카드 0–28 · 편지 28.6–66 · 굴림 66.4–109 · 끝 113 · 쿠키 119~). 12-16 발표 웹에 넣으며 음악 추가:
-   유튜브 'Avengers Endgame End Credits'(zO67eQ57Nmg, 188초)를 0초부터 틀고, 쿠키(단체 사진) 위로 곡이 끝까지 흐름. 시계는 곡이 실제로 재생되기 시작한 때부터 셈 */
+/* 음악 없음(사용자 결정). 상영 길이(초): 카드 0–28 · 편지 28.6–66 · 굴림 66.4–109 · 끝 113 */
 const MUSIC_END=113;
-const YT_ID='zO67eQ57Nmg';
 
 /* ───────── 시계 · 재생 ───────── */
 const Q=new URLSearchParams(location.search);
-/* 시계: 곡이 재생되기 시작하면 그때부터 performance.now()로 셈(2초마다 곡 위치와 맞춤). 2.5초 안에 소리가 안 나면 화면만 먼저 시작 */
+/* 음악 없이 화면만: 시계는 performance.now() */
+/* 시계: 유튜브 곡이 재생되기 시작한 때부터 셈(2초마다 곡 위치와 맞춤). 2.5초 안에 소리가 안 나면 화면만 먼저 시작 */
+const YT_ID='zO67eQ57Nmg';
 let running=false,paused=false,pc0=0,pcOff=0,waiting=false,yt=null,ytReady=false,silent=Q.has('silent');
 function clock(){if(!running)return 0;if(waiting||paused)return pcOff;return (performance.now()-pc0)/1000+pcOff;}
 function ytPlaying(){return ytReady&&yt.getPlayerState&&yt.getPlayerState()===1;}
 function go0(){if(waiting){waiting=false;pc0=performance.now();}}
-function start(off){off=off||0;document.body.classList.add('dark','run');running=true;paused=false;pcOff=off;waiting=!silent;measure();$('snd').classList.remove('on');
+function start(off){off=off||0;document.body.classList.add('dark','run');running=true;paused=false;pcOff=off;waiting=!silent;measure();
   if(!silent&&ytReady){try{yt.seekTo(off,true);yt.unMute();yt.setVolume(100);yt.playVideo();}catch(e){}}
-  clearTimeout(window.__wt);window.__wt=setTimeout(()=>{if(waiting){go0();if(!silent&&!ytPlaying())$('snd').classList.add('on');}},2500);if(silent)pc0=performance.now();}
-function togglePause(){if(!running)return;if(!paused){pcOff=clock();paused=true;if(ytReady)try{yt.pauseVideo();}catch(e){}}else{paused=false;pc0=performance.now();if(ytReady&&!silent)try{yt.seekTo(pcOff,true);yt.playVideo();}catch(e){}}
-  $('keys').classList.add('on');setTimeout(()=>{if(!paused)$('keys').classList.remove('on')},1500);}
+  clearTimeout(window.__wt);window.__wt=setTimeout(()=>{if(waiting)go0();},2500);if(silent)pc0=performance.now();}
+function togglePause(){if(!running)return;if(!paused){pcOff=clock();paused=true;if(ytReady)try{yt.pauseVideo();}catch(e){}}else{paused=false;pc0=performance.now();if(ytReady&&!silent)try{yt.seekTo(pcOff,true);yt.playVideo();}catch(e){}}}
 function restart(){start(0);}
-function reset(){running=false;paused=false;waiting=false;document.body.classList.remove('dark','run');$('snd').classList.remove('on');if(ytReady)try{yt.pauseVideo();yt.seekTo(0,true);}catch(e){}}
-/* 유튜브 플레이어 */
+function reset(){running=false;paused=false;waiting=false;document.body.classList.remove('dark','run');if(ytReady)try{yt.pauseVideo();yt.seekTo(0,true);}catch(e){}}
 window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('yt',{width:220,height:220,videoId:YT_ID,playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3},
   events:{onReady:()=>{ytReady=true;if(running&&!paused&&!silent){try{yt.seekTo(clock(),true);yt.playVideo();}catch(e){}}},
-    onStateChange:e=>{if(e.data===1){if(waiting){pcOff=yt.getCurrentTime();go0();}$('snd').classList.remove('on');}}}});};
-(function(){if(silent)return;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);})();
-/* 곡 위치와 화면 시계를 2초마다 맞춤(0.25초 넘게 어긋날 때만) */
+    onStateChange:e=>{if(e.data===1&&waiting){pcOff=yt.getCurrentTime();go0();}}}});};
+(function(){if(silent)return;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);})();
 setInterval(()=>{if(running&&!paused&&!waiting&&ytPlaying()){const p=yt.getCurrentTime(),c=clock();if(p<187&&Math.abs(p-c)>.25){pcOff=p;pc0=performance.now();}}},2000);
-/* 소리가 막혔을 때: 화면을 누르면 지금 위치부터 곡을 틂 */
 addEventListener('pointerdown',()=>{if(running&&!paused&&ytReady&&!silent&&!ytPlaying()){try{yt.seekTo(clock(),true);yt.unMute();yt.playVideo();}catch(e){}}});
 
 /* ───────── 그리기 ───────── */
@@ -292,9 +300,9 @@ let yEnd=0,vel=0;
 function measure(){const fin=$('fin');const F=fin.offsetTop+fin.offsetHeight/2+48;yEnd=540-F;vel=(1080-yEnd)/(REND-R0);}
 const cl=x=>Math.max(0,Math.min(1,x));
 function frame(){const t=clock();
-  CARDS.forEach((c,i)=>{const e=x=>x*x*(3-2*x),o=running?e(cl((t-c[0])/1.0))*e(cl((c[1]-t)/.8)):0;const el=cardEls[i];el.style.opacity=o.toFixed(4);el.style.transform='none';});
+  CARDS.forEach((c,i)=>{const o=running?cl((t-c[0])/1.0)*cl((c[1]-t)/.8):0;const el=cardEls[i];el.style.opacity=o;el.style.transform=`scale(${1+.025*cl((t-c[0])/(c[1]-c[0]))})`;});
   let y=1080;if(running&&t>R0)y=Math.max(yEnd,1080-vel*(t-R0));
-  $('track').style.transform=`translate3d(0,${Math.round(y)}px,0)`;
+  $('track').style.transform=`translateY(${y}px)`;
   $('track').style.opacity=running?1-cl((t-(BACK-1.6))/1.4):1;
   /* 마지막 한 줄 → 잠깐 검정 → 쿠키(팀 단체 사진) */
   $('back').style.opacity=running?cl((t-BACK)/2)*cl((BACK+5-t)/1.2):0;
@@ -302,25 +310,12 @@ function frame(){const t=clock();
   $('cookie').classList.toggle('on',running&&t>BACK+7);
   requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
-/* 인물 사진: 처음 1.1초 동안 살짝 흐릿 → 선명(초점 맞듯), 크기는 카드 내내 아주 조금만 줄어듦(움직임 거의 없음).
-   이름 글은 사진보다 0.3초 늦게 떠오름 */
+/* 이름 카드 사진: 흐릿 → 선명 (카드 시간의 앞 60% 동안) */
+/* 인물 사진: 흐릿하게 들어와 조금 선명해지고, 아주 천천히 흐름 */
 (function sharpen(){const t=clock();CARDS.forEach((c,i)=>{const w=cardEls[i].querySelector(".cbg");if(!w)return;
-  const e=x=>1-Math.pow(1-x,3),p=e(cl((t-c[0])/1.1)),q=cl((t-c[0])/(c[1]-c[0]+.8)),r=cl((t-c[0]-.3)/.9);
-  w.querySelector(".b").style.filter=`blur(${(5*(1-p)).toFixed(2)}px) brightness(.31) contrast(1.16) saturate(.7)`;
-  w.querySelector(".pw").style.transform=`scale(${(1.012-.012*q).toFixed(4)})`;
-  cardEls[i].querySelector(".tx").style.opacity=(r*r*(3-2*r)).toFixed(4);});requestAnimationFrame(sharpen);})();
-
-/* ───────── 왼쪽 사진(화면 분할): 굴림 동안 현장 사진이 한 장씩 바뀜 ───────── */
-const GAL=['p01','p02','p03','p05','p06','p09','p11','p12','p13','p15','p16','p18','p19','p20','p07'];
-$('gal').innerHTML=GAL.map(f=>`<figure class="${['p01','p13','p16'].includes(f)?'ls':'pt'}"><img src="../fr/${f}.jpg" alt=""></figure>`).join('');
-const galEls=[...$('gal').children];
-(function gal(){const t=clock(),fin=$('fin');
-  /* 사진이 나오는 구간: 굴림 시작 ~ 끝 블록(#fin)이 화면 아래에 닿을 때 */
-  const tEnd=vel?R0+fin.offsetTop/vel:REND,span=Math.max(1,tEnd-R0-1.5),d=span/GAL.length;
-  $('gal').style.opacity=running?cl((t-R0-.3)/1.4)*cl((tEnd-t)/1.6):0;
-  galEls.forEach((el,i)=>{const s=R0+.3+i*d,e=s+d;const o=i===GAL.length-1?cl((t-s)/1.2):cl((t-s)/1.2)*cl((e+1.2-t)/1.2);
-    el.style.opacity=o;el.style.transform=`translate(-50%,-50%) scale(${(1.035-.035*cl((t-s)/(d+1.2))).toFixed(4)})`;});
-  requestAnimationFrame(gal);})();
+  const p=cl((t-c[0])/((c[1]-c[0])*.6)),q=cl((t-c[0])/(c[1]-c[0]+.8));
+  w.querySelector(".b").style.filter=`blur(${(2+10*(1-p)).toFixed(2)}px) brightness(${(.32+.12*p).toFixed(3)}) grayscale(.3)`;
+  w.style.transform=`translateX(${(20-40*q).toFixed(1)}px) scale(${(1.04-.03*q).toFixed(4)})`;});requestAnimationFrame(sharpen);})();
 
 /* 필름 결 */
 (()=>{const c=$('grain'),x=c.getContext('2d'),img=x.createImageData(480,270);let k=0;
@@ -333,11 +328,28 @@ addEventListener('keydown',e=>{
   else if(e.key===' '){e.preventDefault();running?togglePause():start(+Q.get('t')||0);}
   else if(e.key==='r'||e.key==='R'){if(running)restart();}
 });
-/* 12-16 사용자: 화면 위 조작 안내 글은 띄우지 않음(마우스를 움직여도 안 나옴) */
+/* 마우스를 움직여도 조작 안내 글은 띄우지 않음 */
 document.fonts.ready.then(measure);
 const EMBED=Q.has('embed');
 addEventListener('message',e=>{const m=e.data&&e.data.ec;if(!m)return;
   if(m==='start'){if(!running)start(0);}else if(m==='pause'){running?togglePause():start(0);}else if(m==='restart'){if(running)restart();}else if(m==='reset'){reset();}});
+/* 재생 막대 */
+(function(){const bar=$('vbar'),tr=$('vtr');let TOTAL=188,drag=false;
+  const fmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+  function seek(t){if(!running)start(0);t=Math.max(0,Math.min(TOTAL-.5,t));pcOff=t;pc0=performance.now();waiting=false;
+    if(ytReady&&!silent){try{yt.seekTo(t,true);if(!paused)yt.playVideo();}catch(e){}}}
+  addEventListener('click',e=>{if(e.target.closest('#vbar'))return;document.body.classList.toggle('vb');});
+  bar.addEventListener('click',e=>e.stopPropagation());
+  $('vpp').onclick=()=>{running?togglePause():start(0);};
+  $('vbk').onclick=()=>seek(clock()-10);
+  $('vfw').onclick=()=>seek(clock()+10);
+  const at=e=>{const r=tr.getBoundingClientRect();return (e.clientX-r.left)/r.width*TOTAL;};
+  tr.addEventListener('pointerdown',e=>{drag=true;tr.classList.add('dr');tr.setPointerCapture(e.pointerId);seek(at(e));});
+  tr.addEventListener('pointermove',e=>{if(drag)seek(at(e));});
+  tr.addEventListener('pointerup',()=>{drag=false;tr.classList.remove('dr');});
+  (function ui(){if(ytReady&&yt.getDuration){const d=yt.getDuration();if(d>1)TOTAL=d;}const t=clock(),p=Math.max(0,Math.min(1,t/TOTAL))*100;
+    $('vfill').style.width=p+'%';$('vknob').style.left=p+'%';$('vcur').textContent=fmt(t);$('vtot').textContent=fmt(TOTAL);
+    document.body.classList.toggle('ps',paused||!running);requestAnimationFrame(ui);})();})();
 if(EMBED)parent.postMessage({ec:'ready'},'*');
 if(EMBED)addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();parent.postMessage({ec:'back'},'*');}});
 /* 미리보기: ?silent&t=90 → 소리 없이 90초부터 바로 */

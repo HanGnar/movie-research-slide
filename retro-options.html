@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회고 장 시안 3판</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F9FAFB;overflow:hidden}
+body{font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0E1A2B;-webkit-font-smoothing:antialiased;letter-spacing:-0.02em;word-break:keep-all}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));overflow:hidden;background:#F9FAFB;
+  --ink:#0E1A2B;--ink2:#3B4758;--ink3:#8C95A3;--line:#E1E4E8;--bl:#2F6BFF;--eo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.45,0,.55,1)}
+.tabs{position:absolute;left:24px;top:20px;z-index:20;display:flex;gap:6px}
+.tabs button{font:inherit;font-size:16px;font-weight:500;color:#5B6676;background:#fff;border:1px solid #DDE1E7;border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button.on{background:#0E1A2B;color:#fff;border-color:#0E1A2B}
+.hint{position:absolute;right:28px;bottom:22px;z-index:20;font-size:15px;color:#A3ABB7}
+.opt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.opt.on{opacity:1;visibility:visible;transition:opacity .45s}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lk{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink3)}
+.lt{margin-top:6px;font-size:52px;font-weight:600;line-height:1.28;letter-spacing:-0.03em;color:#000}
+.lh{position:absolute;left:100px;top:96px}
+.opt.on .lh{animation:fin .9s var(--io) .1s both}
+
+/* 말풍선(세 시안 같음): 묶음 이름 17/700 파랑 · 첫 문장 26/600 · 둘째 문장 24/500 */
+.msg{width:fit-content;max-width:900px;padding:18px 26px;border-radius:22px;background:#fff;font-size:24px;font-weight:500;line-height:1.5;color:var(--ink2);opacity:0}
+.msg.first{border-top-left-radius:6px;font-size:26px;font-weight:600;color:var(--ink)}
+.tg{display:block;margin-bottom:6px;font-size:17px;font-weight:700;color:var(--bl);letter-spacing:-0.01em}
+.msg+.msg{margin-top:8px}
+.go .msg,.go .tm{animation:pop .6s var(--eo) calc(.35s + var(--i) * .16s) both}
+
+/* A 단체 대화방 */
+#a{background:#BACEE0}
+#a .rh{position:absolute;left:0;right:0;top:0;height:120px;padding:62px 0 0 160px;font-size:26px;color:#2B3440}
+#a .rh b{font-weight:700}#a .rh span{margin-left:10px;color:#5C6B7A;font-weight:500}
+#a .ra{position:absolute;left:160px;right:160px;top:140px}
+#a .msg{font-size:28px;max-width:1200px;padding:20px 30px}#a .msg.first{font-size:30px}#a .tg{font-size:18px}
+#a .day{width:fit-content;margin:0 auto 30px;padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.08);font-size:17px;color:#4B5866}
+#a .grp{position:relative;padding-left:136px}
+#a .gp{position:absolute;left:0;top:0;width:112px;height:112px;border-radius:44px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#BACEE0}
+#a .gp img{width:100%;height:100%;object-fit:cover;display:block}
+#a .nm{font-size:23px;font-weight:600;color:#3A4655;margin:4px 0 12px}
+#a .msg.first{margin-top:22px}
+#a .grp>.msg.first:first-of-type{margin-top:0}
+#a .tm{margin-top:10px;font-size:16px;color:#5C6B7A;opacity:0}
+
+/* B 프로필 화면 */
+#b .bl{position:absolute;left:100px;top:0;bottom:0;width:620px;display:flex;flex-direction:column;justify-content:center}
+#b .bph{width:620px;height:420px;border-radius:44px;overflow:hidden;background:#E2E6EC;display:flex;align-items:flex-end;justify-content:center}
+#b .bph img{width:96%;display:block}
+#b .bn{margin-top:34px;font-size:48px;font-weight:700;letter-spacing:-0.03em}
+#b .bs{margin-top:8px;font-size:22px;font-weight:500;color:var(--ink3)}
+#b.on .bl{animation:fin 1s var(--io) .1s both}
+#b .br{position:absolute;left:820px;right:100px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+#b .br .lk{margin-bottom:22px}
+#b .bg2+.bg2{margin-top:26px}
+#b .msg{background:#fff;border:1px solid var(--line);max-width:960px}
+
+/* C 단체 사진 위 말풍선 셋 */
+#c .cb{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+#c .cq{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px 38px 38px;opacity:0}
+#c.go .cq{animation:pop .7s var(--eo) calc(.4s + var(--i) * .18s) both}
+#c .c1{font-size:26px;font-weight:600;line-height:1.45;color:var(--ink)}
+#c .c2{margin-top:14px;font-size:21px;font-weight:500;line-height:1.5;color:var(--ink2)}
+#c .tl{position:absolute;bottom:-13px;width:26px;height:26px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+#c .cq:nth-child(1) .tl{right:22%}#c .cq:nth-child(2) .tl{left:calc(50% - 13px)}#c .cq:nth-child(3) .tl{left:22%}
+#c .cteam{position:absolute;left:50%;bottom:0;width:900px;transform:translateX(-50%);opacity:0}
+#c.on .cteam{animation:fin 1s var(--io) .1s both}
+</style></head><body><div class="stage"><div class="slide"><div class="tabs"><button type="button">A 단체 대화방</button><button type="button">B 프로필 화면</button><button type="button">C 단체 사진 위 말풍선</button></div><p class="hint">←→ 시안 바꾸기 · Enter 다시 보기</p>
+<div class="opt" id="a"><div class="rh"><b>까치기동대</b><span>4</span></div><div class="ra"><p class="day">프로젝트를 마치며</p><div class="grp"><div class="gp"><img src="rt/m1.webp" alt=""><img src="rt/m2.webp" alt=""><img src="rt/m3.webp" alt=""><img src="rt/m4.webp" alt=""></div><p class="nm">까치기동대</p><div class="msg first" style="--i:0"><b class="tg">반영해 본 것</b>AI로 사용자 행동을 기록하는 웹 테스트를 직접 만들었습니다.</div><div class="msg" style="--i:1">편할 거라 예상한 화면을 사용자는 다르게 썼고, 그 데이터가 수정의 근거가 되었습니다.</div><div class="msg first" style="--i:2"><b class="tg">잘한 것</b>목표를 ‘스페셜관 수요 증가’에서 ‘스페셜관 이해와 앱 사용성 개선’으로 다시 잡았습니다.</div><div class="msg" style="--i:3">처음 생각을 지키기보다 사용자 반응에 따라 판단을 고쳤습니다.</div><div class="msg first" style="--i:4"><b class="tg">아쉬운 것</b>클릭 수와 시간 뒤에 있는 선택 이유는 충분히 듣지 못했습니다.</div><div class="msg" style="--i:5">다음에는 AI로 응답을 정리하고 추가 질문을 준비해 더 자세히 듣겠습니다.</div><p class="tm" style="--i:6">오후 5:30</p></div></div></div><div class="opt" id="b"><div class="bl"><div class="bph"><img src="rt/team.webp" alt=""></div><p class="bn">까치기동대</p><p class="bs">롯데시네마 앱 UX 개선 팀</p></div><div class="br"><p class="lk">팀 회고</p><div class="bg2"><div class="msg first" style="--i:0"><b class="tg">반영해 본 것</b>AI로 사용자 행동을 기록하는 웹 테스트를 직접 만들었습니다.</div><div class="msg" style="--i:1">편할 거라 예상한 화면을 사용자는 다르게 썼고, 그 데이터가 수정의 근거가 되었습니다.</div></div><div class="bg2"><div class="msg first" style="--i:2"><b class="tg">잘한 것</b>목표를 ‘스페셜관 수요 증가’에서 ‘스페셜관 이해와 앱 사용성 개선’으로 다시 잡았습니다.</div><div class="msg" style="--i:3">처음 생각을 지키기보다 사용자 반응에 따라 판단을 고쳤습니다.</div></div><div class="bg2"><div class="msg first" style="--i:4"><b class="tg">아쉬운 것</b>클릭 수와 시간 뒤에 있는 선택 이유는 충분히 듣지 못했습니다.</div><div class="msg" style="--i:5">다음에는 AI로 응답을 정리하고 추가 질문을 준비해 더 자세히 듣겠습니다.</div></div></div></div><div class="opt" id="c"><div class="lh"><p class="lk">팀 회고</p><h1 class="lt">까치기동대가 돌아본 프로젝트</h1></div><div class="cb"><div class="cq" style="--i:0"><b class="tg">반영해 본 것</b><p class="c1">AI로 사용자 행동을 기록하는 웹 테스트를 직접 만들었습니다.</p><p class="c2">편할 거라 예상한 화면을 사용자는 다르게 썼고, 그 데이터가 수정의 근거가 되었습니다.</p><i class="tl"></i></div><div class="cq" style="--i:1"><b class="tg">잘한 것</b><p class="c1">목표를 ‘스페셜관 수요 증가’에서 ‘스페셜관 이해와 앱 사용성 개선’으로 다시 잡았습니다.</p><p class="c2">처음 생각을 지키기보다 사용자 반응에 따라 판단을 고쳤습니다.</p><i class="tl"></i></div><div class="cq" style="--i:2"><b class="tg">아쉬운 것</b><p class="c1">클릭 수와 시간 뒤에 있는 선택 이유는 충분히 듣지 못했습니다.</p><p class="c2">다음에는 AI로 응답을 정리하고 추가 질문을 준비해 더 자세히 듣겠습니다.</p><i class="tl"></i></div></div><img class="cteam" src="rt/team.webp" alt=""></div></div></div><script>
+var T=[].slice.call(document.querySelectorAll('.tabs button')),O=[].slice.call(document.querySelectorAll('.opt')),cur=0;
+function show(i){i=(i+O.length)%O.length;O.forEach(function(o,j){o.classList.toggle('on',j===i);o.classList.remove('go');});T.forEach(function(t,j){t.classList.toggle('on',j===i);});
+  history.replaceState(null,'','#'+O[i].id);cur=i;var o=O[i];void o.offsetWidth;o.classList.add('go');}
+T.forEach(function(t,j){t.onclick=function(){show(j);t.blur();};});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1);}else if(e.key==='ArrowLeft'){show(cur-1);}else if(e.key==='Enter'){show(cur);}});
+function fit(){document.querySelector('.slide').style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));}
+addEventListener('resize',fit);fit();
+var h=location.hash.slice(1),hi=O.findIndex(function(o){return o.id===h;});show(hi<0?0:hi);
+</script></body></html>

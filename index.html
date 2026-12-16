@@ -1067,7 +1067,34 @@ html.brief .scene:not(.hide) .bq .bt{animation:bfin .9s cubic-bezier(.25,.1,.25,
 html.mob.brief .bq{padding:0 var(--mpad,20px)}
 html.mob.brief .bq .bt{font-size:24px}
 html.mob.brief .bq .bk{font-size:14px;margin-bottom:10px}
+html.brief .bdt{position:absolute;left:0;top:250px;width:980px;aspect-ratio:1600/1000;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #E6E8EC;opacity:0;transform:translateY(120px);transition:opacity .9s var(--d),transform 1.5s var(--d) cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 22px 34px rgba(14,26,43,.16))}
+html.brief .upw.up .bdt{opacity:1;transform:none}
+html.brief .bdt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+html.brief #sb3 .ivl .ttl{font-size:46px}
 /* 24 · 25 폰 배치: 08 1차 사용성 테스트(mob/siu.css) 규칙 그대로 */
+html.mob #sb3.mr{display:flex;flex-direction:column}
+html.mob #sb3.mr>*,html.mob #sb3 .ivl>*{flex:none}
+html.mob #sb3 .sqg{display:none}
+html.mob #sb3 .ivl{position:static;width:auto;display:block;order:1;padding-top:8px}
+html.mob #sb3 .ivk{font-size:13px;margin-bottom:10px}
+html.mob #sb3 .ivl .ttl{font-size:24px;line-height:1.36}
+html.mob #sb3 .ivl .ttl{font-size:23px}
+html.mob #sb3 .upw{position:relative!important;left:auto;top:auto;width:100%;height:auto;aspect-ratio:auto;order:2;margin:20px 0 0;flex:none;min-height:0}
+html.mob #sb3 .upw{height:min(340px,calc(var(--mvh,100vh) - 300px));min-height:240px}
+html.mob #sb3 .upw .uph,html.mob #sb3 .upw.upw2 .uph{width:auto;height:calc(100% - 18px);aspect-ratio:370/757;left:auto;top:0}
+html.mob #sb3 .upw .uph:nth-child(1){right:calc(50% + 6px)}
+html.mob #sb3 .upw .uph:nth-child(2){left:calc(50% + 6px);top:18px}
+html.mob #sb3 .ivm{order:4;position:static;margin-top:14px;font-size:13px;gap:10px;flex-wrap:wrap}
+html.mob #sb3 .ivl .ivbs{order:3}
+html.mob #sb3 .ivbs{margin-top:18px;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+html.mob #sb3 .ivbtn{font-size:15px;padding:11px 16px 11px 18px;justify-content:space-between}
+html.mob #sb3 .ivba svg{width:16px;height:16px}
+html.mob #sb3 .ivl{display:contents}
+html.mob #sb3 .ivk{order:0;padding-top:8px}
+html.mob #sb3 .ivl .ttl{order:1}
+html.mob #sb3 .upw{height:auto!important;min-height:0}
+html.mob.brief #sb3 .bdt{position:relative;left:auto;top:auto;width:100%;border-radius:10px}
+html.mob #sb3 .ivl .ttl{font-size:22px}
 html.mob #sb1.mr{display:flex;flex-direction:column}
 html.mob #sb1.mr>*,html.mob #sb1 .ivl>*{flex:none}
 html.mob #sb1 .sqg{display:none}
@@ -1442,14 +1469,15 @@ S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});
 <script>
 (function(){
 var root=document.documentElement,slide=document.getElementById('slide');
-var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,11,8,10,17,18,20,24,25];   /* 12-16 사용자 '목표 다음에 나오는 AI활용은 맨 마지막에' */   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
+var BRIEF=/[?&]brief\b/.test(location.search),BL=[3,4,6,7,11,8,10,17,18,20,24,25,26];   /* 12-16 사용자 '목표 다음에 나오는 AI활용은 맨 마지막에' */   /* 12-16 면접용 짧은 판(사용자 "리서치 03 04 06, 07은 '…알 수 있음.'만, 08 10 17 18 20 순서, 원 스크롤"): 주소에 ?brief면 이 9장만 차례로, 07은 문장 하나만 */
 if(BRIEF){root.classList.add('brief');(function(){   /* 24 · 25: 짧은 판에만 있는 문장 장(맨 뒤에 붙여 원래 1~23장 번호는 그대로), 사용자 12-16 '이거 다음에 AI를 활용한 방식으로 사용성 테스트를 … 모았다랑 … 프로토타입까지 제작해보았다로' */
   var last=document.getElementById('send');
   function ph(v,x,y,d){return '<div class="uph" style="--x:'+x+'px;--y:'+y+'px;--d:'+d+'s"><div class="uvs"><video data-bz="'+v+'" muted loop playsinline preload="auto" data-o="0"></video></div><img class="uvf" src="ut1/frame.webp" alt=""></div>';}
   var BX=[['사용성 테스트 방식','AI를 활용해 사용성 테스트를<br>링크로 만들고, 1차부터 3차까지의<br>데이터를 모음',ph('ut_link.mp4',125,65,.15)+ph('brief/results_rec.mp4?v=3',545,185,.3),'참가자 · 결과 웹','사용성 테스트 링크 · 1 · 2 · 3차 결과 웹(폰 화면)'],
-          ['프로토타입 제작','이 데이터를 화면 설계에서 멈추지 않고,<br>롯데시네마 디자인 시스템을 스킬화하여<br>실제 작동하는 프로토타입까지 제작함',ph('brief/skill_rec.mp4?v=2',125,65,.15)+ph('brief/proto_rec.mp4?v=2',545,185,.3),'디자인 시스템 스킬 · To-Be 프로토타입','AI가 스킬 파일을 읽고 기능을 차례로 조작한 화면']];
+          ['프로토타입 제작','이 데이터를 화면 설계에서 멈추지 않고,<br>롯데시네마 디자인 시스템을 스킬화하여<br>실제 작동하는 프로토타입까지 제작함',ph('brief/skill_rec.mp4?v=2',125,65,.15)+ph('brief/proto_rec.mp4?v=2',545,185,.3),'디자인 시스템 스킬 · To-Be 프로토타입','AI가 스킬 파일을 읽고 기능을 차례로 조작한 화면'],
+          ['스킬화 · 업무 자동화','프로젝트 진행 중과 종료 후에 쓴<br>장표 · 화면설계서 · 방법론 · 테스트 ·<br>프로토타입 · 디자인 시스템을 모두<br>스킬 파일로 만들어 업무를 자동화함','<div class="bdt" style="--d:.15s"><video data-bz="brief/skills_rec.mp4?v=1" muted loop playsinline preload="auto" data-o="0"></video></div>','스킬 파일 109개','기획 59 · 디자인 37 · 프로그래밍 11 · 데이터 2','<div class="ivbs fx" style="--d:.7s"><a class="ivbtn" href="https://hangnar.github.io/hjm-skills/#other" target="_blank" rel="noopener">스킬 파일 모음 보기<span class="ivba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>']];   /* 26: 사용자 12-16 '프로토타입 제작 페이지 뒤에 한 장 더 … 스킬 파일로 만듦 … 업무 자동화도 … 링크 버튼' */
   BX.forEach(function(x,i){var d=document.createElement('div');d.className='scene hide ivs bsc';d.id='sb'+(i+1);d.style.setProperty('--mready','1');
-    d.innerHTML='<div class="card upw upw2">'+x[2]+'</div><div class="ivl"><p class="ivk fx" style="--d:.05s">'+x[0]+'</p><h1 class="ttl">'+x[1]+'</h1></div><p class="ivm fx" style="--d:.5s"><b>'+x[3]+'</b>'+x[4]+'</p>';
+    d.innerHTML='<div class="card upw upw2">'+x[2]+'</div><div class="ivl"><p class="ivk fx" style="--d:.05s">'+x[0]+'</p><h1 class="ttl">'+x[1]+'</h1>'+(x[5]||'')+'</div><p class="ivm fx" style="--d:.5s"><b>'+x[3]+'</b>'+x[4]+'</p>';
     last.parentNode.insertBefore(d,last.nextSibling);last=d;});
 })();(function(){var q=document.getElementById('sq');if(q){var b=document.createElement('div');b.className='bq';b.innerHTML='<div><p class="bk">사용자 리서치 · 소셜 매트릭스 결과</p><p class="bt">사용자가 특별관의 차이를 비교 및 인지하지 못한다는 문제를 알 수 있음.</p></div>';q.appendChild(b);}})();}
 function bNext(s,d){var j=BL.indexOf(s),i;if(s===0)return d>0?BL[0]:0;if(j>-1){var m=BL[j+(d>0?1:-1)];return m===undefined?s:m;}if(d>0){for(i=0;i<BL.length;i++)if(BL[i]>s)return BL[i];return s;}for(i=BL.length-1;i>=0;i--)if(BL[i]<s)return BL[i];return s;}   /* 목록 차례대로(07 다음 11 프로젝트 목표 → 08, 12-16 사용자 '그 장표 다음에 프로젝트 목표 장표도 하나만') */
@@ -2144,7 +2172,7 @@ pvPop.addEventListener('click',function(e){if(e.target===pvPop)ivClose();});
 (function(){var sc=document.getElementById('sps');if(!sc)return;new MutationObserver(function(){if(!sc.classList.contains('hide'))pvLoad();}).observe(sc,{attributes:true,attributeFilter:['class']});})();
 ivPop.addEventListener('click',function(e){if(e.target===ivPop)ivClose();});
 // 1차 사용성 테스트 장: 테스트 링크 화면 영상 15초 반복(세 폰이 서로 다른 구간) · 장이 보일 때만 재생
-['siu','siu2','siu3','sb1','sb2'].forEach(function(id){(function(){var sc=document.getElementById(id);if(!sc)return;var vs=[].slice.call(sc.querySelectorAll('video'));
+['siu','siu2','siu3','sb1','sb2','sb3'].forEach(function(id){(function(){var sc=document.getElementById(id);if(!sc)return;var vs=[].slice.call(sc.querySelectorAll('video'));
   vs.forEach(function(v){v.addEventListener('loadedmetadata',sync);});
   function sync(){var on=!sc.classList.contains('hide');vs.forEach(function(v){if(on){if(!v.dataset.s&&v.readyState>=1){try{v.currentTime=+v.dataset.o;v.dataset.s=1;}catch(e){}}var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}
   new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();})();});

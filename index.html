@@ -1015,6 +1015,8 @@ html:has(#sgl.mg:not(.hide)) .stage{background:#000;transition:background-color 
 /* 09 → 10 빠르게(12-15 PM2, 사용자 "더 빠르고 자연스럽게"): 멈춤 없이 표가 커지는 동안 어두워지고 스크린 · 조명 · 글이 겹쳐 들어옴(글 2.25s → 1.1s) */
 .gls.mg{transition:background-color .55s .25s cubic-bezier(.45,0,.55,1)}
 html:has(#sgl.mg:not(.hide)) .stage{transition:background-color .55s .25s cubic-bezier(.45,0,.55,1)}
+html.brief .gls.gsl{background:#fff}html.brief .gls.gsl.mg,html.brief:has(#sgl.gsl.mg:not(.hide)) .stage{background:#000;transition:background-color .7s .8s cubic-bezier(.45,0,.55,1)}   /* ?brief 07 상자 → 스크린: 상자가 다 커진 뒤 둘레가 어두워짐 */
+html.brief .gls.gsl.mg .qbg{transition:opacity .8s .9s cubic-bezier(.45,0,.55,1),transform 16s 1.5s cubic-bezier(.2,0,.2,1)}
 .gls.mg .qbg{transition:opacity .7s .55s cubic-bezier(.45,0,.55,1),transform 16s 1.2s cubic-bezier(.2,0,.2,1)}
 .gls.mg .qlx{transition:transform 16s 1.2s cubic-bezier(.2,0,.2,1)}
 .gls.mg .qbm{transition:opacity .9s 1s cubic-bezier(.2,0,.2,1)}
@@ -1053,7 +1055,9 @@ html:not(.lit) .guide{opacity:1;transition:opacity .7s ease;animation:guideIn .9
 
 /* 12-16 면접용 짧은 판(?brief): 위 메뉴 · 페이지 고르기 숨김, 07은 문장 하나(제목 글꼴 그대로, 제자리에서 옅게부터 나타남) */
 html.brief .ctn,html.brief .ctw,html.brief .pgn{display:none!important}
-html.brief #sq>*:not(.bq){display:none!important}
+html.brief .qmh{position:absolute;left:0;right:0;top:calc(-1*var(--up,0px) - 62px);margin:0;text-align:center;font-size:22px;font-weight:600;letter-spacing:-.32px;color:#8c95a3;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:21}   /* 12-16 사용자 '원래 박스들 합쳐지는 거 그대로': 합쳐진 상자 위 머리말 */
+html.brief #sq.mg .qmh{opacity:1;transform:none;transition:opacity .6s .75s ease,transform .8s .75s cubic-bezier(.16,1,.3,1)}
+.qmh{display:none}html.brief .qmh{display:block}
 html.brief .bsc{background:#fff}
 html.brief .bq{position:absolute;inset:0;display:grid;place-items:center;padding:0 200px}
 html.brief .bq p{margin:0;text-align:center;word-break:keep-all}
@@ -1478,7 +1482,7 @@ if(BRIEF){root.classList.add('brief');(function(){   /* 24 · 25: 짧은 판에�
   BX.forEach(function(x,i){var d=document.createElement('div');d.className='scene hide ivs bsc';d.id='sb'+(i+1);d.style.setProperty('--mready','1');
     d.innerHTML='<div class="card upw upw2">'+x[2]+'</div><div class="ivl"><p class="ivk fx" style="--d:.05s">'+x[0]+'</p><h1 class="ttl">'+x[1]+'</h1>'+(x[5]||'')+'</div><p class="ivm fx" style="--d:.5s"><b>'+x[3]+'</b>'+x[4]+'</p>';
     last.parentNode.insertBefore(d,last.nextSibling);last=d;});
-})();(function(){var q=document.getElementById('sq');if(q){var b=document.createElement('div');b.className='bq';b.innerHTML='<div><p class="bk">사용자 리서치 · 소셜 매트릭스 결과</p><p class="bt">사용자가 특별관의 차이를 비교 및 인지하지 못한다는 문제를 알 수 있음.</p></div>';q.appendChild(b);}})();}
+})();(function(){var q=document.getElementById('qd');if(q){var b=document.createElement('p');b.className='qmh';b.textContent='사용자 리서치 · 소셜 매트릭스 결과';q.appendChild(b);}})();}
 function bNext(s,d){var j=BL.indexOf(s),i;if(s===0)return d>0?BL[0]:0;if(j>-1){var m=BL[j+(d>0?1:-1)];return m===undefined?s:m;}if(d>0){for(i=0;i<BL.length;i++)if(BL[i]>s)return BL[i];return s;}for(i=BL.length-1;i>=0;i--)if(BL[i]<s)return BL[i];return s;}   /* 목록 차례대로(07 다음 11 프로젝트 목표 → 08, 12-16 사용자 '그 장표 다음에 프로젝트 목표 장표도 하나만') */
 /* 23 엔딩 크레딧 조종(PM5 12-16) */
 var EC={el:document.getElementById('send'),run:false,
@@ -1595,13 +1599,13 @@ var CN=(function(){var sc=document.getElementById('scn');if(!sc)return null;var 
 // 10 프로젝트 목표: from(r) = 09 표 자리(r, 1920 기준)에서 흰 상자로 이어받아 스크린(x340–1580 · y260–780)으로 커지고 회색 → 사라짐, 그사이 영화관 사진 · 조명 · 글이 06과 같은 순서로 켜짐
 var GL=(function(){var sc=document.getElementById('sgl');if(!sc)return null;var g=sc.querySelector('.glg'),tm=[];
   function clr(){tm.forEach(clearTimeout);tm=[];}
-  function off(){clr();sc.classList.add('qnt');sc.classList.remove('mg');var st=g.style;st.transition='none';st.opacity=0;void sc.offsetWidth;sc.classList.remove('qnt');}
+  function off(){clr();sc.classList.add('qnt');sc.classList.remove('mg','gsl');var st=g.style;st.transition='none';st.opacity=0;void sc.offsetWidth;sc.classList.remove('qnt');}
   function fin(){clr();sc.classList.add('qnt');var st=g.style;st.transition='none';st.opacity=0;sc.classList.add('mg');void sc.offsetWidth;sc.classList.remove('qnt');}
   function on(){clr();sc.classList.add('mg');}
-  function from(r){off();var st=g.style;st.left=r.x+'px';st.top=r.y+'px';st.width=r.w+'px';st.height=r.h+'px';st.borderRadius='12px';st.backgroundColor='#fff';st.borderColor='rgba(14,26,43,.08)';void g.offsetWidth;
-    st.transition='opacity .2s ease';st.opacity=1;sc.classList.add('mg');
-    tm.push(setTimeout(function(){var e=' .8s cubic-bezier(.65,0,.35,1)';st.transition='left'+e+',top'+e+',width'+e+',height'+e+',border-radius'+e+',background-color .6s .3s cubic-bezier(.45,0,.55,1),border-color .4s,opacity .35s .75s ease';
-      st.left='340px';st.top='260px';st.width='1240px';st.height='520px';st.borderRadius='3px';st.backgroundColor='#585858';st.borderColor='rgba(0,0,0,0)';st.opacity=0;},120));}
+  function from(r){off();var st=g.style;st.left=r.x+'px';st.top=r.y+'px';st.width=r.w+'px';st.height=r.h+'px';st.borderRadius=(r.rd||12)+'px';st.backgroundColor=r.bg||'#fff';st.borderColor=r.bg?'rgba(0,0,0,0)':'rgba(14,26,43,.08)';st.boxShadow=r.bg?'0 24px 60px rgba(14,26,43,.08)':'';void g.offsetWidth;
+    st.transition='opacity .2s ease';st.opacity=1;sc.classList.toggle('gsl',!!r.bg);if(r.bg)void sc.offsetWidth;sc.classList.add('mg');
+    tm.push(setTimeout(function(){var e=r.bg?' 1.05s cubic-bezier(.65,0,.35,1)':' .8s cubic-bezier(.65,0,.35,1)';st.transition='left'+e+',top'+e+',width'+e+',height'+e+',border-radius'+e+(r.bg?',background-color .75s .55s cubic-bezier(.45,0,.55,1),border-color .4s,box-shadow .6s,opacity .45s 1.15s ease':',background-color .6s .3s cubic-bezier(.45,0,.55,1),border-color .4s,box-shadow .5s,opacity .35s .75s ease');
+      st.left='340px';st.top='260px';st.width='1240px';st.height='520px';st.borderRadius='3px';st.backgroundColor='#585858';st.borderColor='rgba(0,0,0,0)';st.boxShadow='0 0 0 rgba(14,26,43,0)';st.opacity=0;},120));}
   return {from:from,off:off,fin:fin,on:on,r:null,el:sc};})();
 // 06 → 07: from(r) = 합쳐진 말 상자 자리(r, 1920 기준)에서 이어받아 화면 전체로 커지며 흰색 → 사라짐
 var SG=(function(){var sc=document.getElementById('siu');if(!sc)return null;var g=sc.querySelector('.sqg'),tm=[];
@@ -1940,7 +1944,7 @@ function play(s,wait){
   if(s.el.id==='s3'&&HA)HA.start((wait+60)/1000);
   if(s.el.id==='sps'){var pe=s.el;pe.classList.add('pnt','pre');void pe.offsetWidth;pe.classList.remove('pnt');later(function(){pe.classList.remove('pre');},wait+80);}
   if(s.op){var ov=s.op;ov.pause();try{ov.currentTime=0;}catch(e){}ov.muted=false;OPG.arm(ov);later(function(){var p=ov.play();if(p&&p.catch)p.catch(function(){ov.muted=true;ov.play();});},wait);}
-  clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);/* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
+  clear(s);if(QS&&s.el===QS.el){QS.set(-1,true);QS.fit();later(function(){if(QS.k<0)QS.set(0);},wait+120);if(BRIEF)for(var qi=1;qi<=QS.last;qi++)(function(i){later(function(){if(QS.k===i-1)QS.set(i);},wait+120+i*(i===QS.last?1150:850));})(qi);/* ?brief: Enter 없이 말풍선 다섯 개가 차례로 쌓이고 한 상자로 합쳐짐(12-16 사용자) *//* 들어오자마자 누른 단계를 되돌리지 않게(12-15 검수) */}s.el.classList.remove('done');s.el.classList.add('reset');s.el.classList.remove('hide');void s.el.offsetWidth;s.el.classList.remove('reset');
   if(GL&&s.el===GL.el){if(GL.r){var gr=GL.r;GL.r=null;GL.from(gr);}else later(function(){GL.on();},wait);}
   if(SG&&s.el===SG.el&&SG.r){var sgr=SG.r;SG.r=null;SG.from(sgr);}
   if(CN&&s.el===CN.el){var ce=s.el,cm=!!CN.r;ce.classList.add('cnn','pre');void ce.offsetWidth;ce.classList.remove('cnn');if(cm){var cr=CN.r;CN.r=null;CN.from(cr);}later(function(){ce.classList.remove('pre');},wait+(cm?420:80));/* 19 표에서 이어질 땐 19 제목이 먼저 사라진 뒤 20 제목이 올라옴 */}
@@ -1989,6 +1993,7 @@ function go(d){if(window.MRS_PING)MRS_PING(d);   /* 포트폴리오 허기에 �
   if(cs&&CN&&cs.el===CN.el){if(d>0&&CN.k<CN.last){CN.set(CN.k+1);return;}if(d<0&&CN.k>0){CN.set(CN.k-1);return;}}
   if(cs&&MV&&cs.el===MV.el){if(d>0&&MV.k<MV.last){MV.set(MV.k+1);return;}if(d<0&&MV.k>0){MV.set(MV.k-1);return;}}
   if(cs&&EC.el&&cs.el===EC.el&&d>0){if(!EC.run)EC.go();return;}
+  if(cs&&QS&&cs.el===QS.el&&BRIEF&&d>0&&QS.k<QS.last){QS.set(QS.last);return;}
   if(cs&&QS&&cs.el===QS.el&&!BRIEF){if(d>0&&QS.k<QS.last){QS.set(QS.k+1);return;}if(d<0&&QS.k>0){QS.set(QS.k-1);return;}}
   var n=BRIEF?bNext(step,d):clamp(step+d,0,N);if(n===step)return;sw(n,d);
   if(BRIEF){var bk=BL.indexOf(n);[BL[bk],BL[bk+1]].forEach(function(m){if(m>23){var e=scenes[m-1].el;[].forEach.call(e.querySelectorAll('[data-bz]'),function(v){v.src=v.getAttribute('data-bz');v.removeAttribute('data-bz');try{v.load()}catch(x){}});}});}   /* 24 · 25 영상은 그 장 바로 앞에서 받음 */
@@ -1999,6 +2004,7 @@ function sw(n,d){
   var cur=step?scenes[step-1]:null,nxt=n?scenes[n-1]:null,gm=false;
   if(GL&&d>0&&cur&&nxt&&cur.el.id==='sdi'&&nxt.el===GL.el){var it=cur.el.querySelector('#dtw .it'),sr=document.getElementById('slide').getBoundingClientRect(),z=sr.width/1920;if(it&&z){var rr=it.getBoundingClientRect();GL.r={x:(rr.left-sr.left)/z,y:(rr.top-sr.top)/z,w:rr.width/z,h:rr.height/z};gm=true;}}
   if(CN&&d>0&&cur&&nxt&&cur.el.id==='sr3'&&nxt.el===CN.el){var ti=cur.el.querySelector('#r3tw .it'),sr3=document.getElementById('slide').getBoundingClientRect(),z3=sr3.width/1920;if(ti&&z3){var tr3=ti.getBoundingClientRect();CN.r={x:(tr3.left-sr3.left)/z3,y:(tr3.top-sr3.top)/z3,w:tr3.width/z3,h:tr3.height/z3};gm=true;}}
+  if(BRIEF&&GL&&QS&&d>0&&cur&&nxt&&cur.el===QS.el&&nxt.el===GL.el&&QS.k>=QS.last){var qb=cur.el.querySelector('.qmg'),sq2=document.getElementById('slide').getBoundingClientRect(),zq=sq2.width/1920;if(qb&&zq){var qr=qb.getBoundingClientRect(),qg=parseFloat(document.getElementById('qd').style.getPropertyValue('--g'))||1;GL.r={x:(qr.left-sq2.left)/zq,y:(qr.top-sq2.top)/zq,w:qr.width/zq,h:qr.height/zq,rd:36*qg,bg:'#F2F4F8'};gm=true;}}   /* ?brief 07 → 11: 합쳐진 상자가 영화관 스크린으로 커짐(12-16 사용자) */
   var gw=0;if(SG&&QS&&d>0&&cur&&nxt&&cur.el===QS.el&&nxt.el===SG.el&&QS.k>=QS.last){var mb=cur.el.querySelector('.qmg'),sr2=document.getElementById('slide').getBoundingClientRect(),z2=sr2.width/1920;if(mb&&z2){var mr=mb.getBoundingClientRect(),gg=parseFloat(document.getElementById('qd').style.getPropertyValue('--g'))||1;SG.r={x:(mr.left-sr2.left)/z2,y:(mr.top-sr2.top)/z2,w:mr.width/z2,h:mr.height/z2,rd:36*gg};gw=1150;}}
   scenes.forEach(function(s){if(s!==cur){clear(s);s.el.classList.add('reset');sceneOff(s);void s.el.offsetWidth;s.el.classList.remove('reset');}});
   if(cur){sceneOff(cur);later(function(){clear(cur);},420);}
